@@ -1,0 +1,82 @@
+{
+  "id": "logo-endcard",
+  "name": "Logo End Card",
+  "family": "brand",
+  "purpose": "The final brand moment: mark, one line, one call to action.",
+  "blurb": "The only component allowed to add new information at the end: the CTA. Everything above it is a reminder, not a new claim.",
+  "motion": "A radial mask opens first and light arrives before the subject; the subject fades in behind it.",
+  "keyframes": false,
+  "inputs": {
+    "Line": {
+      "StyledText": "string"
+    },
+    "Cta": {
+      "StyledText": "string"
+    }
+  },
+  "tools": [
+    {
+      "name": "Mark",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "alomato",
+        "Size": 0.075,
+        "Font": "Inter",
+        "Style": "Bold",
+        "Red1": 0.753,
+        "Green1": 0.125,
+        "Blue1": 0.157,
+        "Center": {
+          "1": 0.5,
+          "2": 0.42
+        }
+      }
+    },
+    {
+      "name": "Line",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "Enquiry automation for interior studios",
+        "Size": 0.028,
+        "Font": "Inter",
+        "Style": "Regular",
+        "Red1": 0.18,
+        "Green1": 0.051,
+        "Blue1": 0.031,
+        "Center": {
+          "1": 0.5,
+          "2": 0.53
+        }
+      }
+    },
+    {
+      "name": "Cta",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "COMMENT “DETAILS”",
+        "Size": 0.03,
+        "Font": "Inter",
+        "Style": "Semibold",
+        "Red1": 0.753,
+        "Green1": 0.125,
+        "Blue1": 0.157,
+        "Center": {
+          "1": 0.5,
+          "2": 0.66
+        }
+      }
+    },
+    {
+      "name": "Bg",
+      "tool": "Background",
+      "inputs": {
+        "TopLeftRed": 0.984,
+        "TopLeftGreen": 0.953,
+        "TopLeftBlue": 0.933
+      }
+    }
+  ],
+  "docs": "CTA is COMMENT \"DETAILS\" for the promotional Reel. Never add a price. Mention the 30-day free trial only if the script already did.",
+  "version": 1,
+  "choreo": "spotlight"
+}

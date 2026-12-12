@@ -1,0 +1,84 @@
+-- ===========================================================================
+-- Alomato component: Kinetic Number (kinetic-number)
+-- One large number that counts up or lands hard. Use for proof, cost, time.
+--
+-- GENERATED FILE — do not edit by hand.
+-- Source of truth: resolve/fusion/components/kinetic-number.json
+-- Rebuild:        python3 resolve/lib/build_components.py
+--
+-- Motion: Resolves from small and dim to full size with an expo-out landing; the number appears to arrive.
+-- ===========================================================================
+Inputs = {
+    Num_StyledText = { Value = "0" },
+    Num_Size = { Value = 0.26 },
+    Num_Font = { Value = "Inter" },
+    Num_Style = { Value = "Bold" },
+    Num_Red1 = { Value = 0.753 },
+    Num_Green1 = { Value = 0.125 },
+    Num_Blue1 = { Value = 0.157 },
+    Num_Center = { Value = { ["1"] = 0.5, ["2"] = 0.44 } },
+    Num_HorizontalJustification = { Value = 0 },
+    Cap_StyledText = { Value = "replies by 11:47PM" },
+    Cap_Size = { Value = 0.03 },
+    Cap_Font = { Value = "Inter" },
+    Cap_Style = { Value = "Regular" },
+    Cap_Red1 = { Value = 0.486 },
+    Cap_Green1 = { Value = 0.353 },
+    Cap_Blue1 = { Value = 0.314 },
+    Cap_Center = { Value = { ["1"] = 0.5, ["2"] = 0.55 } },
+    Cap_HorizontalJustification = { Value = 0 },
+    Bg_TopLeftRed = { Value = 0.984 },
+    Bg_TopLeftGreen = { Value = 0.953 },
+    Bg_TopLeftBlue = { Value = 0.933 },
+}
+
+Tools = ordered() {
+    Num = TextPlus {
+        ID = "Num",
+        NameSet = true,
+        Pos = { -6, 2 },
+        Inputs = {
+            StyledText = Input { Value = "0", Expression = "" },
+            Size = Input { Value = 0.26 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Bold" },
+            Red1 = Input { Value = 0.753 },
+            Green1 = Input { Value = 0.125 },
+            Blue1 = Input { Value = 0.157 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.44 } },
+            HorizontalJustification = Input { Value = 0 },
+            Opacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 0) / 8)))*(min(1, max(0, (time - 0) / 8))) - 2*(min(1, max(0, (time - 0) / 8)))*(min(1, max(0, (time - 0) / 8)))*(min(1, max(0, (time - 0) / 8))))" },
+        },
+    },
+    Cap = TextPlus {
+        ID = "Cap",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -4, 2 },
+        Inputs = {
+            StyledText = Input { Value = "replies by 11:47PM", Expression = "" },
+            Size = Input { Value = 0.03 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Regular" },
+            Red1 = Input { Value = 0.486 },
+            Green1 = Input { Value = 0.353 },
+            Blue1 = Input { Value = 0.314 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.55 } },
+            HorizontalJustification = Input { Value = 0 },
+            Opacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 6) / 8)))*(min(1, max(0, (time - 6) / 8))) - 2*(min(1, max(0, (time - 6) / 8)))*(min(1, max(0, (time - 6) / 8)))*(min(1, max(0, (time - 6) / 8))))" },
+        },
+    },
+    Bg = Background {
+        ID = "Bg",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -2, 2 },
+        Inputs = {
+            TopLeftRed = Input { Value = 0.984 },
+            TopLeftGreen = Input { Value = 0.953 },
+            TopLeftBlue = Input { Value = 0.933 },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (0.62 + (1 - (1 - min(1, max(0, (time - 12) / 16)))*(1 - min(1, max(0, (time - 12) / 16)))*(1 - min(1, max(0, (time - 12) / 16)))*(1 - min(1, max(0, (time - 12) / 16)))) * 0.38))" },
+            BackgroundAlpha = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 12) / 8)))*(min(1, max(0, (time - 12) / 8))) - 2*(min(1, max(0, (time - 12) / 8)))*(min(1, max(0, (time - 12) / 8)))*(min(1, max(0, (time - 12) / 8))))" },
+        },
+    },
+}

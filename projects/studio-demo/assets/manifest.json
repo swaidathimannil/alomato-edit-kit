@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "project": "studio-demo",
+  "assets": [
+    {
+      "file": "assets/media/shot-01.jpg",
+      "title": "Apartment Room 2025-10-12 2.jpg",
+      "provider": "wikimedia",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Apartment_Room_2025-10-12_2.jpg",
+      "bytes": 524899,
+      "distance": "wide"
+    },
+    {
+      "file": "assets/media/shot-02.jpg",
+      "title": "Apartment Room 2025-10-12 1.jpg",
+      "provider": "wikimedia",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Apartment_Room_2025-10-12_1.jpg",
+      "bytes": 727973,
+      "distance": "wide"
+    },
+    {
+      "file": "assets/media/shot-03.jpg",
+      "title": "Empty Room (Unsplash).jpg",
+      "provider": "wikimedia",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Empty_Room_(Unsplash).jpg",
+      "bytes": 172695,
+      "distance": "detail"
+    },
+    {
+      "file": "assets/media/shot-04.jpg",
+      "title": "Apartment Room 2026-02-09 1.jpg",
+      "provider": "wikimedia",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Apartment_Room_2026-02-09_1.jpg",
+      "bytes": 643715,
+      "distance": "medium"
+    },
+    {
+      "file": "assets/media/shot-05.jpg",
+      "title": "Empty Apartment Room Window.jpg",
+      "provider": "wikimedia",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Empty_Apartment_Room_Window.jpg",
+      "bytes": 539041,
+      "distance": "close"
+    }
+  ]
+}

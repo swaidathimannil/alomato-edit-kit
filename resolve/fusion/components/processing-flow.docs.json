@@ -1,0 +1,43 @@
+{
+ "id": "processing-flow",
+ "name": "Processing Flow",
+ "family": "diagram",
+ "purpose": "Three to five steps with a travelling highlight — cause and effect made legible.",
+ "motion": "Structure is drawn: rules extend and connectors travel, each tool on the shared 6-frame stagger.",
+ "keyframes": false,
+ "tools": [
+  {
+   "name": "Step1",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Step2",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Step3",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Track",
+   "tool": "Background"
+  },
+  {
+   "name": "Bg",
+   "tool": "Background"
+  }
+ ],
+ "inputs": {
+  "Step1": {
+   "StyledText": "string"
+  },
+  "Step2": {
+   "StyledText": "string"
+  },
+  "Step3": {
+   "StyledText": "string"
+  }
+ },
+ "docs": "Three steps is the readable maximum at phone size. Four or more belongs in an interface component with a list, not a diagram.",
+ "setting": "processing-flow.setting"
+}

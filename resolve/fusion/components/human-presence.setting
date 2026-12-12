@@ -1,0 +1,93 @@
+-- ===========================================================================
+-- Alomato component: Human Presence (human-presence)
+-- Hands, a phone and a warm ground — the 'customer receives a message' beat.
+--
+-- GENERATED FILE — do not edit by hand.
+-- Source of truth: resolve/fusion/components/human-presence.json
+-- Rebuild:        python3 resolve/lib/build_components.py
+--
+-- Motion: A continuous 4% push for the whole shot, easing across the full duration — the frame is never static.
+-- ===========================================================================
+Inputs = {
+    Phone_Width = { Value = 0.34 },
+    Phone_Height = { Value = 0.52 },
+    Phone_Soft Edge = { Value = 0.004 },
+    Phone_Center = { Value = { ["1"] = 0.5, ["2"] = 0.5 } },
+    Screen_TopLeftRed = { Value = 0.075 },
+    Screen_TopLeftGreen = { Value = 0.043 },
+    Screen_TopLeftBlue = { Value = 0.039 },
+    Msg_StyledText = { Value = "Is the studio free in March?" },
+    Msg_Size = { Value = 0.022 },
+    Msg_Font = { Value = "Inter" },
+    Msg_Style = { Value = "Medium" },
+    Msg_Red1 = { Value = 1 },
+    Msg_Green1 = { Value = 1 },
+    Msg_Blue1 = { Value = 1 },
+    Msg_Center = { Value = { ["1"] = 0.5, ["2"] = 0.44 } },
+    Msg_HorizontalJustification = { Value = 0 },
+    Bg_TopLeftRed = { Value = 0.984 },
+    Bg_TopLeftGreen = { Value = 0.953 },
+    Bg_TopLeftBlue = { Value = 0.933 },
+    Bg_BottomLeftRed = { Value = 0.945 },
+    Bg_BottomLeftGreen = { Value = 0.906 },
+    Bg_BottomLeftBlue = { Value = 0.878 },
+}
+
+Tools = ordered() {
+    Phone = RectangleMask {
+        ID = "Phone",
+        NameSet = true,
+        Pos = { -6, 2 },
+        Inputs = {
+            Width = Input { Value = 0.34 },
+            Height = Input { Value = 0.52 },
+            Soft Edge = Input { Value = 0.004 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.5 } },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1 + (3*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24))) - 2*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))) * 0.045))" },
+        },
+    },
+    Screen = Background {
+        ID = "Screen",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -4, 2 },
+        Inputs = {
+            TopLeftRed = Input { Value = 0.075 },
+            TopLeftGreen = Input { Value = 0.043 },
+            TopLeftBlue = Input { Value = 0.039 },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1 + (3*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24))) - 2*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))) * 0.045))" },
+        },
+    },
+    Msg = TextPlus {
+        ID = "Msg",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -2, 2 },
+        Inputs = {
+            StyledText = Input { Value = "Is the studio free in March?", Expression = "" },
+            Size = Input { Value = 0.022 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Medium" },
+            Red1 = Input { Value = 1 },
+            Green1 = Input { Value = 1 },
+            Blue1 = Input { Value = 1 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.44 } },
+            HorizontalJustification = Input { Value = 0 },
+        },
+    },
+    Bg = Background {
+        ID = "Bg",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { 0, 2 },
+        Inputs = {
+            TopLeftRed = Input { Value = 0.984 },
+            TopLeftGreen = Input { Value = 0.953 },
+            TopLeftBlue = Input { Value = 0.933 },
+            BottomLeftRed = Input { Value = 0.945 },
+            BottomLeftGreen = Input { Value = 0.906 },
+            BottomLeftBlue = Input { Value = 0.878 },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1 + (3*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24))) - 2*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))) * 0.045))" },
+        },
+    },
+}

@@ -1,0 +1,95 @@
+{
+  "id": "ai-agent-core",
+  "name": "AI Agent Core",
+  "family": "metaphor",
+  "purpose": "An agent shown as a ring of orbiting nodes with one core — processing, not magic.",
+  "blurb": "Technology without the blue-glow cliché: a warm red core, thin rings, one label. It reads as a system, which is what the brand sells.",
+  "motion": "A radial mask opens first and light arrives before the subject; the subject fades in behind it.",
+  "keyframes": false,
+  "inputs": {
+    "Label": {
+      "StyledText": "string"
+    }
+  },
+  "tools": [
+    {
+      "name": "Core",
+      "tool": "EllipseMask",
+      "inputs": {
+        "Width": 0.18,
+        "Height": 0.18,
+        "Soft Edge": 0.02,
+        "Center": {
+          "1": 0.5,
+          "2": 0.48
+        }
+      }
+    },
+    {
+      "name": "CoreFill",
+      "tool": "Background",
+      "inputs": {
+        "TopLeftRed": 0.753,
+        "TopLeftGreen": 0.125,
+        "TopLeftBlue": 0.157
+      }
+    },
+    {
+      "name": "Ring1",
+      "tool": "EllipseMask",
+      "inputs": {
+        "Width": 0.42,
+        "Height": 0.42,
+        "Soft Edge": 0.006,
+        "Center": {
+          "1": 0.5,
+          "2": 0.48
+        },
+        "Border Width": 0.002
+      }
+    },
+    {
+      "name": "Ring2",
+      "tool": "EllipseMask",
+      "inputs": {
+        "Width": 0.62,
+        "Height": 0.62,
+        "Soft Edge": 0.006,
+        "Center": {
+          "1": 0.5,
+          "2": 0.48
+        },
+        "Border Width": 0.0015
+      }
+    },
+    {
+      "name": "Bg",
+      "tool": "Background",
+      "inputs": {
+        "TopLeftRed": 0.11,
+        "TopLeftGreen": 0.051,
+        "TopLeftBlue": 0.031
+      }
+    },
+    {
+      "name": "Label",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "Enquiry engine",
+        "Size": 0.03,
+        "Font": "Inter",
+        "Style": "Medium",
+        "Red1": 0.984,
+        "Green1": 0.953,
+        "Blue1": 0.933,
+        "Center": {
+          "1": 0.5,
+          "2": 0.72
+        }
+      }
+    }
+  ],
+  "docs": "Never add a glow node at full strength — it will wash the brand red toward orange. If you need depth, use two rings, not a blur.",
+  "version": 1,
+  "choreo": "spotlight"
+}

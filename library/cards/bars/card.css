@@ -1,0 +1,15 @@
+.alo-c-bars__safe { display: flex; flex-direction: column; height: 100%; justify-content: center; gap: 40px; }
+.alo-c-bars__head { display: flex; flex-direction: column; gap: 14px; }
+.alo-c-bars__plot { display: flex; flex-direction: column; gap: 30px; }
+.alo-c-bars__row { display: flex; flex-direction: column; gap: 12px; }
+.alo-c-bars__label { font-size: calc(var(--alo-t-body) * 0.85); font-weight: 600; color: var(--alo-ink); }
+.alo-c-bars__track { position: relative; height: 34px; background: var(--alo-ink-wash); border-radius: 8px; overflow: visible; }
+.alo-c-bars__fill { height: 100%; width: var(--w); border-radius: 8px;
+  background: linear-gradient(90deg, rgba(124,90,80,.55), rgba(124,90,80,.40)); }
+.is-hl .alo-c-bars__fill { background: var(--alo-grad-red); }
+.alo-c-bars__num { position: absolute; right: 0; top: 50%; transform: translateY(-50%) translateX(calc(100% + 16px));
+  font-size: calc(var(--alo-t-label) * 1.05); font-weight: 800; color: var(--alo-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.is-hl .alo-c-bars__num { color: var(--alo-red-deep); }
+body.fmt-vertical .alo-c-bars__track { height: 28px; }
+body.fmt-vertical .alo-c-bars__num { position: static; transform: none; align-self: flex-end; margin-top: 4px; display: block; }
+.alo-c-bars__src { font-size: 20px; }

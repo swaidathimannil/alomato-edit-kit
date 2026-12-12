@@ -1,0 +1,54 @@
+/* The final frame. Centred on purpose — this is the one composition in the
+   library where the mark is the axis, because the film has ended and the
+   brand is now the subject. Nothing else here is centred. */
+
+.alo-c-close__safe {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: clamp(18px, 2.6vh, 42px);
+}
+.alo-c-close__mark { display: flex; align-items: center; justify-content: center; }
+.alo-c-close__mark img { width: clamp(64px, 8vh, 110px); height: auto; }
+
+.alo-c-close__line {
+  font-size: clamp(40px, 5vh, 78px); font-weight: 800; letter-spacing: -0.03em;
+  line-height: 1.06; max-width: 20ch; text-wrap: balance; color: var(--alo-ink);
+}
+.alo-c-close__line.alo-indic { line-height: 1.36; letter-spacing: 0; max-width: 22ch; }
+
+.alo-c-close__rule {
+  width: clamp(120px, 16vw, 220px); height: 4px; border-radius: 3px;
+  background: var(--alo-grad-red);
+}
+.alo-c-close__meta {
+  display: flex; align-items: center; gap: 26px;
+  font-size: clamp(18px, 2vh, 25px); font-weight: 600; letter-spacing: 0.02em;
+  color: var(--alo-muted);
+}
+.alo-c-close__handle { color: var(--alo-ink); font-weight: 700; }
+.alo-c-close__site { position: relative; padding-left: 26px; }
+.alo-c-close__site::before {
+  content: ""; position: absolute; left: 0; top: 50%; width: 4px; height: 4px;
+  border-radius: 50%; background: var(--alo-gold); transform: translateY(-50%);
+}
+.alo-c-close__kicker {
+  font-size: var(--alo-t-label); font-weight: 700; letter-spacing: var(--alo-tracking-label);
+  text-transform: uppercase; color: var(--alo-gold);
+}
+
+/* Two concentric rings echo the logo's circle and sweep. Off-centre so the
+   frame is not a bullseye. */
+.alo-c-close__ring {
+  position: absolute; right: -18%; top: -14%; width: 78vw; max-width: 1100px; aspect-ratio: 1;
+  border-radius: 50%; border: 2px solid var(--alo-red-wash); pointer-events: none;
+}
+.alo-c-close__ring::after {
+  content: ""; position: absolute; inset: 14%; border-radius: 50%;
+  border: 2px solid var(--alo-gold-wash);
+}
+
+.alo-c-close--ink { background: var(--alo-ink); color: var(--alo-bg); }
+.alo-c-close--ink .alo-c-close__line { color: var(--alo-bg); }
+.alo-c-close--ink .alo-c-close__meta { color: rgba(251,243,238,0.6); }
+.alo-c-close--ink .alo-c-close__handle { color: var(--alo-bg); }
+.alo-c-close--ink .alo-c-close__ring { border-color: rgba(166,93,23,0.28); }
+.alo-c-close--ink .alo-grain { mix-blend-mode: screen; opacity: 0.1; }

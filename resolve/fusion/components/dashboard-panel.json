@@ -1,0 +1,132 @@
+{
+  "id": "dashboard-panel",
+  "name": "Dashboard Panel",
+  "family": "interface",
+  "purpose": "A believable analytics panel: header, three KPIs, a sparkline.",
+  "blurb": "Polished-product UI without the fake-screenshot problem: soft card, real typographic hierarchy, three KPIs and a thin sparkline. No chrome, no icons-as-decoration.",
+  "motion": "A continuous 4% push for the whole shot, easing across the full duration — the frame is never static.",
+  "keyframes": false,
+  "inputs": {
+    "Head": {
+      "StyledText": "string"
+    },
+    "Kpi1": {
+      "StyledText": "string"
+    },
+    "Kpi2": {
+      "StyledText": "string"
+    },
+    "Kpi3": {
+      "StyledText": "string"
+    }
+  },
+  "tools": [
+    {
+      "name": "Card",
+      "tool": "RectangleMask",
+      "inputs": {
+        "Width": 0.72,
+        "Height": 0.5,
+        "Soft Edge": 0.012,
+        "Center": {
+          "1": 0.5,
+          "2": 0.48
+        }
+      }
+    },
+    {
+      "name": "Head",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "Enquiries · this week",
+        "Size": 0.026,
+        "Font": "Inter",
+        "Style": "Semibold",
+        "Red1": 0.11,
+        "Green1": 0.051,
+        "Blue1": 0.031,
+        "Center": {
+          "1": 0.34,
+          "2": 0.29
+        },
+        "HorizontalJustification": 0
+      }
+    },
+    {
+      "name": "Kpi1",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "42",
+        "Size": 0.06,
+        "Font": "Inter",
+        "Style": "Bold",
+        "Red1": 0.11,
+        "Green1": 0.051,
+        "Blue1": 0.031,
+        "Center": {
+          "1": 0.3,
+          "2": 0.4
+        }
+      }
+    },
+    {
+      "name": "Kpi2",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "9s",
+        "Size": 0.06,
+        "Font": "Inter",
+        "Style": "Bold",
+        "Red1": 0.753,
+        "Green1": 0.125,
+        "Blue1": 0.157,
+        "Center": {
+          "1": 0.5,
+          "2": 0.4
+        }
+      }
+    },
+    {
+      "name": "Kpi3",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "0",
+        "Size": 0.06,
+        "Font": "Inter",
+        "Style": "Bold",
+        "Red1": 0.11,
+        "Green1": 0.051,
+        "Blue1": 0.031,
+        "Center": {
+          "1": 0.7,
+          "2": 0.4
+        }
+      }
+    },
+    {
+      "name": "Spark",
+      "tool": "RectangleMask",
+      "inputs": {
+        "Width": 0.6,
+        "Height": 0.0008,
+        "Soft Edge": 0.002,
+        "Center": {
+          "1": 0.5,
+          "2": 0.6
+        }
+      }
+    },
+    {
+      "name": "Bg",
+      "tool": "Background",
+      "inputs": {
+        "TopLeftRed": 0.984,
+        "TopLeftGreen": 0.953,
+        "TopLeftBlue": 0.933
+      }
+    }
+  ],
+  "docs": "This is ILLUSTRATIVE interface art, not a screenshot of deployed Alomato software. Never label it 'live' or show a fake customer name. Numbers must be either real and sourced, or clearly illustrative.",
+  "version": 1,
+  "choreo": "push-in"
+}

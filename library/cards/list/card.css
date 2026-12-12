@@ -1,0 +1,17 @@
+.alo-c-list__safe { display: flex; flex-direction: column; justify-content: center; height: 100%; gap: 26px; }
+.alo-c-list__title { max-width: 20ch; }
+.alo-c-list__items { list-style: none; margin: 8px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 22px 40px; }
+.alo-c-list__item { display: flex; gap: 20px; align-items: flex-start;
+  padding: 22px 24px; background: var(--alo-surface); border: 1px solid var(--alo-line);
+  border-radius: var(--alo-radius-sm); box-shadow: 0 6px 22px -18px rgba(46,13,8,.55); }
+.alo-c-list__mark { flex: 0 0 auto; min-width: 42px; height: 42px; padding: 0 6px; border-radius: 12px;
+  display: grid; place-items: center; background: var(--alo-red-wash); color: var(--alo-red-deep);
+  font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.alo-c-list__mark:empty { display: none; }
+.alo-c-list__body { display: flex; flex-direction: column; gap: 6px; }
+.alo-c-list__t { font-size: calc(var(--alo-t-h3) * 0.82); font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+.alo-c-list__n { font-size: calc(var(--alo-t-body) * 0.76); color: var(--alo-muted); line-height: 1.35; }
+body.fmt-vertical .alo-c-list__items { grid-template-columns: 1fr; gap: 16px; }
+body.fmt-vertical .alo-c-list__item { padding: 26px 24px; }
+body.fmt-vertical .alo-c-list__t { font-size: var(--alo-t-h3); }

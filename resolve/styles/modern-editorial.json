@@ -1,0 +1,107 @@
+{
+  "id": "modern-editorial",
+  "name": "Modern Editorial",
+  "useWhen": "Studio case studies, process films, anything that should read like a well-set magazine spread.",
+  "avoidWhen": "High-energy social edits; this style is deliberately unhurried.",
+  "palette": {
+    "roles": {
+      "ground": "#FFFFFF",
+      "ink": "#111111",
+      "accent": "#C02028",
+      "muted": "#6B6B6B",
+      "paper": "#F4F1EC"
+    },
+    "usage": {
+      "accentMaxFrameShare": 0.1,
+      "ruleWeight": "1px"
+    }
+  },
+  "type": {
+    "display": {
+      "family": "Inter",
+      "weight": 600,
+      "tracking": "-0.03em",
+      "sizeScale": 1.1
+    },
+    "body": {
+      "family": "Inter",
+      "weight": 400,
+      "sizeScale": 0.34
+    },
+    "caption": {
+      "sizeScale": 0.28,
+      "weight": 500
+    },
+    "malayalam": {
+      "family": "Noto Sans Malayalam",
+      "weight": 600,
+      "lineHeight": 1.55,
+      "rule": "word or line animation only — never per character; a matra detached from its base is a broken glyph, not a design choice",
+      "minimumBodySize": "0.026 of frame height"
+    }
+  },
+  "composition": {
+    "grid": "asymmetric 2/3 + 1/3 splits, generous outer margins",
+    "hierarchy": "type at extreme scale contrast (headline 3-5x body)",
+    "asymmetry": "always",
+    "leadRoom": "30% empty"
+  },
+  "motion": {
+    "feel": "precise",
+    "entranceFrames": "8-14",
+    "driftPx": "2-4",
+    "never": "anything springy"
+  },
+  "transition": {
+    "default": "cut",
+    "language": [
+      "cut",
+      "dissolve"
+    ],
+    "forbidden": [
+      "wipes with soft edges"
+    ]
+  },
+  "depth": {
+    "layers": 2,
+    "mechanism": "flat planes, hairlines, photographic cut-outs",
+    "blurUse": "rare"
+  },
+  "light": {
+    "key": "flat, even, shadowless",
+    "contrastRatio": "~9:1"
+  },
+  "graphics": {
+    "rules": "hairlines, generous white, one photographic element per frame",
+    "textures": "none"
+  },
+  "components": {
+    "kinetic-headline": "primary",
+    "stat-pair": "primary",
+    "quote-card": "for pull quotes",
+    "lower-third": "for sources",
+    "before-after": "for change",
+    "logo-endcard": "last",
+    "cinematic-shot": "for the lead image",
+    "human-shot": "for a face to open on"
+  },
+  "componentMix": {
+    "kinetic-headline": "primary",
+    "stat-pair": "primary",
+    "quote-card": "for pull quotes",
+    "lower-third": "for sources",
+    "before-after": "for change",
+    "logo-endcard": "last"
+  },
+  "sound": {
+    "design": "voice plus minimal effects",
+    "levels": "effects 20dB under",
+    "ambience": "none"
+  },
+  "references": [
+    "Monocle",
+    "Wallpaper* typography",
+    "Swiss editorial grid systems"
+  ],
+  "version": 1
+}

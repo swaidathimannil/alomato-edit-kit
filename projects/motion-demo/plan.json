@@ -1,0 +1,40 @@
+{
+  "project": "motion-demo",
+  "title": "Motion demo — the Alomato motion language",
+  "format": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration": 18.0,
+  "notes": "Five scenes, five different visual ideas, joined by the brand form transition. No photograph, no footage, no background music. Each scene carries its own visual idea rather than a background with text on it.",
+  "scenes": [
+    { "id": "open", "card": "mo-open", "at": 0, "data": {
+      "kicker": "Alomato",
+      "headline": "The work does not wait until morning.",
+      "tone": "dark"
+    }},
+    { "id": "turn", "card": "mo-kinetic", "at": 4.0, "transition": "form:right:0.85", "data": {
+      "kicker": "Enquiries",
+      "lines": ["Every message is an enquiry.", "Every enquiry is a decision."],
+      "turn": 1.5,
+      "tone": "light"
+    }},
+    { "id": "system", "card": "mo-ui-build", "at": 7.2, "transition": "form:center:0.8", "data": {
+      "kicker": "The system",
+      "title": "Nothing is lost between the message and the answer.",
+      "rows": ["Enquiry · Alappuzha", "Enquiry · Chennai", "Enquiry · Dubai", "Enquiry · Muscat"],
+      "tone": "dark"
+    }},
+    { "id": "network", "card": "mo-field", "at": 11.2, "transition": "form:left:0.9", "data": {
+      "kicker": "One system",
+      "title": "One enquiry touches every part of the studio.",
+      "nodes": 11,
+      "tone": "dark"
+    }},
+    { "id": "shape", "card": "mo-morph", "at": 14.6, "transition": "form:right:0.75", "data": {
+      "kicker": "One form",
+      "title": "The same thing, depending on which corner you cut.",
+      "tone": "dark"
+    }}
+  ]
+}

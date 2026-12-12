@@ -1,0 +1,115 @@
+{
+  "id": "evidence-mono",
+  "name": "Evidence Mono",
+  "useWhen": "Proof-led storytelling: real numbers, real screenshots, real messages. Desaturated real footage with a single accent used only where evidence is being pointed at.",
+  "avoidWhen": "Brand-celebration films where the client wants colour and warmth.",
+  "palette": {
+    "roles": {
+      "ground": "#EDEDEB",
+      "ink": "#101010",
+      "accent": "#C02028",
+      "muted": "#5E5E5E",
+      "shadow": "#2B2B2B"
+    },
+    "usage": {
+      "accentMaxFrameShare": 0.06,
+      "groundIsWarmNotWhite": false,
+      "never": "selective-colour gimmicks on video, colour fringing, teal-and-orange grades"
+    }
+  },
+  "type": {
+    "display": {
+      "family": "Inter Tight",
+      "weight": 700,
+      "tracking": "-0.02em",
+      "sizeScale": 1.0
+    },
+    "body": {
+      "family": "Inter",
+      "weight": 400,
+      "sizeScale": 0.33
+    },
+    "caption": {
+      "sizeScale": 0.28,
+      "weight": 500
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "weight": 500,
+      "note": "timestamps, figures, quoted messages"
+    },
+    "malayalam": {
+      "family": "Noto Sans Malayalam",
+      "weight": 600,
+      "lineHeight": 1.55,
+      "rule": "word or line animation only — never per character; a matra detached from its base is a broken glyph, not a design choice",
+      "minimumBodySize": "0.026 of frame height"
+    }
+  },
+  "composition": {
+    "grid": "documentary framing; type sits in the lower third over footage, never centred",
+    "hierarchy": "the evidence is the subject — crop in tight enough to read it",
+    "asymmetry": "off-centre documentary framing, natural headroom",
+    "leadRoom": "keep the subject's sightline clear; never cover a face with type"
+  },
+  "motion": {
+    "feel": "unshowy — motion serves legibility",
+    "entranceFrames": "12-16",
+    "easing": "linear-ish",
+    "driftPx": "0-6",
+    "never": "kinetic type over evidence, decorative counters, spinning elements"
+  },
+  "transition": {
+    "default": "cut",
+    "language": [
+      "cut",
+      "cut on evidence change",
+      "dissolve for a time jump"
+    ],
+    "forbidden": [
+      "glitch",
+      "slam",
+      "whip pan",
+      "anything that dramatises evidence"
+    ]
+  },
+  "depth": {
+    "layers": 2,
+    "mechanism": "real lens depth from the footage itself; graphics stay flat and legible",
+    "blurUse": "inherent to the footage only — never add blur to a graphic"
+  },
+  "light": {
+    "key": "available light, unmodified",
+    "contrastRatio": "moderate, documentary",
+    "highlight": "natural, never clipped by grade"
+  },
+  "graphics": {
+    "rules": "underlines and arrows pointing at evidence; timestamps in mono; no boxes around quotes",
+    "textures": "light desaturation, no added grain"
+  },
+  "components": {
+    "lower-third": "primary — evidence captions",
+    "chat-exchange": "primary — real message threads",
+    "stat-pair": "for measured before/after",
+    "quote-card": "for a real quoted line",
+    "kinetic-number": "for a single figure that matters",
+    "chapter-title": "sparingly",
+    "logo-endcard": "always last"
+  },
+  "sound": {
+    "design": "narration plus diegetic sound from the footage; no music",
+    "sfxCats": [
+      "room",
+      "notification",
+      "ui",
+      "fabric"
+    ],
+    "levels": "effects 18-26dB under the voice",
+    "ambience": "use the footage's own room tone, ≤-30dB"
+  },
+  "references": [
+    "NYT Op-Docs",
+    "Vox evidence segments",
+    "Patagonia investigative films"
+  ]
+}

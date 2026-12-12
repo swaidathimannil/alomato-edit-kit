@@ -1,0 +1,114 @@
+{
+  "id": "after-hours-nocturne",
+  "name": "After Hours",
+  "useWhen": "Stories set outside working hours — the late enquiry, the missed call, the studio at midnight. Emotionally loaded, low-key, intimate without being sentimental.",
+  "avoidWhen": "Bright product tours, daytime lifestyle footage, or anything that needs to feel breezy.",
+  "palette": {
+    "roles": {
+      "ground": "#0E1116",
+      "ink": "#F2EDE6",
+      "accent": "#C02028",
+      "warm": "#A65D17",
+      "muted": "#6B7078",
+      "deep": "#05070A"
+    },
+    "usage": {
+      "accentMaxFrameShare": 0.12,
+      "groundIsWarmNotWhite": false,
+      "never": "neon cyan/magenta, HUD chrome, lens flares"
+    }
+  },
+  "type": {
+    "display": {
+      "family": "Fraunces / Playfair Display",
+      "weight": 600,
+      "tracking": "-0.015em",
+      "sizeScale": 1.0
+    },
+    "body": {
+      "family": "Inter",
+      "weight": 300,
+      "sizeScale": 0.32
+    },
+    "caption": {
+      "sizeScale": 0.27,
+      "weight": 400
+    },
+    "malayalam": {
+      "family": "Noto Sans Malayalam",
+      "weight": 600,
+      "lineHeight": 1.55,
+      "rule": "word or line animation only — never per character; a matra detached from its base is a broken glyph, not a design choice",
+      "minimumBodySize": "0.026 of frame height"
+    }
+  },
+  "composition": {
+    "grid": "centred but low — subject sits below the middle third, empty dark space above",
+    "hierarchy": "one warm light source per frame; everything else recedes into near-black",
+    "asymmetry": "deep negative space is the composition",
+    "leadRoom": "6-10% of frame must stay pure black for the eye to rest"
+  },
+  "motion": {
+    "feel": "slow, held, almost still",
+    "entranceFrames": "20-30",
+    "easing": "slow ease-out, no overshoot",
+    "driftPx": "2-5",
+    "never": "quick cuts, snappy type, anything bright entering hard"
+  },
+  "transition": {
+    "default": "dissolve",
+    "language": [
+      "slow dissolve",
+      "fade to black for a chapter turn",
+      "cut on a light change"
+    ],
+    "forbidden": [
+      "whip pan",
+      "glitch",
+      "strobe",
+      "fast zoom"
+    ]
+  },
+  "depth": {
+    "layers": 3,
+    "mechanism": "pooling practical light plus atmospheric haze; foreground silhouettes",
+    "blurUse": "shallow focus on the one lit subject"
+  },
+  "light": {
+    "key": "single warm practical from frame right",
+    "contrastRatio": "~12:1",
+    "highlight": "amber, never white"
+  },
+  "graphics": {
+    "rules": "almost none; type sits in the dark without boxes or rules",
+    "textures": "fine grain at 20-30% — grain is part of the look here"
+  },
+  "components": {
+    "kinetic-headline": "primary — word-by-word only",
+    "chat-exchange": "primary — the late conversation",
+    "notification-stack": "for the messages that never got answered",
+    "quote-card": "for a held line",
+    "human-silhouette": "for presence without casting",
+    "stat-pair": "sparingly, for the morning after",
+    "logo-endcard": "always last",
+    "cinematic-shot": "for the night exterior",
+    "environment-shot": "for the empty studio",
+    "device-shot": "for the phone that lights up"
+  },
+  "sound": {
+    "design": "narration plus intimate room detail; no music",
+    "sfxCats": [
+      "notification",
+      "room",
+      "fabric",
+      "transition"
+    ],
+    "levels": "effects 14-22dB under the voice; let silence exist",
+    "ambience": "night room tone once, ≤-30dB"
+  },
+  "references": [
+    "Wong Kar-wai interiors",
+    "Apple 'Shot on iPhone' night films",
+    "A24 poster typography"
+  ]
+}

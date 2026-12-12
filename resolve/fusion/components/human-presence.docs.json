@@ -1,0 +1,33 @@
+{
+ "id": "human-presence",
+ "name": "Human Presence",
+ "family": "human",
+ "purpose": "Hands, a phone and a warm ground — the 'customer receives a message' beat.",
+ "motion": "A continuous 4% push for the whole shot, easing across the full duration — the frame is never static.",
+ "keyframes": false,
+ "tools": [
+  {
+   "name": "Phone",
+   "tool": "RectangleMask"
+  },
+  {
+   "name": "Screen",
+   "tool": "Background"
+  },
+  {
+   "name": "Msg",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Bg",
+   "tool": "Background"
+  }
+ ],
+ "inputs": {
+  "Msg": {
+   "StyledText": "string — the actual message"
+  }
+ },
+ "docs": "DO NOT USE in Alomato films. This component depicts a person, and studio direction forbids any person on screen. It is retained for other projects only. For the same beat use the trace of a person: environment-shot on the room they left, cinematic-shot on the desk still lit, device-shot on the phone face-up.",
+ "setting": "human-presence.setting"
+}

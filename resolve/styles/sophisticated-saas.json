@@ -1,0 +1,103 @@
+{
+ "id": "sophisticated-saas",
+ "name": "Sophisticated SaaS",
+ "useWhen": "Product-led explainers for a design-literate buyer; 'look how quiet and good our software is'.",
+ "avoidWhen": "Stories without a product to show.",
+ "palette": {
+  "roles": {
+   "ground": "#F7F8FA",
+   "ink": "#0F1720",
+   "accent": "#C02028",
+   "muted": "#667085",
+   "card": "#FFFFFF"
+  },
+  "usage": {
+   "accentMaxFrameShare": 0.1,
+   "shadow": "one soft shadow, never stacked"
+  }
+ },
+ "type": {
+  "display": {
+   "family": "Inter",
+   "weight": 650,
+   "tracking": "-0.025em",
+   "sizeScale": 1.0
+  },
+  "body": {
+   "family": "Inter",
+   "weight": 400,
+   "sizeScale": 0.33
+  },
+  "caption": {
+   "sizeScale": 0.27,
+   "weight": 500
+  },
+  "malayalam": {
+   "family": "Noto Sans Malayalam",
+   "weight": 600,
+   "lineHeight": 1.55,
+   "rule": "word or line animation only — never per character; a matra detached from its base is a broken glyph, not a design choice",
+   "minimumBodySize": "0.026 of frame height"
+  }
+ },
+ "composition": {
+  "grid": "card-based, 16px rhythm, one card dominant",
+  "hierarchy": "the interface is the hero, the copy is the caption"
+ },
+ "motion": {
+  "feel": "quiet confidence",
+  "entranceFrames": "10-16",
+  "driftPx": "4-8 (cards rise)",
+  "never": "floating rotations or 3D card tilts"
+ },
+ "transition": {
+  "default": "cut",
+  "language": [
+   "cut",
+   "dissolve between states"
+  ],
+  "forbidden": [
+   "glitch"
+  ]
+ },
+ "depth": {
+  "layers": 2,
+  "mechanism": "elevation by shadow and 1px border",
+  "blurUse": "for overlay cards only"
+ },
+ "light": {
+  "key": "soft ambient, even",
+  "contrastRatio": "~10:1"
+ },
+ "graphics": {
+  "rules": "rounded 12-16px cards, hairline borders, one accent element",
+  "textures": "none"
+ },
+ "components": {
+  "dashboard-panel": "primary",
+  "notification-stack": "primary",
+  "chat-exchange": "primary",
+  "stat-pair": "for proof",
+  "processing-flow": "for mechanism",
+  "logo-endcard": "last"
+ },
+ "componentMix": {
+  "dashboard-panel": "primary",
+  "notification-stack": "primary",
+  "chat-exchange": "primary",
+  "stat-pair": "for proof",
+  "processing-flow": "for mechanism",
+  "logo-endcard": "last"
+ },
+ "sound": {
+  "design": "subtle UI clicks",
+  "levels": "effects 20dB under",
+  "ambience": "none"
+ },
+ "references": [
+  "Linear",
+  "Cron",
+  "Raycast"
+ ],
+ "version": 1
+}

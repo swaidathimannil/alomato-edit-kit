@@ -1,0 +1,112 @@
+{
+  "id": "daylight-product",
+  "name": "Daylight Product",
+  "useWhen": "Showing the actual product on screen: dashboards, enquiry inboxes, follow-up sequences. Bright, ordinary working daylight — the software looks like something you use, not something in a sci-fi film.",
+  "avoidWhen": "Cinematic brand openers, or stories that need drama and darkness.",
+  "palette": {
+    "roles": {
+      "ground": "#F7F9FB",
+      "ink": "#14181F",
+      "accent": "#C02028",
+      "support": "#A65D17",
+      "muted": "#6A7381",
+      "surface": "#FFFFFF"
+    },
+    "usage": {
+      "accentMaxFrameShare": 0.1,
+      "groundIsWarmNotWhite": false,
+      "never": "blue/purple product gradients, glassmorphism, 3D floating phones"
+    }
+  },
+  "type": {
+    "display": {
+      "family": "Inter",
+      "weight": 650,
+      "tracking": "-0.02em",
+      "sizeScale": 1.0
+    },
+    "body": {
+      "family": "Inter",
+      "weight": 400,
+      "sizeScale": 0.34
+    },
+    "caption": {
+      "sizeScale": 0.28,
+      "weight": 500
+    },
+    "malayalam": {
+      "family": "Noto Sans Malayalam",
+      "weight": 600,
+      "lineHeight": 1.55,
+      "rule": "word or line animation only — never per character; a matra detached from its base is a broken glyph, not a design choice",
+      "minimumBodySize": "0.026 of frame height"
+    }
+  },
+  "composition": {
+    "grid": "UI-true — every screen mock aligns to the real product's own grid",
+    "hierarchy": "the product surface is the hero; type sits in the margin next to it",
+    "asymmetry": "surface offset to one side with a 3:2 ratio to copy",
+    "leadRoom": "keep 15% clear around any UI so it is not cropped by the frame"
+  },
+  "motion": {
+    "feel": "responsive, like good software",
+    "entranceFrames": "10-16",
+    "easing": "ease-out, slight overshoot on UI only",
+    "driftPx": "6-10 on parallax"
+  },
+  "transition": {
+    "default": "cut",
+    "language": [
+      "cut",
+      "quick dissolve between screens",
+      "push in on a UI element that becomes the next scene"
+    ],
+    "forbidden": [
+      "glitch",
+      "whip pan",
+      "3D card flips",
+      "screen shake"
+    ]
+  },
+  "depth": {
+    "layers": 2,
+    "mechanism": "one soft shadow under the product surface, everything else flat",
+    "blurUse": "background at 2-4px to isolate the surface"
+  },
+  "light": {
+    "key": "soft daylight, diffuse",
+    "contrastRatio": "~5:1",
+    "highlight": "white surface"
+  },
+  "graphics": {
+    "rules": "thin borders, tabular numerals, real UI chrome only when it is the actual product",
+    "textures": "none"
+  },
+  "components": {
+    "dashboard-panel": "primary — the enquiry dashboard",
+    "notification-stack": "primary — inbound leads arriving",
+    "chat-exchange": "for the WhatsApp conversation",
+    "processing-flow": "for what runs after the enquiry",
+    "stat-pair": "for before/after response times",
+    "lower-third": "for feature names",
+    "logo-endcard": "always last",
+    "cinematic-shot": "for the product in the world",
+    "device-shot": "for the screen it lives on"
+  },
+  "sound": {
+    "design": "narration plus clean UI feedback; no music",
+    "sfxCats": [
+      "notification",
+      "ui",
+      "keyboard",
+      "transition"
+    ],
+    "levels": "effects 16-24dB under the voice",
+    "ambience": "office room tone once, ≤-32dB"
+  },
+  "references": [
+    "Linear and Stripe product films",
+    "Notion feature tours",
+    "Apple 'Small Business' films"
+  ]
+}

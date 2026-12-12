@@ -1,0 +1,9 @@
+.alo-c-end__bg { position: absolute; inset: 0; background: var(--alo-bg);
+  background-image: radial-gradient(50% 40% at 50% 112%, rgba(192,32,40,.14), transparent 70%); }
+.alo-c-end__safe { position: relative; display: grid; place-items: center; height: 100%; }
+.alo-c-end__center { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.alo-c-end__mark { width: 128px; height: auto; }
+.alo-c-end__word { font-size: 58px; font-weight: 800; letter-spacing: -.045em; color: var(--alo-ink); }
+.alo-c-end__line { font-size: var(--alo-t-h3); font-weight: 600; color: var(--alo-muted); max-width: 24ch; margin-top: 4px; }
+.alo-c-end__rule { width: 84px; height: 4px; border-radius: 2px; background: var(--alo-grad-red); margin: 10px 0; }
+.alo-c-end__handle { font-size: 24px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--alo-gold); }

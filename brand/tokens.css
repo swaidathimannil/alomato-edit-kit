@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Alomato Design Tokens — the single source of truth for colour, type, space.
+   Derived from https://swaidathimannil.github.io/alomato/ (site :root values).
+   Never hard-code a colour in a composition. Use these variables.
+   ========================================================================== */
+
+:root {
+  /* ---- Core palette (locked — these are the site values) ---------------- */
+  --alo-bg: #FBF3EE;          /* warm background / canvas            */
+  --alo-surface: #FFFFFF;     /* white surface / cards               */
+  --alo-ink: #2E0D08;         /* primary dark: text, logo lockups    */
+  --alo-muted: #7C5A50;       /* muted brown: secondary text         */
+  --alo-red: #C02028;         /* primary red: brand accent           */
+  --alo-red-deep: #8E1218;    /* deep red: emphasis, gradient anchor */
+  --alo-gold: #A65D17;        /* warm accent: gradient end, data     */
+
+  /* ---- Derived tints (only these — no arbitrary mixing) ---------------- */
+  --alo-line: rgba(46, 13, 8, 0.08);        /* hairline borders        */
+  --alo-line-strong: rgba(46, 13, 8, 0.16); /* dividers on white       */
+  --alo-red-wash: rgba(192, 32, 40, 0.10);  /* pill / soft button fill */
+  --alo-red-edge: rgba(192, 32, 40, 0.22);  /* pill border             */
+  --alo-gold-wash: rgba(166, 93, 23, 0.10);
+  --alo-veil: rgba(251, 243, 238, 0.82);    /* frosted warm veil       */
+  --alo-ink-wash: rgba(46, 13, 8, 0.04);
+
+  /* ---- Gradients (the brand's only gradients) -------------------------- */
+  --alo-grad-brand: linear-gradient(92deg, var(--alo-red-deep), var(--alo-gold));
+  --alo-grad-red: linear-gradient(160deg, var(--alo-red) 0%, var(--alo-red-deep) 100%);
+  --alo-grad-warm: linear-gradient(180deg, #FFFFFF 0%, var(--alo-bg) 100%);
+
+  /* ---- Elevation ------------------------------------------------------- */
+  --alo-shadow: 0 18px 50px -18px rgba(46, 13, 8, 0.16);
+  --alo-shadow-soft: 0 8px 30px -14px rgba(46, 13, 8, 0.10);
+  --alo-shadow-lift: 0 30px 80px -28px rgba(46, 13, 8, 0.26);
+
+  /* ---- Radii ----------------------------------------------------------- */
+  --alo-radius: 26px;
+  --alo-radius-sm: 16px;
+  --alo-radius-pill: 999px;
+
+  /* ---- Typography ------------------------------------------------------ */
+  /* Malankara/Malayalam falls back to the bundled Noto Sans Malayalam: Latin
+     resolves first, Indic glyphs come from the second family. */
+  --alo-font: "Plus Jakarta Sans", "Noto Sans Malayalam", "Segoe UI", system-ui, sans-serif;
+  --alo-font-ml: "Noto Sans Malayalam", "Plus Jakarta Sans", system-ui, sans-serif;
+  /* Indic scripts need vertical room above and below the glyph box or the
+     matras collide between lines. Set by the engine's applyFormat(). */
+  --alo-lh-indic: 1.42;
+
+  /* Video type scale. Base = 1920px-wide canvas; scaled by --alo-type for 9:16 */
+  --alo-t-display: 148px;  /* hero claim        w800  -0.035em */
+  --alo-t-h1: 104px;       /* scene headline    w800  -0.03em  */
+  --alo-t-h2: 72px;        /* card headline     w700  -0.025em */
+  --alo-t-h3: 52px;        /* sub-head          w700  -0.02em  */
+  --alo-t-body: 38px;      /* supporting copy   w500  0        */
+  --alo-t-label: 26px;     /* eyebrow / label   w700  +0.14em uppercase */
+  --alo-t-stat: 220px;     /* data numerals     w800  -0.05em  */
+  --alo-t-mono: 24px;      /* counters / meta   w600  +0.08em tabular */
+
+  --alo-tracking-tight: -0.03em;
+  --alo-tracking-label: 0.14em;
+
+  /* ---- Spacing (8pt grid, scaled for video) ---------------------------- */
+  --alo-s1: 8px;   --alo-s2: 16px;  --alo-s3: 24px;  --alo-s4: 32px;
+  --alo-s5: 48px;  --alo-s6: 64px;  --alo-s7: 96px;  --alo-s8: 136px;
+
+  /* ---- Safe areas (set per aspect by the engine) ----------------------- */
+  --alo-safe-x: 136px;
+  --alo-safe-y: 136px;
+  /* Reserved band at the foot of vertical frames. A card's body copy must end
+     above this line; the burned-in captions own everything below it. The
+     caption box sits at bottom:11% and is one line tall (~90px), so 15% of
+     1920 = 288px clears it with room for a descender. */
+  --alo-caption-band: 0px;
+
+  /* ---- Motion signature (seconds, for JS reference — GSAP owns easing) - */
+  --alo-dur-enter: 0.55;
+  --alo-dur-exit: 0.32;
+  --alo-stagger: 0.09;
+}

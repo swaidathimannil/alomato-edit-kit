@@ -1,0 +1,40 @@
+{
+ "id": "chat-exchange",
+ "name": "Chat Exchange",
+ "family": "interface",
+ "purpose": "A real conversation in a message thread — customer left, agent right.",
+ "motion": "Arrives 10% large and settles to size while opacity smoothsteps in — a held breath, not a slide.",
+ "keyframes": false,
+ "tools": [
+  {
+   "name": "Bubble1",
+   "tool": "RectangleMask"
+  },
+  {
+   "name": "Bubble2",
+   "tool": "RectangleMask"
+  },
+  {
+   "name": "Msg1",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Msg2",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Bg",
+   "tool": "Background"
+  }
+ ],
+ "inputs": {
+  "Msg1": {
+   "StyledText": "string"
+  },
+  "Msg2": {
+   "StyledText": "string"
+  }
+ },
+ "docs": "Keep each message to one line at 1080 wide. This is illustrative UI, not a screenshot of deployed functionality — never present it as a real capture.",
+ "setting": "chat-exchange.setting"
+}

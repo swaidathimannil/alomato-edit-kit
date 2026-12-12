@@ -1,0 +1,116 @@
+{
+  "id": "analytical-report",
+  "name": "Analytical Report",
+  "useWhen": "Where the argument is quantitative: response times, conversion, hours saved, funnel drop-off. Cool-headed, precise, and it makes numbers look designed rather than dumped on screen.",
+  "avoidWhen": "Emotion-led scenes — the register flattens feeling.",
+  "palette": {
+    "roles": {
+      "ground": "#FBFBFC",
+      "ink": "#0F172A",
+      "accent": "#C02028",
+      "support": "#A65D17",
+      "muted": "#64748B",
+      "grid": "#E2E8F0",
+      "up": "#A65D17"
+    },
+    "usage": {
+      "accentMaxFrameShare": 0.09,
+      "groundIsWarmNotWhite": false,
+      "never": "rainbow series colours, 3D pie charts, drop shadows on bars, hexagon grids"
+    }
+  },
+  "type": {
+    "display": {
+      "family": "Inter",
+      "weight": 650,
+      "tracking": "-0.02em",
+      "sizeScale": 1.0
+    },
+    "body": {
+      "family": "Inter",
+      "weight": 400,
+      "sizeScale": 0.33
+    },
+    "caption": {
+      "sizeScale": 0.27,
+      "weight": 500
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weight": 500,
+      "note": "all figures, tabular, never proportional"
+    },
+    "malayalam": {
+      "family": "Noto Sans Malayalam",
+      "weight": 600,
+      "lineHeight": 1.55,
+      "rule": "word or line animation only — never per character; a matra detached from its base is a broken glyph, not a design choice",
+      "minimumBodySize": "0.026 of frame height"
+    }
+  },
+  "composition": {
+    "grid": "chart occupies the upper two-thirds; the finding is written below in one line",
+    "hierarchy": "one chart, one claim, one accent — never two competing readings",
+    "asymmetry": "axis anchored left, annotation floating right",
+    "leadRoom": "clear space around the chart equal to 10% of frame width"
+  },
+  "motion": {
+    "feel": "data arriving, not animating for show",
+    "entranceFrames": "16-24",
+    "easing": "ease-out on bar growth; no overshoot",
+    "driftPx": "0",
+    "never": "bouncing bars, spinning charts, animated 3D, counting that outpaces reading"
+  },
+  "transition": {
+    "default": "cut",
+    "language": [
+      "cut",
+      "dissolve between related charts",
+      "wipe along the axis"
+    ],
+    "forbidden": [
+      "glitch",
+      "whip pan",
+      "zoom blur",
+      "particle effects"
+    ]
+  },
+  "depth": {
+    "layers": 1,
+    "mechanism": "flat — the data is the depth",
+    "blurUse": "none"
+  },
+  "light": {
+    "key": "n/a",
+    "contrastRatio": "~14:1 on type",
+    "highlight": "white ground"
+  },
+  "graphics": {
+    "rules": "2px bars, hairline grid, direct labels on the data (no legend), one accent colour for the finding",
+    "textures": "none"
+  },
+  "components": {
+    "kinetic-number": "primary — the headline figure",
+    "stat-pair": "primary — before versus after",
+    "dashboard-panel": "for the real product view",
+    "processing-flow": "for where the funnel leaks",
+    "lower-third": "for source and method",
+    "chapter-title": "for section turns",
+    "logo-endcard": "always last"
+  },
+  "sound": {
+    "design": "narration plus a single data tick per reveal; no music",
+    "sfxCats": [
+      "tick",
+      "ui",
+      "transition"
+    ],
+    "levels": "effects 20-28dB under the voice",
+    "ambience": "none"
+  },
+  "references": [
+    "The Economist charts",
+    "FT Visual & Data Journalism",
+    "Our World in Data"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "segments": [
+    {
+      "id": "seg-01",
+      "start": 0,
+      "end": 1.78,
+      "text": "It's 11:47 at night."
+    },
+    {
+      "id": "seg-02",
+      "start": 2.06,
+      "end": 5.32,
+      "text": "A customer just messaged three interior studios at once."
+    },
+    {
+      "id": "seg-03",
+      "start": 5.4,
+      "end": 6.28,
+      "text": "Two of them are asleep."
+    },
+    {
+      "id": "seg-04",
+      "start": 6.74,
+      "end": 8.28,
+      "text": "The third answers in under a minute."
+    },
+    {
+      "id": "seg-05",
+      "start": 8.48,
+      "end": 10.18,
+      "text": "Guess which one gets the project."
+    },
+    {
+      "id": "seg-06",
+      "start": 10.44,
+      "end": 12.92,
+      "text": "Most businesses don't lose customers on price."
+    },
+    {
+      "id": "seg-07",
+      "start": 13.12,
+      "end": 14.24,
+      "text": "They lose them in the gap."
+    },
+    {
+      "id": "seg-08",
+      "start": 14.46,
+      "end": 17.96,
+      "text": "The eight hours between someone showing interest, and someone replying."
+    },
+    {
+      "id": "seg-09",
+      "start": 18.34,
+      "end": 19.8,
+      "text": "Lead capture, qualification,"
+    },
+    {
+      "id": "seg-10",
+      "start": 20.32,
+      "end": 21.02,
+      "text": "booking, follow-up."
+    },
+    {
+      "id": "seg-11",
+      "start": 21.5,
+      "end": 26.4,
+      "text": "Four steps that decide whether that enquiry becomes revenue, or a phone number you never call back."
+    },
+    {
+      "id": "seg-12",
+      "start": 26.62,
+      "end": 29.24,
+      "text": "Right now, all four depend on a person remembering."
+    },
+    {
+      "id": "seg-13",
+      "start": 29.24,
+      "end": 31.08,
+      "text": "So we replaced the remembering."
+    },
+    {
+      "id": "seg-14",
+      "start": 31.54,
+      "end": 33.54,
+      "text": "A system answers in the customer's language,"
+    },
+    {
+      "id": "seg-15",
+      "start": 34.04,
+      "end": 39.16,
+      "text": "asks the three questions that matter, holds a real calendar slot, and follows up on its own clock."
+    },
+    {
+      "id": "seg-16",
+      "start": 39.3,
+      "end": 40.74,
+      "text": "No dashboard to babysit."
+    },
+    {
+      "id": "seg-17",
+      "start": 41.02,
+      "end": 42.28,
+      "text": "No lead waiting for morning."
+    },
+    {
+      "id": "seg-18",
+      "start": 42.58,
+      "end": 44.16,
+      "text": "Same team. Same enquiries."
+    },
+    {
+      "id": "seg-19",
+      "start": 44.58,
+      "end": 45.72,
+      "text": "Nothing lost in the gap."
+    },
+    {
+      "id": "seg-20",
+      "start": 45.94,
+      "end": 46.96,
+      "text": "That's the whole idea."
+    }
+  ]
+}

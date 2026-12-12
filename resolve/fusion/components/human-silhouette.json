@@ -1,0 +1,64 @@
+{
+  "id": "human-silhouette",
+  "name": "Human Silhouette",
+  "family": "human",
+  "purpose": "A figure in a room without needing a model release — a person implied, not depicted.",
+  "blurb": "Use silhouette when you need 'a person, late at night' and have no footage and no release. It is honest: it depicts presence, not a specific person.",
+  "motion": "Counter-directional parallax: layers move at different rates so depth is visible.",
+  "keyframes": false,
+  "inputs": {},
+  "tools": [
+    {
+      "name": "Shape",
+      "tool": "EllipseMask",
+      "inputs": {
+        "Width": 0.16,
+        "Height": 0.34,
+        "Soft Edge": 0.02,
+        "Center": {
+          "1": 0.5,
+          "2": 0.56
+        }
+      }
+    },
+    {
+      "name": "Body",
+      "tool": "Background",
+      "inputs": {
+        "TopLeftRed": 0.11,
+        "TopLeftGreen": 0.051,
+        "TopLeftBlue": 0.031
+      }
+    },
+    {
+      "name": "Light",
+      "tool": "EllipseMask",
+      "inputs": {
+        "Width": 0.7,
+        "Height": 0.5,
+        "Soft Edge": 0.4,
+        "Center": {
+          "1": 0.5,
+          "2": 0.3
+        }
+      }
+    },
+    {
+      "name": "Bg",
+      "tool": "Background",
+      "inputs": {
+        "TopLeftRed": 0.129,
+        "TopLeftGreen": 0.063,
+        "TopLeftBlue": 0.043,
+        "BottomLeftRed": 0.29,
+        "BottomLeftGreen": 0.106,
+        "BottomLeftBlue": 0.075
+      }
+    }
+  ],
+  "docs": "DO NOT USE in Alomato films. This component depicts a person, and studio direction forbids any person on screen. It is retained for other projects only. For the same beat use the trace of a person: environment-shot on the room they left, cinematic-shot on the desk still lit, device-shot on the phone face-up.",
+  "version": 1,
+  "choreo": "drift",
+  "brandPolicy": "not-usable",
+  "brandPolicyNote": "No people appear on screen in this brand."
+}

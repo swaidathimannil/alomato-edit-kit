@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Alomato Edit Kit — player</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../brand/tokens.css">
+  <link rel="stylesheet" href="../brand/brand.css">
+  <link rel="stylesheet" href="../library/cards/cards.css">
+  <link rel="stylesheet" href="player.css">
+</head>
+<body>
+  <div class="alo-frame" id="alo-frame">
+    <div class="alo-canvas" id="alo-stage"></div>
+  </div>
+  <script src="../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="kit.js"></script>
+  <script type="module">
+    import { CARDS } from "../library/cards/index.js";
+    window.__ALO_CARDS__ = { CARDS };
+  </script>
+  <script type="module" src="runtime.js"></script>
+</body>
+</html>

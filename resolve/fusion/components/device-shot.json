@@ -1,0 +1,113 @@
+{
+  "id": "device-shot",
+  "name": "Device Shot",
+  "family": "interface",
+  "purpose": "A phone or laptop held over a real shot, showing the interface the story is about.",
+  "blurb": "Interface proof works when the device sits in the world it belongs to. Footage is the ground; the device panel is drawn over it with the message thread inside. This is the difference between 'a dashboard slide' and 'a designer's phone at 11:47 PM'.",
+  "choreo": "settle",
+  "media": true,
+  "keyframes": false,
+  "motion": "The device settles 10% down to size over 16 frames while the ground shot holds steady.",
+  "inputs": {
+    "Title": {
+      "type": "text",
+      "default": ""
+    },
+    "Line1": {
+      "type": "text",
+      "default": ""
+    },
+    "Line2": {
+      "type": "text",
+      "default": ""
+    }
+  },
+  "tools": [
+    {
+      "name": "Footage",
+      "tool": "MediaIn",
+      "inputs": {
+        "Source": "",
+        "Opacity": 1
+      }
+    },
+    {
+      "name": "Panel",
+      "tool": "RectangleMask",
+      "inputs": {
+        "Soft Edge": 0.02,
+        "Width": 0.62,
+        "Height": 0.46,
+        "Center": {
+          "1": 0.5,
+          "2": 0.5
+        }
+      }
+    },
+    {
+      "name": "Title",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "",
+        "Size": 0.026,
+        "Font": "Inter",
+        "Style": "Semibold",
+        "Red1": 0.18,
+        "Green1": 0.05,
+        "Blue1": 0.03,
+        "Center": {
+          "1": 0.5,
+          "2": 0.36
+        },
+        "HorizontalJustification": 0
+      }
+    },
+    {
+      "name": "Line1",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "",
+        "Size": 0.021,
+        "Font": "Inter",
+        "Style": "Regular",
+        "Red1": 0.18,
+        "Green1": 0.05,
+        "Blue1": 0.03,
+        "Center": {
+          "1": 0.5,
+          "2": 0.47
+        },
+        "HorizontalJustification": 0
+      }
+    },
+    {
+      "name": "Line2",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "",
+        "Size": 0.021,
+        "Font": "Inter",
+        "Style": "Regular",
+        "Red1": 0.18,
+        "Green1": 0.05,
+        "Blue1": 0.03,
+        "Center": {
+          "1": 0.5,
+          "2": 0.53
+        },
+        "HorizontalJustification": 0
+      }
+    },
+    {
+      "name": "Bg",
+      "tool": "Background",
+      "inputs": {
+        "BackgroundAlpha": 1,
+        "TopLeftRed": 0.98,
+        "TopLeftGreen": 0.95,
+        "TopLeftBlue": 0.93
+      }
+    }
+  ],
+  "docs": "Apply over footage of a scene (media required); the device panel is drawn on top. Bind `Title`, `Line1`, `Line2` to the message thread or interface state the beat is about — three short lines, not a paragraph. This is how interface proof stays inside the world of the film instead of becoming a dashboard slide."
+}

@@ -1,0 +1,91 @@
+{
+  "id": "chat-exchange",
+  "name": "Chat Exchange",
+  "family": "interface",
+  "purpose": "A real conversation in a message thread — customer left, agent right.",
+  "blurb": "Two bubbles, aligned by speaker, with the reply in brand red. The asymmetry of the alignment is what makes it read as conversation instead of two text blocks.",
+  "motion": "Arrives 10% large and settles to size while opacity smoothsteps in — a held breath, not a slide.",
+  "keyframes": false,
+  "inputs": {
+    "Msg1": {
+      "StyledText": "string"
+    },
+    "Msg2": {
+      "StyledText": "string"
+    }
+  },
+  "tools": [
+    {
+      "name": "Bubble1",
+      "tool": "RectangleMask",
+      "inputs": {
+        "Width": 0.62,
+        "Height": 0.075,
+        "Soft Edge": 0.01,
+        "Center": {
+          "1": 0.42,
+          "2": 0.34
+        }
+      }
+    },
+    {
+      "name": "Bubble2",
+      "tool": "RectangleMask",
+      "inputs": {
+        "Width": 0.58,
+        "Height": 0.075,
+        "Soft Edge": 0.01,
+        "Center": {
+          "1": 0.58,
+          "2": 0.46
+        }
+      }
+    },
+    {
+      "name": "Msg1",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "Do you have space in March?",
+        "Size": 0.024,
+        "Font": "Inter",
+        "Style": "Regular",
+        "Red1": 0.11,
+        "Green1": 0.051,
+        "Blue1": 0.031,
+        "Center": {
+          "1": 0.42,
+          "2": 0.34
+        }
+      }
+    },
+    {
+      "name": "Msg2",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "We do — here are three dates.",
+        "Size": 0.024,
+        "Font": "Inter",
+        "Style": "Regular",
+        "Red1": 1,
+        "Green1": 0.953,
+        "Blue1": 0.933,
+        "Center": {
+          "1": 0.58,
+          "2": 0.46
+        }
+      }
+    },
+    {
+      "name": "Bg",
+      "tool": "Background",
+      "inputs": {
+        "TopLeftRed": 0.11,
+        "TopLeftGreen": 0.051,
+        "TopLeftBlue": 0.031
+      }
+    }
+  ],
+  "docs": "Keep each message to one line at 1080 wide. This is illustrative UI, not a screenshot of deployed functionality — never present it as a real capture.",
+  "version": 1,
+  "choreo": "settle"
+}

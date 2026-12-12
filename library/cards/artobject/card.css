@@ -1,0 +1,137 @@
+/* Object-led composition. The object occupies the off-centre mass; type sits
+   against it. Nothing here is a filter — depth is layering and scale. */
+
+.alo-c-artobj { overflow: hidden; }
+.alo-c-artobj__scene { position: absolute; inset: 0; pointer-events: none; }
+.alo-c-artobj__scene[data-layer="mid"] { display: flex; align-items: center; }
+
+/* ---- Type placement ---------------------------------------------------- */
+.alo-c-artobj__type {
+  z-index: 3; display: flex; flex-direction: column; justify-content: center;
+  gap: clamp(10px, 1.2vh, 22px); max-width: 46%;
+}
+body.fmt-vertical .alo-c-artobj__type { max-width: 100%; justify-content: flex-end; padding-bottom: calc(var(--alo-safe-y) + var(--alo-caption-band, 0px) + 40px); }
+.alo-c-artobj--right .alo-c-artobj__type { margin-left: auto; }
+.alo-c-artobj--left .alo-c-artobj__type { margin-right: auto; }
+.alo-c-artobj--top .alo-c-artobj__type { justify-content: flex-start; padding-top: calc(var(--alo-safe-y) + 20px); max-width: 70%; }
+.alo-c-artobj--top .alo-c-artobj__scene[data-layer="mid"] { align-items: flex-end; padding-bottom: 60px; }
+
+.alo-c-artobj__title {
+  font-size: clamp(46px, 5.6vh, 88px); font-weight: 800; line-height: 1.02;
+  letter-spacing: -0.032em; margin: 0; max-width: 15ch; text-wrap: balance;
+}
+.alo-c-artobj__title.alo-indic { line-height: 1.3; letter-spacing: 0; }
+.alo-c-artobj__sub {
+  font-size: clamp(21px, 2.4vh, 32px); font-weight: 500; line-height: 1.46;
+  color: var(--alo-muted); margin: 0; max-width: 26ch;
+}
+.alo-c-artobj__sub.alo-indic { line-height: 1.62; }
+
+/* ---- Shared object frame ----------------------------------------------- */
+.alo-obj { position: relative; }
+
+/* ---- Phone ------------------------------------------------------------- */
+.alo-c-artobj--right .alo-obj--phone { margin-left: auto; }
+.alo-obj--phone {
+  width: clamp(300px, 34vh, 460px); aspect-ratio: 9 / 18.6;
+  border-radius: 46px; padding: 12px;
+  background: linear-gradient(160deg, #2E0D08, #4a1c12);
+  box-shadow: var(--alo-shadow-lift);
+  transform: rotate(-3deg);
+}
+body.fmt-vertical .alo-obj--phone { width: 400px; }
+.alo-obj__body { position: relative; width: 100%; height: 100%; border-radius: 36px; overflow: hidden;
+  background: #170503; }
+.alo-obj__notch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+  width: 34%; height: 16px; border-radius: 10px; background: rgba(0,0,0,0.7); z-index: 3; }
+.alo-obj__screen { position: absolute; inset: 0; padding: 52px 22px 24px; display: flex; flex-direction: column; gap: 16px; }
+.alo-obj__time {
+  font-size: 30px; font-weight: 700; color: rgba(251,243,238,0.8);
+  font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
+}
+.alo-obj__threads { display: flex; flex-direction: column; gap: 12px; }
+.alo-obj__thread {
+  display: flex; align-items: center; gap: 10px; padding: 13px 14px; border-radius: 16px;
+  background: rgba(251, 243, 238, 0.07); border: 1px solid rgba(251, 243, 238, 0.08);
+}
+.alo-obj__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--alo-red); flex: none;
+  box-shadow: 0 0 0 3px rgba(192,32,40,0.18); }
+.alo-obj__th-t { font-size: 19px; font-weight: 600; color: rgba(251,243,238,0.94); flex: 1; }
+.alo-obj__th-m { font-size: 15px; font-weight: 600; color: rgba(251,243,238,0.42); font-variant-numeric: tabular-nums; }
+.alo-obj__glow { position: absolute; inset: -30% -30% auto; height: 60%;
+  background: radial-gradient(60% 100% at 50% 0%, rgba(192,32,40,0.5), transparent 70%); pointer-events: none; }
+
+/* ---- Clock ------------------------------------------------------------- */
+.alo-obj--clock {
+  width: clamp(240px, 30vh, 400px); aspect-ratio: 1; border-radius: 50%;
+  border: 2px solid var(--alo-line-strong); background: var(--alo-surface);
+  box-shadow: var(--alo-shadow); display: grid; place-items: center;
+}
+.alo-c-artobj--right .alo-obj--clock { margin-left: auto; margin-right: 10%; }
+.alo-obj__dial { position: absolute; inset: 14px; border-radius: 50%;
+  background-image: conic-gradient(from 0deg, var(--alo-line-strong) 0 1deg, transparent 1deg 30deg);
+  opacity: 0.5; }
+.alo-obj__hand { position: absolute; left: 50%; bottom: 50%; border-radius: 4px;
+  transform-origin: 50% 100%; background: var(--alo-ink); }
+.alo-obj__hand--h { width: 8px; height: 30%; margin-left: -4px; }
+.alo-obj__hand--m { width: 5px; height: 42%; margin-left: -2.5px; background: var(--alo-red); }
+.alo-obj__pin { position: absolute; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--alo-ink); }
+.alo-obj__clockval {
+  position: absolute; bottom: 18%; left: 50%; transform: translateX(-50%);
+  font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: var(--alo-red-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Stack ------------------------------------------------------------- */
+.alo-obj--stack {
+  width: clamp(320px, 38vh, 480px); height: clamp(260px, 32vh, 380px);
+  position: relative;
+}
+.alo-c-artobj--right .alo-obj--stack { margin-left: auto; }
+.alo-obj__tile {
+  position: absolute; left: 0; right: 0; top: calc(var(--i) * 84px);
+  background: var(--alo-surface); border-radius: var(--alo-radius-sm);
+  border: 1px solid var(--alo-line); box-shadow: var(--alo-shadow-soft);
+  padding: 20px 22px; display: flex; align-items: center; gap: 14px;
+}
+.alo-obj__t-t { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; flex: 1; }
+.alo-obj__t-m { font-size: 19px; color: var(--alo-muted); font-weight: 500; }
+.alo-obj__t-s { font-size: 16px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--alo-red); }
+
+/* ---- Door (a threshold, a gap) ----------------------------------------- */
+.alo-obj--door {
+  width: clamp(260px, 32vh, 420px); aspect-ratio: 0.62;
+  background: var(--alo-ink); border-radius: 6px 6px 0 0; overflow: hidden;
+  position: absolute; bottom: 0; right: 12%;
+}
+.alo-obj__slab { position: absolute; inset: 0; background: linear-gradient(180deg, #3a150d, #1c0704); }
+.alo-obj__light {
+  position: absolute; left: 8%; right: 8%; top: 10%; height: 82%;
+  background: linear-gradient(180deg, rgba(251,243,238,0.9), rgba(166,93,23,0.35));
+  transform-origin: bottom center;
+}
+
+/* ---- Rings (a loop, a cycle) ------------------------------------------- */
+.alo-obj--rings { width: clamp(260px, 32vh, 400px); aspect-ratio: 1; display: grid; place-items: center; }
+.alo-c-artobj--right .alo-obj--rings { margin-left: auto; margin-right: 8%; }
+.alo-obj__ring {
+  position: absolute; border-radius: 50%; border: 2px solid var(--alo-red-edge);
+  width: calc(46% + var(--r) * 22%); aspect-ratio: 1;
+}
+.alo-obj__ring:nth-child(2) { border-color: var(--alo-gold-wash); border-width: 3px; }
+.alo-obj__ring:nth-child(3) { border-color: var(--alo-line-strong); border-style: dashed; }
+.alo-obj__core { width: 22%; aspect-ratio: 1; border-radius: 50%; background: var(--alo-grad-red); }
+
+/* ---- Backdrop ---------------------------------------------------------- */
+.alo-c-artobj__glowpatch {
+  position: absolute; right: -12%; top: 12%; width: 62%; aspect-ratio: 1;
+  background: radial-gradient(circle at 50% 50%, var(--alo-red-wash), transparent 66%);
+}
+.alo-c-artobj--ink { background: var(--alo-ink); color: var(--alo-bg); }
+.alo-c-artobj--ink .alo-c-artobj__title { color: var(--alo-bg); }
+.alo-c-artobj--ink .alo-c-artobj__sub { color: rgba(251,243,238,0.7); }
+.alo-c-artobj--ink .alo-eyebrow { color: var(--alo-gold); }
+.alo-c-artobj--ink .alo-eyebrow::before { background: var(--alo-gold); }
+.alo-c-artobj--ink .alo-grain { mix-blend-mode: screen; opacity: 0.1; }

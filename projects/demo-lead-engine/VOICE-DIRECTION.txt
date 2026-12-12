@@ -1,0 +1,46 @@
+VOICE-DIRECTION — Alomato · "The 11:47 PM enquiry"
+
+WHAT THIS IS
+A 45-second vertical brand film for an AI automation studio. The narrator is the
+builder himself — calm, specific, quietly confident. He has seen this problem in
+real businesses and is not selling excitement.
+
+VOICE
+- Perceived age: 30s. Gender: masculine.
+- Accent: Indian English, neutral urban (Kerala/ Bengaluru register). Not
+  American, not British, not exaggerated.
+- Texture: warm, mid-low register, slightly dry. Small amounts of breath.
+- Archetype: knowledgeable builder explaining something obvious that nobody
+  has fixed. Closest documented personas: <Sadaltager> (knowledgeable),
+  <Charon> (informative), <Alnilam> (firm). Do not pick an "advert" voice.
+
+PACE AND RHYTHM
+- 145-160 words per minute. Deliberate, never rushed.
+- Land the numbers. "Eight hours" and "under a minute" both get a small beat
+  after them — the contrast is the argument.
+- Trailing-off is banned. Every sentence ends on a full stop, not a shrug.
+
+EMOTION CURVE
+1. Open: low, close, almost conspiratorial. (0-8s)
+2. Problem: steady, matter-of-fact. Not angry. (8-22s)
+3. Turn: a lift — "so we replaced the remembering." (22-26s)
+4. Proof: quick, confident, list-like but warm. (26-38s)
+5. Close: settle. Quiet. Certain. (38-45s)
+
+WHAT TO AVOID
+- No upspeak. No "salesy" brightness. No smiling-through-the-whole-thing.
+- Do not pause longer than a full beat at the top — the vertical format needs
+  the first line inside 0.8 seconds.
+- Do not emphasise "AI". Emphasise time and loss.
+
+STYLE FIELD (paste into Google AI Studio's style/instruction field)
+Calm, warm, confident Indian English narrator in his thirties. Measured pace,
+low-mid register, dry delivery, factual rather than promotional. Slight lift of
+energy on the solution. No upspeak.
+
+TAGS IN THIS SCRIPT
+Only documented inline vocal events are used: <short pause>, <long pause>,
+<breath>, <sigh>, <gasp>. The turn that begins "Lead capture, qualification…"
+should be generated with a low, serious Style; the closing two lines with a
+slightly lifted, settled Style. Sustained emotions are never inline tags, and
+nothing in this script is ever converted to square brackets.

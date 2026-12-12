@@ -1,0 +1,21 @@
+{
+  "project": "starter-project",
+  "title": "Starter",
+  "format": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 10,
+  "audio": null,
+  "captions": { "enabled": false, "style": "word", "maxWords": 5 },
+  "scenes": [
+    { "id": "hook", "card": "hero", "at": 0,
+      "data": { "eyebrow": "Eyebrow", "headline": "The one claim this film makes.",
+                "sub": "One line that grounds it.", "kicker": "Optional kicker" } },
+    { "id": "beat", "card": "statement", "at": 4,
+      "data": { "eyebrow": "The point", "text": "A single sentence that earns the next scene." } },
+    { "id": "close", "card": "cta", "at": 7,
+      "data": { "headline": "The ask.", "sub": "Why now.", "action": "Do the thing",
+                "detail": "alomato.auto@gmail.com" } }
+  ]
+}

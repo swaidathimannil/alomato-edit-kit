@@ -1,0 +1,14 @@
+.alo-c-statement__safe { position: relative; display: flex; flex-direction: column; justify-content: center; height: 100%; gap: 24px; }
+body.fmt-vertical .alo-c-statement__safe { padding-bottom: 120px; }
+.alo-c-statement__text { font-size: var(--alo-t-h1); font-weight: 800; line-height: 1.06;
+  letter-spacing: -0.032em; margin: 0; max-width: 22ch; }
+body.fmt-vertical .alo-c-statement__text { max-width: 16ch; }
+.alo-c-statement__sub { max-width: 28ch; }
+.alo-c-statement.is-surface { background: var(--alo-surface); }
+.alo-c-statement.is-ink { background: var(--alo-ink); color: var(--alo-bg); }
+.alo-c-statement.is-ink .alo-c-statement__sub { color: rgba(251,243,238,.72); }
+.alo-c-statement.is-ink .alo-eyebrow { color: #E8A6A0; }
+.alo-c-statement.is-ink .alo-strong { color: #F2B7A6; }
+.alo-c-statement.is-ink .alo-mark::after { opacity: .34; }
+.alo-c-statement__wash-dark { background: radial-gradient(60% 46% at 84% 12%, rgba(192,32,40,.34), transparent 68%),
+  radial-gradient(50% 40% at 4% 96%, rgba(166,93,23,.22), transparent 74%); }

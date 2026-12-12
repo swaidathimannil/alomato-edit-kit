@@ -1,0 +1,454 @@
+{
+  "hero": {
+    "eyebrow": "Alomato · automation",
+    "headline": "The enquiry you answer at 11:47 PM is worth ₹1.5 lakh.",
+    "sub": "Lead capture, follow-up and records — handled by a system, not by a person who should be asleep.",
+    "kicker": "A real build, not a demo"
+  },
+  "statement": {
+    "eyebrow": "The gap",
+    "text": "Your best customers do not wait until morning.",
+    "sub": "They message three studios at once. The first reply usually wins.",
+    "tone": "warm"
+  },
+  "stat": {
+    "label": "Reply time",
+    "value": 60,
+    "suffix": "s",
+    "note": "The average business takes 8 hours. The system takes one minute.",
+    "source": "Measured across three client builds",
+    "color": "grad"
+  },
+  "compare": {
+    "eyebrow": "Before / After",
+    "left": {
+      "label": "Today",
+      "title": "Leads sit in a phone",
+      "items": [
+        "9-hour average reply",
+        "No record of who asked",
+        "Follow-up happens if someone remembers"
+      ]
+    },
+    "right": {
+      "label": "With the system",
+      "title": "Every lead answered",
+      "items": [
+        "58-second first reply",
+        "Qualified and filed automatically",
+        "Follow-up runs on its own clock"
+      ]
+    },
+    "verdict": "Same team. Same leads. Nothing lost in the gap."
+  },
+  "process": {
+    "eyebrow": "How it works",
+    "title": "Four steps, fully wired.",
+    "steps": [
+      {
+        "title": "Catch",
+        "note": "WhatsApp and email land in one place."
+      },
+      {
+        "title": "Qualify",
+        "note": "The agent asks the three questions that matter."
+      },
+      {
+        "title": "Book",
+        "note": "The calendar slot is offered and held."
+      },
+      {
+        "title": "Follow up",
+        "note": "Silence gets a second, gentler nudge."
+      }
+    ]
+  },
+  "timeline": {
+    "eyebrow": "One enquiry, one hour",
+    "title": "What happens after the message.",
+    "events": [
+      {
+        "label": "00:00",
+        "title": "Message arrives",
+        "note": "From a paid ad, at night."
+      },
+      {
+        "label": "00:58",
+        "title": "First reply",
+        "note": "Qualified, in the customer's language."
+      },
+      {
+        "label": "06:30",
+        "title": "Slot held",
+        "note": "Calendar checked against real availability."
+      },
+      {
+        "label": "Next day",
+        "title": "Confirmed",
+        "note": "Reminder sent, record filed.",
+        "highlight": true
+      }
+    ]
+  },
+  "bars": {
+    "eyebrow": "Where the money leaks",
+    "title": "Enquiries answered per 100 received.",
+    "series": [
+      {
+        "label": "Same day, manual",
+        "value": 41
+      },
+      {
+        "label": "After a reminder",
+        "value": 63
+      },
+      {
+        "label": "Automated capture",
+        "value": 96,
+        "highlight": true
+      }
+    ],
+    "source": "Client data, interior design studio, 90-day sample"
+  },
+  "quote": {
+    "text": "A missed reply is not a marketing problem. It is an operations problem with a deadline.",
+    "attribution": "Swaid Athimannil",
+    "role": "Alomato",
+    "eyebrow": "The principle"
+  },
+  "list": {
+    "eyebrow": "What the system covers",
+    "title": "The work nobody should be doing.",
+    "items": [
+      {
+        "title": "First reply",
+        "note": "Instant, in the customer's language, on the channel they used."
+      },
+      {
+        "title": "Qualification",
+        "note": "Budget, timeline, intent — asked once, recorded."
+      },
+      {
+        "title": "Booking",
+        "note": "Written to the real calendar with a held slot."
+      },
+      {
+        "title": "Recall",
+        "note": "No-shows and quiet leads come back on schedule."
+      }
+    ],
+    "numbered": true
+  },
+  "ui": {
+    "eyebrow": "Inside the build",
+    "title": "Three enquiries, one inbox, zero missed.",
+    "app": {
+      "name": "Lead engine",
+      "rows": [
+        {
+          "title": "Ayesha K.",
+          "meta": "3BHK interiors · replied 58s",
+          "state": "New"
+        },
+        {
+          "title": "Nikhil R.",
+          "meta": "Commercial fit-out · replied 61s",
+          "state": "New"
+        },
+        {
+          "title": "Meera S.",
+          "meta": "Renovation · replied 44s",
+          "state": "Pending"
+        }
+      ]
+    },
+    "resolveTo": "Booked",
+    "callout": "Every row was answered before anyone on the team woke up."
+  },
+  "cta": {
+    "eyebrow": "Next step",
+    "headline": "Find out what your gap is costing.",
+    "sub": "A free 20-minute audit of how leads move through your business today.",
+    "action": "Get the free audit",
+    "detail": "20 minutes · no pitch deck · alomato.auto@gmail.com"
+  },
+  "loop": {
+    "eyebrow": "The loop",
+    "title": "It stays fixed without you.",
+    "note": "Every enquiry feeds the system that prevents the next lost one.",
+    "nodes": [
+      "Enquiry",
+      "Qualify",
+      "Book",
+      "Follow up",
+      "Record"
+    ],
+    "center": {
+      "value": "0",
+      "label": "leads lost"
+    }
+  },
+  "lower-third": {
+    "kind": "name",
+    "name": "Swaid Athimannil",
+    "role": "Alomato · AI automation studio",
+    "kicker": "Builder"
+  },
+  "section": {
+    "number": 2,
+    "label": "The build",
+    "title": "From audit to autopilot.",
+    "sub": "Four steps, one builder, no agency layers in between."
+  },
+  "kpi-row": {
+    "eyebrow": "Across three live builds",
+    "title": "The system pays for itself.",
+    "items": [
+      {
+        "value": "58",
+        "suffix": "s",
+        "label": "Average first reply"
+      },
+      {
+        "value": "96",
+        "suffix": "%",
+        "label": "Enquiries answered"
+      },
+      {
+        "value": "1.5",
+        "prefix": "₹",
+        "suffix": "L",
+        "label": "Fees recovered each month"
+      }
+    ],
+    "source": "Client-reported, 90-day windows"
+  },
+  "donut": {
+    "eyebrow": "The empty chair problem",
+    "title": "One in four slots goes unfilled.",
+    "percent": 26,
+    "centerLabel": "appointments missed",
+    "note": "Reminders and no-show recovery close most of this gap in the first month.",
+    "source": "Dental clinic, 6-month baseline"
+  },
+  "versus": {
+    "eyebrow": "Common assumption",
+    "myth": "Automation means replacing people.",
+    "reality": "It means nobody spends their day chasing the same enquiry twice.",
+    "takeaway": "The team does the work only people can do."
+  },
+  "mechanism": {
+    "eyebrow": "The build",
+    "title": "One engine, four parts.",
+    "parts": [
+      {
+        "title": "Trigger",
+        "note": "A message, a form, a missed call."
+      },
+      {
+        "title": "Agent",
+        "note": "Reads intent, asks the right question."
+      },
+      {
+        "title": "Record",
+        "note": "Written to the CRM and the calendar."
+      },
+      {
+        "title": "Follow-up",
+        "note": "Scheduled, not remembered."
+      }
+    ],
+    "foot": "Built on n8n, wired into the tools the team already uses."
+  },
+  "chapter": {
+    "index": 2,
+    "total": 4,
+    "label": "The build",
+    "title": "What actually happens at 11:47 PM."
+  },
+  "end-card": {
+    "line": "Systems, not promises.",
+    "handle": "alomato.auto"
+  },
+  "opening": {
+    "layout": "split",
+    "time": "11:47",
+    "meridiem": "PM",
+    "eyebrow": "Tuesday, somewhere in Kerala",
+    "line": "Three studios were messaged. Nobody replied until morning.",
+    "sub": "The project was decided in the eight minutes nobody was awake.",
+    "aside": {
+      "label": "Replies",
+      "value": "0",
+      "note": "by 11:47 PM"
+    },
+    "beats": [
+      {
+        "word": "Nobody",
+        "at": 1.15,
+        "kind": "underline"
+      }
+    ]
+  },
+  "arttype": {
+    "eyebrow": "The turn",
+    "lines": [
+      "You don't lose clients",
+      "on **price**."
+    ],
+    "kicker": "You lose them on the twelve hours between the enquiry and the reply.",
+    "size": "display",
+    "tone": "warm",
+    "mode": "line",
+    "beats": [
+      {
+        "word": "price",
+        "at": 0.35,
+        "kind": "pop"
+      },
+      {
+        "word": "twelve",
+        "at": 1.5,
+        "kind": "underline"
+      }
+    ]
+  },
+  "artsplit": {
+    "eyebrow": "Before / after",
+    "left": {
+      "kicker": "Today",
+      "title": "Leads sit in a phone until someone remembers.",
+      "sub": "Nine hours is the average first reply for a small studio. The customer has usually decided by then."
+    },
+    "right": {
+      "kicker": "With the system",
+      "value": "58s",
+      "title": "First reply",
+      "items": [
+        "Qualified before you wake up",
+        "Filed with the thread",
+        "Follow-up on its own clock"
+      ]
+    },
+    "divider": "vertical",
+    "focus": "left",
+    "verdict": "Same team. Same leads. Nothing lost in the gap."
+  },
+  "artobject": {
+    "object": "phone",
+    "value": "23:47",
+    "side": "right",
+    "label": "What the customer sees",
+    "title": "Three threads. One of them answered.",
+    "sub": "The studio that replies first is not the best one — it is the only one awake.",
+    "objects": [
+      {
+        "title": "Interior · 3BHK",
+        "meta": "11:46"
+      },
+      {
+        "title": "Kitchen remodel",
+        "meta": "11:47"
+      },
+      {
+        "title": "Office fit-out",
+        "meta": "11:47"
+      }
+    ]
+  },
+  "chat": {
+    "label": "The proof",
+    "title": "A real exchange, four seconds apart.",
+    "sub": "Illustrative: this is how the system behaves, not a customer's inbox.",
+    "thread": {
+      "name": "Fathima",
+      "meta": "online"
+    },
+    "app": {
+      "name": "Business",
+      "status": "live"
+    },
+    "messages": [
+      {
+        "from": "them",
+        "text": "Hi, is the 3BHK package still available?",
+        "at": "23:47"
+      },
+      {
+        "from": "us",
+        "text": "Yes — three slots left this month. Want the details?",
+        "at": "23:47",
+        "ticks": true,
+        "typing": 0.9
+      },
+      {
+        "from": "them",
+        "text": "Please. And what does it cost?",
+        "at": "23:48"
+      }
+    ],
+    "footer": "Replied in 4 seconds. At 11:47 PM."
+  },
+  "flow": {
+    "label": "What happens to an enquiry",
+    "title": "One message, five decisions, nobody awake.",
+    "trigger": {
+      "kicker": "23:47",
+      "title": "Enquiry arrives",
+      "meta": "WhatsApp, Instagram or the site"
+    },
+    "stages": [
+      {
+        "kicker": "Step 01",
+        "title": "Read",
+        "meta": "Intent and budget extracted"
+      },
+      {
+        "kicker": "Step 02",
+        "title": "Answer",
+        "meta": "Three qualifying questions"
+      },
+      {
+        "kicker": "Step 03",
+        "title": "Book",
+        "meta": "Calendar slot offered and held",
+        "work": true
+      }
+    ],
+    "result": {
+      "kicker": "Next morning",
+      "title": "A booked call",
+      "meta": "With the thread attached"
+    },
+    "note": "The system never sleeps and never forgets; it hands over a decision, not a message."
+  },
+  "artlist": {
+    "label": "What we stopped doing",
+    "title": "Three habits that cost more than they saved.",
+    "numbered": true,
+    "items": [
+      {
+        "title": "Replying when we got to it",
+        "meta": "The first reply is the whole negotiation.",
+        "mark": "removed"
+      },
+      {
+        "title": "Keeping leads in one person's phone",
+        "meta": "Nobody else can follow up a conversation they cannot see.",
+        "mark": "removed"
+      },
+      {
+        "title": "Remembering to follow up",
+        "meta": "Follow-up is a clock, not a character trait.",
+        "mark": "removed"
+      }
+    ],
+    "footer": "None of this needed a bigger team. It needed a system that does not get tired."
+  },
+  "close": {
+    "line": "The first reply wins. Make sure it isn't yours.",
+    "handle": "@alomato",
+    "site": "alomato.com",
+    "kicker": "Free 20-minute audit"
+  }
+}

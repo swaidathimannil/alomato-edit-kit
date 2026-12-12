@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alomato · Resolve MCP Manager</title>
+<style>
+  /* ---------------------------------------------------------------- tokens */
+  :root{
+    --paper:#fbf8f3; --card:#ffffff; --ink:#1c1917; --ink-2:#57534e;
+    --ink-3:#8a8178; --line:#e7e0d5; --line-2:#f1ece3;
+    --accent:#8a3a1e;         /* oxblood — the only saturated colour */
+    --accent-soft:#f6e9e2;
+    --good:#2f6b4f; --good-soft:#e8f1ec;
+    --warn:#8a5b12; --warn-soft:#fbf0dc;
+    --bad:#9b2c2c;  --bad-soft:#fbeaea;
+    --r:10px; --r-sm:6px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    --sh:0 1px 2px rgba(28,25,23,.05), 0 1px 3px rgba(28,25,23,.04);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink); font:14px/1.55 var(--sans);
+    -webkit-font-smoothing:antialiased; padding-bottom:72px;
+  }
+  a{color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(138,58,30,.28)}
+  a:hover{border-bottom-color:var(--accent)}
+  code,.mono{font-family:var(--mono); font-size:12px}
+
+  /* ---------------------------------------------------------------- layout */
+  .top{
+    position:sticky; top:0; z-index:20; background:rgba(251,248,243,.94);
+    backdrop-filter:saturate(140%) blur(10px); border-bottom:1px solid var(--line);
+  }
+  .top-in{max-width:1120px; margin:0 auto; padding:0 28px; height:56px;
+    display:flex; align-items:center; gap:14px}
+  .mark{width:24px;height:24px;flex:0 0 24px;border-radius:6px;display:block}
+  .brand{font-weight:650; letter-spacing:-.01em; font-size:14.5px}
+  .brand span{color:var(--ink-3); font-weight:450}
+  .top-sp{flex:1}
+  .chip{
+    display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 9px;
+    border-radius:999px; font-size:11.5px; font-weight:550; letter-spacing:.01em;
+    border:1px solid var(--line); background:#fff; color:var(--ink-2); white-space:nowrap;
+  }
+  .chip .dot{width:6px;height:6px;border-radius:50%;background:var(--ink-3)}
+  .chip.ok{background:var(--good-soft); border-color:#cfe2d7; color:var(--good)}
+  .chip.ok .dot{background:var(--good)}
+  .chip.warn{background:var(--warn-soft); border-color:#eeddb9; color:var(--warn)}
+  .chip.warn .dot{background:var(--warn)}
+  .chip.bad{background:var(--bad-soft); border-color:#efcccc; color:var(--bad)}
+  .chip.bad .dot{background:var(--bad)}
+
+  .wrap{max-width:1120px; margin:0 auto; padding:28px 28px 0;
+    min-height:calc(100vh - 56px); display:flex; flex-direction:column}
+  .wrap > footer{margin-top:auto}
+
+  /* tabs */
+  .tabs{display:flex; gap:2px; border-bottom:1px solid var(--line); margin-bottom:26px}
+  .tab{
+    appearance:none; background:none; border:0; border-bottom:2px solid transparent;
+    padding:11px 14px 12px; margin-bottom:-1px; cursor:pointer;
+    font:inherit; font-weight:520; font-size:13.5px; color:var(--ink-3);
+  }
+  .tab:hover{color:var(--ink-2)}
+  .tab[aria-selected="true"]{color:var(--ink); border-bottom-color:var(--accent); font-weight:600}
+  .tab .n{
+    display:inline-block; margin-left:7px; min-width:17px; padding:0 5px; height:17px;
+    line-height:17px; border-radius:999px; background:var(--line-2);
+    font-size:10.5px; font-weight:600; color:var(--ink-2); text-align:center;
+  }
+  .panel[hidden]{display:none}
+
+  /* ---------------------------------------------------------------- blocks */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+    box-shadow:var(--sh); margin-bottom:20px; overflow:hidden}
+  .card-h{display:flex; align-items:center; gap:12px; padding:16px 20px;
+    border-bottom:1px solid var(--line-2)}
+  .card-h h2{margin:0; font-size:13px; font-weight:640; letter-spacing:.02em;
+    text-transform:uppercase; color:var(--ink-2)}
+  .card-h .sub{font-size:12.5px; color:var(--ink-3)}
+  .card-b{padding:20px}
+
+  h1{font-size:22px; line-height:1.25; letter-spacing:-.02em; margin:0 0 6px; font-weight:640}
+  .lede{margin:0 0 26px; color:var(--ink-2); font-size:14.5px; max-width:66ch}
+
+  /* action bar — the three loud controls */
+  .actions{display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:12px; margin:0 0 14px}
+  .act{
+    position:relative; text-align:left; cursor:pointer; border-radius:var(--r);
+    border:1px solid var(--line); background:#fff; padding:16px 18px;
+    box-shadow:var(--sh); transition:transform .1s, box-shadow .14s, border-color .14s;
+    font:inherit; color:var(--ink); display:flex; gap:13px; align-items:flex-start;
+  }
+  .act:hover{border-color:#dcd3c5; box-shadow:0 2px 4px rgba(28,25,23,.07),0 6px 16px rgba(28,25,23,.06)}
+  .act:active{transform:translateY(1px)}
+  .act:disabled{opacity:.55; cursor:default; transform:none}
+  .act .ico{flex:0 0 34px; height:34px; border-radius:9px; display:grid; place-items:center;
+    background:var(--line-2); color:var(--ink-2)}
+  .act .ttl{display:block; font-weight:620; font-size:14px; letter-spacing:-.01em; margin-bottom:3px}
+  .act .sub{display:block; font-size:12px; color:var(--ink-3); line-height:1.42}
+  .act.go{background:var(--accent); border-color:var(--accent); color:#fff}
+  .act.go:hover{background:#752e16; border-color:#752e16}
+  .act.go .sub{color:rgba(255,255,255,.8)}
+  .act.go .ico{background:rgba(255,255,255,.16); color:#fff}
+  /* Everything already running: a calm "done" card, not a broken disabled button */
+  .act.done{background:var(--good-soft); border-color:#cfe2d7; color:var(--good)}
+  .act.done .ico{background:#d7e9de; color:var(--good)}
+  .act.done .sub{color:#4a7d63}
+  .act.done:disabled{opacity:1}
+  .act.stop .ico{background:var(--bad-soft); color:var(--bad)}
+  .act.rot .ico{background:var(--warn-soft); color:var(--warn)}
+
+  .svcbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    margin:0 0 24px; font-size:12.5px; color:var(--ink-3)}
+  .svcbar .lbl{font-weight:560; color:var(--ink-2)}
+
+  /* handoff */
+  .handoff{border:1px solid #e2d6c9; background:linear-gradient(180deg,#fffdf9,#fdf8f2)}
+  .handoff .card-h{border-bottom-color:#eee3d5}
+  .hgrid{display:grid; grid-template-columns:minmax(250px,.82fr) minmax(430px,1.35fr); gap:26px}
+  .hprompt{
+    font:11px/1.62 var(--mono); color:var(--ink-2); background:#fff;
+    border:1px solid var(--line); border-radius:var(--r-sm); padding:13px 15px;
+    max-height:238px; overflow:auto; white-space:pre-wrap; margin:0;
+  }
+  .hcopy{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .hwhat{font-size:13px; color:var(--ink-2); margin:0 0 14px; max-width:52ch}
+  .hlist{margin:0; padding:0; list-style:none; font-size:12.5px; color:var(--ink-2)}
+  .hlist li{display:flex; gap:8px; margin-bottom:7px; line-height:1.45}
+  .hlist svg{flex:0 0 13px; margin-top:2px; color:var(--good)}
+
+  /* toast */
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translate(-50%,14px);
+    background:var(--ink); color:#fff; padding:11px 16px; border-radius:9px;
+    font-size:13px; font-weight:500; box-shadow:0 8px 26px rgba(28,25,23,.28);
+    opacity:0; pointer-events:none; transition:opacity .18s, transform .18s;
+    max-width:min(560px,90vw); z-index:60;
+  }
+  .toast.on{opacity:1; transform:translate(-50%,0)}
+  .toast.bad{background:var(--bad)}
+
+  /* status */
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    border:1px solid var(--line); border-radius:var(--r); background:#fff;
+    box-shadow:var(--sh); margin-bottom:20px; overflow:hidden}
+  .stat{padding:18px 20px; border-right:1px solid var(--line-2)}
+  .stat:last-child{border-right:0}
+  .stat .k{font-size:11.5px; font-weight:560; letter-spacing:.03em; text-transform:uppercase;
+    color:var(--ink-3); margin-bottom:8px}
+  .stat .v{font-size:19px; font-weight:600; letter-spacing:-.02em; display:flex;
+    align-items:center; gap:8px}
+  .stat .v .dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+  .stat .h{font-size:12px; color:var(--ink-3); margin-top:6px}
+  .stat .h.good{color:var(--good)} .stat .h.warn{color:var(--warn)}
+
+  .note{display:flex; gap:11px; padding:14px 16px; border-radius:var(--r-sm);
+    background:var(--accent-soft); border:1px solid #eed9cf; color:#5c2a16; font-size:13px;
+    line-height:1.5}
+  .note svg{flex:0 0 16px; margin-top:1px}
+  .note b{font-weight:620}
+
+  /* ---------------------------------------------------------------- buttons */
+  button{font:inherit}
+  .btn{
+    appearance:none; cursor:pointer; display:inline-flex; align-items:center; gap:7px;
+    height:32px; padding:0 13px; border-radius:var(--r-sm); border:1px solid var(--line);
+    background:#fff; color:var(--ink); font-size:13px; font-weight:520;
+    box-shadow:0 1px 1px rgba(28,25,23,.03); transition:background .12s,border-color .12s;
+    white-space:nowrap;
+  }
+  .btn:hover{background:#faf7f2; border-color:#dcd3c5}
+  .btn:active{background:#f4efe6}
+  .btn:disabled{opacity:.5; cursor:default}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:560}
+  .btn.primary:hover{background:#752e16; border-color:#752e16}
+  .btn.ghost{border-color:transparent; background:transparent; color:var(--ink-2)}
+  .btn.ghost:hover{background:var(--line-2); color:var(--ink)}
+  .btn.sm{height:27px; padding:0 10px; font-size:12px}
+  .btn.danger{color:var(--bad); border-color:#e6cfcf}
+  .btn.danger:hover{background:var(--bad-soft); border-color:#dbb4b4}
+  .btn.ghost:disabled{color:#bdb4a9; background:transparent}
+  .btn.ghost:disabled:hover{background:transparent}
+  button:focus-visible, .input:focus-visible, a:focus-visible{
+    outline:2px solid rgba(138,58,30,.55); outline-offset:2px; border-radius:4px}
+  .hcheck{display:grid; grid-template-columns:18px 190px 1fr; gap:10px; align-items:baseline;
+    padding:7px 0; border-bottom:1px solid var(--line-2); font-size:12.5px}
+  .hcheck:last-of-type{border-bottom:0}
+  .hc-ico{display:flex; align-items:center}
+  .hc-name{font-weight:560; color:var(--ink)}
+  .hc-det{font-family:var(--mono); font-size:11.5px; color:var(--ink-3);
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .hfix{grid-column:2/-1; font-size:12px; color:var(--bad); padding:0 0 7px 28px}
+  .hhead{font-size:12.5px; font-weight:560; margin-bottom:10px}
+  .hhead.good{color:var(--good)} .hhead.warn{color:var(--warn)}
+  .confirm{display:none; margin-top:14px; gap:8px; align-items:center}
+  .confirm.on{display:flex}
+  .btn .spin{width:11px;height:11px;border:1.6px solid currentColor;border-right-color:transparent;
+    border-radius:50%; animation:sp .7s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+
+  /* field */
+  .field{display:flex; gap:8px; align-items:center}
+  .input{
+    height:32px; width:100%; min-width:0; padding:0 10px; border-radius:var(--r-sm);
+    border:1px solid var(--line); background:#fff; color:var(--ink); font:13px var(--mono);
+    transition:border-color .12s, box-shadow .12s;
+  }
+  .input::placeholder{font-family:var(--sans); color:#a8a097}
+  .input:focus{outline:none; border-color:#c9a78f;
+    box-shadow:0 0 0 3px rgba(138,58,30,.10)}
+  .input:disabled{background:#f8f5ef; color:var(--ink-3)}
+
+  /* ---------------------------------------------------------------- creds */
+  .cred{border-bottom:1px solid var(--line-2)}
+  .cred:last-of-type{border-bottom:0}
+  .cred-main{display:grid; grid-template-columns:minmax(200px,1.05fr) minmax(230px,1.15fr)
+    minmax(280px,1fr); gap:20px; align-items:center; padding:14px 20px}
+  .cred-main.state-off{background:#fdfcf9}
+  .c-name{font-weight:580; font-size:13.5px; display:flex; align-items:center; gap:8px;
+    margin-bottom:3px}
+  .c-key{font-family:var(--mono); font-size:11.5px; color:var(--ink-3); letter-spacing:-.01em}
+  .c-why{font-size:12.5px; color:var(--ink-2); line-height:1.45}
+  .c-why .where{display:inline-block; margin-top:4px; font-size:12px}
+  .tag{font-size:10px; font-weight:650; letter-spacing:.05em; text-transform:uppercase;
+    padding:2px 6px; border-radius:4px; border:1px solid var(--line); color:var(--ink-3);
+    background:#fff}
+  .tag.set{color:var(--good); border-color:#cfe2d7; background:var(--good-soft)}
+  .c-state{font-size:12px; color:var(--ink-3); margin-top:5px}
+  .c-state.set{color:var(--good)}
+  .c-val{font-family:var(--mono); font-size:12px; color:var(--ink-2)}
+
+  .msg{font-size:12px; margin-top:7px; display:flex; gap:5px; align-items:flex-start}
+  .msg.err{color:var(--bad)} .msg.ok{color:var(--good)}
+
+  /* clients */
+  .cli{display:grid; grid-template-columns:170px 1fr 110px 96px; gap:16px;
+    align-items:center; padding:14px 20px; border-bottom:1px solid var(--line-2); font-size:13px}
+  .cli:last-of-type{border-bottom:0}
+  .cli .nm{font-weight:560}
+  .cli .pa{font-family:var(--mono); font-size:11.5px; color:var(--ink-3);
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .cli.off .pa{color:#b3aba1}
+
+  /* log */
+  .logbox{max-height:340px; overflow:auto; border:1px solid var(--line);
+    border-radius:var(--r-sm); background:#fcfaf7}
+  .logrow{display:grid; grid-template-columns:150px 1fr; gap:14px; padding:7px 14px;
+    font-size:12px; border-bottom:1px solid #f4f0e8}
+  .logrow:last-child{border-bottom:0}
+  .logrow .t{font-family:var(--mono); color:var(--ink-3); font-size:11px}
+  .logrow .m{color:var(--ink-2); word-break:break-word}
+  .logrow.bad .m{color:var(--bad)}
+  .logrow.good .m{color:var(--good)}
+  .empty{padding:22px 14px; text-align:center; color:var(--ink-3); font-size:12.5px}
+
+  /* uninstall */
+  .danger-box{border:1px solid #ecd7d7; background:#fdf8f8; border-radius:var(--r);
+    padding:18px 20px}
+  .danger-box h3{margin:0 0 4px; font-size:13.5px; font-weight:620; color:var(--bad)}
+  .danger-box p{margin:0 0 14px; font-size:12.5px; color:var(--ink-2); max-width:64ch}
+
+  pre.out{background:#fcfaf7; border:1px solid var(--line); border-radius:var(--r-sm);
+    padding:12px 14px; margin:12px 0 0; font:11.5px/1.6 var(--mono); color:var(--ink-2);
+    max-height:300px; overflow:auto; white-space:pre-wrap; word-break:break-word}
+
+  footer{border-top:1px solid var(--line); margin-top:34px; padding:16px 0 0;
+    font-size:12px; color:var(--ink-3); display:flex; gap:18px; flex-wrap:wrap}
+  footer .k{color:#a8a097}
+
+  @media (max-width:900px){
+    .actions{grid-template-columns:1fr}
+    .hgrid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--line-2)}
+    .cred-main{grid-template-columns:1fr; gap:12px}
+    .cli{grid-template-columns:1fr auto; gap:8px 12px}
+    .cli .pa{grid-column:1/-1}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <img class="mark" alt="" width="24" height="24" src="data:image/png;base64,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">
+    <div class="brand">Alomato <span>· Resolve MCP</span></div>
+    <div class="top-sp"></div>
+    <div class="chip" id="chip-resolve"><i class="dot"></i><span>checking…</span></div>
+    <div class="chip" id="chip-srv"><i class="dot"></i><span>checking…</span></div>
+  </div>
+</header>
+
+<div class="toast" id="toast"></div>
+<div class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+    <button class="tab" role="tab" data-tab="creds">Credentials <span class="n" id="n-creds">0</span></button>
+    <button class="tab" role="tab" data-tab="clients">Clients <span class="n" id="n-clients">0</span></button>
+    <button class="tab" role="tab" data-tab="activity">Activity</button>
+    <button class="tab" role="tab" data-tab="system">System</button>
+  </nav>
+
+  <!-- ============================================================ overview -->
+  <section class="panel" id="p-overview" role="tabpanel">
+    <h1>Resolve MCP Manager</h1>
+    <p class="lede">Everything this kit needs on this machine. DaVinci Resolve is driven
+      locally — there is no account, no cloud, and no credential you must supply.</p>
+
+    <div class="actions">
+      <button class="act go" id="btn-start-all">
+        <span class="ico" id="start-ico">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.8 13 8l-8.5 5.2V2.8Z"/></svg>
+        </span>
+        <span><span class="ttl" id="start-ttl">Start all</span>
+          <span class="sub" id="start-sub">Bring the MCP server up so a client or agent can connect.</span></span>
+      </button>
+      <button class="act stop" id="btn-stop-all">
+        <span class="ico">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="3" width="10" height="10" rx="1.6"/></svg>
+        </span>
+        <span><span class="ttl">Stop all</span>
+          <span class="sub">Shut every service down. Resolve keeps running.</span></span>
+      </button>
+      <button class="act rot" id="btn-rotate-all">
+        <span class="ico">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M13.2 8a5.2 5.2 0 1 1-1.6-3.75"/><path d="M13.4 2.2v3.1h-3.1"/>
+          </svg>
+        </span>
+        <span><span class="ttl">Rotate keys</span>
+          <span class="sub">Re-verify every stored key against its provider.</span></span>
+      </button>
+    </div>
+
+    <div class="svcbar" id="svcbar"><span class="lbl">Services</span><span>checking…</span></div>
+
+    <div class="card handoff">
+      <div class="card-h">
+        <h2>Hand this to an agent</h2>
+        <span class="sub">one click, ready to paste into a new session</span>
+      </div>
+      <div class="card-b">
+        <div class="hgrid">
+          <div>
+            <p class="hwhat">Copies a single message that tells a fresh AI session what this
+              server is, how to reach it, and the rules it must not break. Paste it as the
+              first message — no config hunting, no re-explaining.</p>
+            <button class="btn primary" id="btn-copy-all" style="height:38px; padding:0 18px; font-size:13.5px">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="5.4" y="5.4" width="8.2" height="8.2" rx="1.6"/>
+                <path d="M10.6 5.4V3.8A1.4 1.4 0 0 0 9.2 2.4H3.8A1.4 1.4 0 0 0 2.4 3.8v5.4a1.4 1.4 0 0 0 1.4 1.4h1.6"/>
+              </svg>
+              Copy setup for an agent
+            </button>
+            <div class="hcopy">
+              <button class="btn sm" id="btn-copy-prompt">Copy prompt only</button>
+              <button class="btn sm" id="btn-copy-json">Copy client JSON</button>
+              <button class="btn sm ghost" id="btn-show-prompt">Show what it says</button>
+            </div>
+            <ul class="hlist" id="hlist" style="margin-top:16px">
+              <li><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m3 8.4 3.2 3.2L13 5"/></svg>
+                <span>The live endpoint and the exact client config path.</span></li>
+              <li><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m3 8.4 3.2 3.2L13 5"/></svg>
+                <span>Resolve must be open with external scripting on <code>Local</code>.</span></li>
+              <li><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m3 8.4 3.2 3.2L13 5"/></svg>
+                <span>Both absolute rules: no women or children on screen, no music.</span></li>
+              <li><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m3 8.4 3.2 3.2L13 5"/></svg>
+                <span>Instructs it to call <code>resolve_status</code> first and stop if disconnected.</span></li>
+            </ul>
+          </div>
+          <div>
+            <pre class="hprompt" id="prompt-preview">Loading…</pre>
+            <div style="font-size:11.5px; color:var(--ink-3); margin-top:8px" id="prompt-meta"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="k">MCP server</div>
+        <div class="v" id="s-installed">—</div>
+        <div class="h" id="s-installed-h">&nbsp;</div>
+      </div>
+      <div class="stat">
+        <div class="k">Tools advertised</div>
+        <div class="v" id="s-tools">—</div>
+        <div class="h">over stdio, agent-agnostic</div>
+      </div>
+      <div class="stat">
+        <div class="k">DaVinci Resolve</div>
+        <div class="v" id="s-resolve">—</div>
+        <div class="h" id="s-resolve-h">&nbsp;</div>
+      </div>
+      <div class="stat">
+        <div class="k">Clients wired</div>
+        <div class="v" id="s-clients">—</div>
+        <div class="h" id="s-clients-h">&nbsp;</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Is anything required of you?</h2></div>
+      <div class="card-b" style="padding-top:16px">
+        <div class="note">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="7" stroke="#8a3a1e" stroke-width="1.3"/>
+            <path d="M8 7v4M8 4.8v.9" stroke="#8a3a1e" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <div><b>No.</b> Resolve's scripting API is local and unauthenticated, so the core kit
+            needs no key at all. The four keys under <b>Credentials</b> are optional, free, and
+            only widen stock-asset search — nothing is ever sent to us, because there is no us.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Scope</h2></div>
+      <div class="card-b" style="padding-top:16px">
+        <div class="note" style="background:#f4f2ee; border-color:#e2ddd3; color:var(--ink-2)">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2.2" y="2.2" width="11.6" height="11.6" rx="2.4" stroke="#8a8178" stroke-width="1.3"/>
+            <path d="M5.4 8.1l1.7 1.7 3.5-3.6" stroke="#8a8178" stroke-width="1.4"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div><b>This manages the Resolve MCP integration — it does not manage DaVinci
+            Resolve.</b> Install here means "wire up the MCP server". Uninstall means
+            "remove the MCP server". Neither one installs, upgrades or removes Resolve,
+            and neither touches your projects, media or renders. Uninstall refuses to
+            delete a Resolve application directory or a media path, by name.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Connection</h2>
+        <span class="sub" id="conn-sub"></span>
+        <div style="flex:1"></div>
+        <button class="btn" id="btn-selftest">Run self-test</button>
+      </div>
+      <div class="card-b" id="selftest-out" style="padding-top:14px; color:var(--ink-3); font-size:13px">
+        Runs a real MCP <code>initialize</code> handshake against the installed server and reports
+        the name, version and tool count it answers with.
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================== credentials -->
+  <section class="panel" id="p-creds" role="tabpanel" hidden>
+    <div class="note" style="margin-bottom:20px">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M8 1.6 3 3.7v4.1c0 3 2.1 5.6 5 6.6 2.9-1 5-3.6 5-6.6V3.7L8 1.6Z"
+              stroke="#8a3a1e" stroke-width="1.3"/>
+      </svg>
+      <div>A value is written <b>only after the provider accepts it</b> — a rejected key is never
+        stored, because a key that looks set but fails is worse than an obvious gap. Stored at
+        <code id="cred-path">…</code>, mode <code>0600</code>, previous file kept as a backup.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Optional keys</h2>
+        <div style="flex:1"></div>
+        <button class="btn sm" id="btn-revert">Undo last rotation</button>
+      </div>
+      <div id="cred-list"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================== clients -->
+  <section class="panel" id="p-clients" role="tabpanel" hidden>
+    <div class="note" style="margin-bottom:20px">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M6.2 9.8 9.8 6.2M5.4 7.4 4 8.8a2.6 2.6 0 0 0 3.7 3.7l1.4-1.4M10.6 8.6 12 7.2A2.6 2.6 0 0 0 8.3 3.5L6.9 4.9"
+              stroke="#8a3a1e" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+      <div>Wiring adds one <code>alomato-resolve</code> entry to the client's config. An existing
+        config is backed up first and never overwritten wholesale; Remove deletes only our entry.</div>
+    </div>
+    <div class="card"><div id="client-list"></div></div>
+  </section>
+
+  <!-- ============================================================= activity -->
+  <section class="panel" id="p-activity" role="tabpanel" hidden>
+    <div class="card">
+      <div class="card-h"><h2>Activity</h2>
+        <div style="flex:1"></div>
+        <button class="btn sm ghost" id="btn-log">Refresh</button>
+      </div>
+      <div class="card-b" style="padding:14px 20px 20px">
+        <div class="logbox" id="logbox"><div class="empty">No activity recorded yet.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================== system -->
+  <section class="panel" id="p-system" role="tabpanel" hidden>
+    <div class="card">
+      <div class="card-h"><h2>Health</h2>
+        <div style="flex:1"></div>
+        <button class="btn sm ghost" id="btn-recheck">Check again</button>
+      </div>
+      <div class="card-b" style="padding-top:16px">
+        <div id="health-list" style="font-size:13px; color:var(--ink-3)">Checking…</div>
+        <div id="menu-dup-wrap" style="margin-top:16px" hidden>
+          <p style="margin:0 0 12px; font-size:12.5px; color:var(--ink-2); max-width:62ch">
+            Your application menu has more than one entry for this app, so it shows
+            twice. Keeping one removes the extra files — nothing else changes.</p>
+          <button class="btn primary" id="btn-menu-dedupe">Keep one menu entry</button>
+          <span id="menu-dup-msg" style="margin-left:12px; font-size:12.5px; color:var(--ink-3)"></span>
+        </div>
+        <div id="repair-wrap" style="margin-top:16px" hidden>
+          <p style="margin:0 0 12px; font-size:12.5px; color:var(--ink-2); max-width:62ch">
+            Repair re-runs the installer. It is idempotent — it re-stages missing files and
+            re-validates — and it never touches your projects or media.</p>
+          <button class="btn primary" id="btn-install">Repair installation</button>
+        </div>
+        <pre class="out" id="install-out" hidden></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Uninstall</h2></div>
+      <div class="card-b">
+        <div class="danger-box">
+          <h3>Remove the MCP integration</h3>
+          <p>This removes <b>the MCP manager only</b> — it is not a DaVinci Resolve
+            uninstaller. <b>Resolve itself is never touched:</b> not the application at
+            <code>/opt/resolve</code>, not its project database, not a single media file
+            or render.</p>
+          <p style="margin-top:-6px">What it actually removes: the server staged in
+            <code>~/.local/share/alomato-resolve</code>, one symlink in your Fusion
+            Scripts folder, and the <code>alomato-resolve</code> entry in any MCP client
+            config it previously added.</p>
+          <button class="btn danger" id="btn-uninstall">Uninstall…</button>
+          <div id="confirm-wrap" class="confirm">
+            <span style="font-size:12.5px; color:var(--ink-2)">Remove the MCP integration? Resolve and your media stay exactly as they are.</span>
+            <button class="btn sm danger" id="btn-uninstall-yes">Yes, uninstall</button>
+            <button class="btn sm ghost" id="btn-uninstall-no">Cancel</button>
+          </div>
+          <pre class="out" id="uninstall-out" hidden></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Paths</h2></div>
+      <div class="card-b" style="font-size:12.5px; color:var(--ink-2)" id="paths"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span><span class="k">App</span> Alomato Resolve MCP Manager</span>
+    <span><span class="k">Bridge</span> loopback only</span>
+    <span><span class="k">Home</span> <span id="f-home" class="mono">—</span></span>
+  </footer>
+</div>
+
+<script>
+(() => {
+"use strict";
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+const state = { summary: null, log: [] };
+
+/* ------------------------------------------------------------------ http */
+async function api(path, body) {
+  const opt = body === undefined ? {} : {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body)
+  };
+  const r = await fetch(path, opt);
+  try { return await r.json(); } catch { return { ok: false, message: "bad response" }; }
+}
+
+/* ---------------------------------------------------------------- helpers */
+const esc = s => String(s ?? "").replace(/[&<>"']/g,
+  c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function busy(btn, on) {
+  if (!btn) return;
+  if (on) {
+    btn.dataset.old = btn.innerHTML;
+    btn.innerHTML = '<span class="spin"></span>' + btn.textContent.trim();
+    btn.disabled = true;
+  } else {
+    btn.innerHTML = btn.dataset.old || btn.innerHTML;
+    btn.disabled = false;
+  }
+}
+
+function chip(el, text, kind) {
+  el.className = "chip" + (kind ? " " + kind : "");
+  el.innerHTML = '<i class="dot"></i><span>' + esc(text) + "</span>";
+}
+
+/* ------------------------------------------------------------------ tabs */
+const tabs = $$(".tab"), panels = $$(".panel");
+
+/* -------------------------------------------------------------- overview */
+function renderOverview(s) {
+  const inst = $("#s-installed");
+  inst.innerHTML = s.installed
+    ? '<span class="dot" style="background:var(--good)"></span>Installed'
+    : '<span class="dot" style="background:var(--warn)"></span>Not installed';
+  $("#s-installed-h").textContent = s.installed
+    ? "ready for any MCP client" : "use System → Health";
+  $("#s-installed-h").className = "h " + (s.installed ? "good" : "warn");
+
+  $("#s-tools").textContent = s.tools || "—";
+
+  const rs = s.resolve || {};
+  const connected = rs.mode === "resolve" || rs.mode === "mock";
+  $("#s-resolve").innerHTML = connected
+    ? '<span class="dot" style="background:var(--good)"></span>' +
+      (rs.mode === "mock" ? "Mock" : "Connected")
+    : '<span class="dot" style="background:var(--warn)"></span>Not found';
+  const rh = $("#s-resolve-h");
+  rh.textContent = rs.mode === "mock" ? "mock double — no real image"
+    : connected ? (rs.scriptApi || "") : "server reports disconnected";
+  rh.className = "h " + (connected ? "good" : "warn");
+  rh.title = rs.note || "";
+
+  const wired = (s.clients || []).filter(c => c.wired);
+  $("#s-clients").textContent = wired.length + " / " + (s.clients || []).length;
+  $("#s-clients-h").textContent = wired.length
+    ? wired.map(c => c.name).join(", ")
+    : "none wired yet — see Clients";
+
+  chip($("#chip-resolve"),
+    connected ? (rs.mode === "mock" ? "Resolve: mock" : "Resolve: connected") : "Resolve: not found",
+    connected ? "ok" : "warn");
+  chip($("#chip-srv"), s.installed ? "server: installed" : "server: missing",
+    s.installed ? "ok" : "warn");
+
+  $("#conn-sub").textContent = rs.note || "";
+  $("#f-home").textContent = s.home || "—";
+  $("#paths").innerHTML =
+    '<div style="display:grid; grid-template-columns:130px 1fr; gap:6px 16px">' +
+    '<span style="color:var(--ink-3)">Install home</span><span class="mono">' + esc(s.home) + "</span>" +
+    '<span style="color:var(--ink-3)">Credentials</span><span class="mono">' + esc(s.credentialFile) +
+      (s.credentialFileMode ? " · mode " + esc(s.credentialFileMode) : " · not created") + "</span>" +
+    '<span style="color:var(--ink-3)">Backup</span><span class="mono">' +
+      (s.backupExists ? "present — Undo last rotation available" : "none yet") + "</span></div>";
+}
+
+/* ----------------------------------------------------------- credentials */
+function renderCreds(s) {
+  const set = (s.credentials || []).filter(c => c.set).length;
+  $("#n-creds").textContent = set;
+  $("#cred-path").textContent = s.credentialFile || "…";
+  const rev = $("#btn-revert");
+  rev.disabled = !s.backupExists;
+  rev.title = s.backupExists
+    ? "Restore the credentials file from before the last change"
+    : "No earlier version exists yet";
+
+  $("#cred-list").innerHTML = (s.credentials || []).map(c => `
+    <div class="cred">
+      <div class="cred-main ${c.set ? "" : "state-off"}">
+        <div>
+          <div class="c-name">${esc(c.label)}
+            ${c.set ? '<span class="tag set">set</span>' : ""}</div>
+          <div class="c-key">${esc(c.name)}</div>
+          ${c.rotatedAt ? `<div class="c-state set">rotated ${esc(c.rotatedAt)}</div>` : ""}
+        </div>
+        <div class="c-why">${esc(c.why)}
+          <a class="where" href="${esc(c.where)}" target="_blank" rel="noreferrer">get one →</a></div>
+        <div>
+          <div class="field">
+            <input class="input" id="in-${esc(c.name)}" type="password"
+                   placeholder="${c.set ? "replace current value" : "paste new value"}"
+                   autocomplete="off" spellcheck="false">
+            <button class="btn sm" data-save="${esc(c.name)}">${c.set ? "Replace" : "Save"}</button>
+          </div>
+          ${c.set ? `
+          <div class="field" style="margin-top:8px">
+            <span class="c-val" id="val-${esc(c.name)}">${esc(c.value)}</span>
+            <span style="flex:1"></span>
+            <button class="btn sm ghost" data-verify="${esc(c.name)}">Verify</button>
+            <button class="btn sm ghost" data-reveal="${esc(c.name)}">Reveal</button>
+            <button class="btn sm ghost" data-clear="${esc(c.name)}">Clear</button>
+          </div>` : `<div class="c-val" id="val-${esc(c.name)}"></div>`}
+          <div class="msg" id="msg-${esc(c.name)}"></div>
+        </div>
+      </div>
+    </div>`).join("");
+
+  $$("[data-save]").forEach(b => {
+    b.onclick = () => saveCred(b, b.dataset.save);
+    // the button only looks primary when there is actually a value to commit
+    const inp = $("#in-" + b.dataset.save);
+    if (inp) inp.addEventListener("input",
+      () => b.classList.toggle("primary", inp.value.trim() !== ""));
+  });
+  $$("[data-verify]").forEach(b => b.onclick = () => verifyCred(b, b.dataset.verify));
+  $$("[data-clear]").forEach(b => b.onclick = () => saveCred(b, b.dataset.clear, "", true));
+  $$("[data-reveal]").forEach(b => b.onclick = () => revealCred(b.dataset.reveal));
+}
+
+function msg(name, text, kind) {
+  const el = $("#msg-" + name);
+  if (el) { el.className = "msg " + (kind || ""); el.textContent = text || ""; }
+}
+
+async function saveCred(btn, name, forced, isClear) {
+  const inp = $("#in-" + name);
+  const value = isClear ? "" : (inp ? inp.value.trim() : "");
+  if (!isClear && !value) { msg(name, "Paste a value first.", "err"); return; }
+  busy(btn, true);
+  msg(name, isClear ? "Clearing…" : "Verifying with the provider…");
+  const r = await api("/api/credentials/rotate", { name, value });
+  busy(btn, false);
+  if (r.ok) {
+    msg(name, isClear ? "Cleared." : "Verified and saved — " + (r.message || "ok"), "ok");
+    await refresh();
+  } else {
+    msg(name, (isClear ? "" : "Rejected, nothing stored — ") + (r.message || r.error || "failed"), "err");
+    if (!isClear) { await loadLog(); }
+  }
+}
+
+async function verifyCred(btn, name) {
+  busy(btn, true);
+  msg(name, "Asking the provider…");
+  const r = await api("/api/credentials/verify", { name });
+  busy(btn, false);
+  msg(name, (r.ok ? "Accepted — " : "Refused — ") + (r.message || ""), r.ok ? "ok" : "err");
+}
+
+async function revealCred(name) {
+  const r = await api("/api/credentials/reveal", { name, mode: "full" });
+  const el = $("#val-" + name);
+  if (r.ok) {
+    const v = r.value || "";
+    el.textContent = v.length > 14 ? v.slice(0, 5) + "…" + v.slice(-5) : v;
+    el.title = "full value copied to the clipboard";
+    try { await navigator.clipboard.writeText(v); msg(name, "Full value copied to clipboard.", "ok"); }
+    catch { msg(name, "Full value: " + v, "ok"); }
+  } else msg(name, r.message || "could not reveal", "err");
+}
+
+/* --------------------------------------------------------------- clients */
+function renderClients(s) {
+  const wired = (s.clients || []).filter(c => c.wired).length;
+  $("#n-clients").textContent = wired;
+  $("#client-list").innerHTML = (s.clients || []).map(c => `
+    <div class="cli ${c.wired ? "" : "off"}">
+      <div class="nm">${esc(c.name)}</div>
+      <div class="pa" title="${esc(c.path)}">${esc(c.path)}</div>
+      <div><span class="tag ${c.wired ? "set" : ""}">${c.wired ? "wired" : c.exists ? "present" : "absent"}</span></div>
+      <div>
+        <button class="btn sm ${c.wired ? "" : "primary"}" data-cli="${esc(c.name)}"
+                data-act="${c.wired ? "unwire" : "wire"}">${c.wired ? "Remove" : "Wire"}</button>
+      </div>
+    </div>`).join("");
+  $$("[data-cli]").forEach(b => b.onclick = async () => {
+    busy(b, true);
+    const r = await api("/api/clients", { client: b.dataset.cli, action: b.dataset.act });
+    busy(b, false);
+    await refresh();
+    if (!r.ok) alert((r.message || r.error || "failed"));
+  });
+}
+
+/* ------------------------------------------------------------------- log */
+async function loadLog() {
+  const r = await api("/api/log");
+  const lines = (r.lines || []).slice().reverse();
+  state.log = lines;
+  const box = $("#logbox");
+  if (!lines.length) { box.innerHTML = '<div class="empty">No activity recorded yet.</div>'; return; }
+  box.innerHTML = lines.map(l => {
+    const s = String(l);
+    const t = s.slice(0, 19), m = s.slice(19).trim();
+    const bad = /reject|fail|error|exit [1-9]/.test(m);
+    const good = /saved|verified|reverted|cleared|exit 0/.test(m);
+    return `<div class="logrow ${bad ? "bad" : good ? "good" : ""}">
+      <div class="t">${esc(t)}</div><div class="m">${esc(m)}</div></div>`;
+  }).join("");
+}
+
+/* ---------------------------------------------------------------- system */
+async function run(btn, path, outEl) {
+  busy(btn, true);
+  const pre = $(outEl);
+  pre.hidden = false; pre.textContent = "running…";
+  const r = await api(path);
+  busy(btn, false);
+  pre.textContent = (r.output || r.message || r.error || JSON.stringify(r, null, 2));
+  await refresh(); await loadLog();
+}
+
+$("#btn-install").onclick = e => run(e.currentTarget, "/api/install", "#install-out");
+$("#btn-recheck").onclick = () => loadHealth();
+
+async function loadHealth() {
+  const list = $("#health-list");
+  if (!list) return;
+  const h = await api("/api/health-check");
+  const rows = (h.checks || []).map(c => {
+    const icon = c.ok
+      ? '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="var(--good)" stroke-width="2" stroke-linecap="round"><path d="m3 8.4 3.2 3.2L13 5"/></svg>'
+      : '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="var(--bad)" stroke-width="2" stroke-linecap="round"><path d="M8 4.6v4.2M8 11.2v.6"/><circle cx="8" cy="8" r="6.4" stroke-width="1.2"/></svg>';
+    return `<div class="hcheck">
+      <span class="hc-ico">${icon}</span>
+      <span class="hc-name">${esc(c.name)}</span>
+      <span class="hc-det">${esc(c.detail)}</span>
+    </div>` + (!c.ok && c.fix ? `<div class="hfix">${esc(c.fix)}</div>` : "");
+  }).join("");
+  list.innerHTML = `<div class="hhead ${h.ok ? "good" : "warn"}">${esc(h.note)}</div>` + rows;
+
+  // The repair button only exists when a check can actually be fixed by it.
+  $("#repair-wrap").hidden = !h.needsRepair;
+  // Duplicate menu entries have their own one-click fix.
+  const dup = (h.checks || []).find(c => c.name === "Menu entry" && !c.ok &&
+                                         /menu entries/.test(c.detail || ""));
+  const dupWrap = $("#menu-dup-wrap");
+  if (dupWrap) dupWrap.hidden = !dup;
+}
+if ($("#btn-menu-dedupe")) $("#btn-menu-dedupe").onclick = async e => {
+  busy(e.currentTarget, true);
+  const r = await api("/api/menu/dedupe", {});
+  busy(e.currentTarget, false);
+  const msgEl = $("#menu-dup-msg");
+  if (r.ok) {
+    msgEl.textContent = "Removed " + (r.removed || []).length +
+      " extra entr" + ((r.removed || []).length === 1 ? "y" : "ies") +
+      ". Reload your launcher if it still shows two.";
+    $("#menu-dup-wrap").hidden = true;
+  } else if (r.needsRoot) {
+    // Say exactly what to run. A copy in a root-owned directory is a one-line
+    // fix, and pretending otherwise wastes someone's afternoon.
+    msgEl.innerHTML = 'One copy is in a system folder and needs root: <code style="font-family:var(--mono);font-size:11.5px;color:var(--ink)">' +
+      esc(r.rootFix || "") + "</code>";
+  } else {
+    msgEl.textContent = "Still " + r.count + " entries — see Health.";
+  }
+  await loadHealth();
+};
+
+$("#btn-uninstall").onclick = () => $("#confirm-wrap").classList.add("on");
+$("#btn-uninstall-no").onclick = () => $("#confirm-wrap").classList.remove("on");
+$("#btn-uninstall-yes").onclick = e => {
+  $("#confirm-wrap").classList.remove("on");
+  run(e.currentTarget, "/api/uninstall", "#uninstall-out");
+};
+$("#btn-log").onclick = loadLog;
+$("#btn-revert").onclick = async e => {
+  busy(e.currentTarget, true);
+  const r = await api("/api/credentials/revert", {});
+  busy(e.currentTarget, false);
+  await refresh();
+  const first = (state.summary && state.summary.credentials || [])[0];
+  if (first) msg(first.name, r.ok ? "Reverted from backup." : (r.message || "nothing to revert"),
+                  r.ok ? "ok" : "err");
+};
+
+$("#btn-selftest").onclick = async e => {
+  busy(e.currentTarget, true);
+  const out = $("#selftest-out");
+  out.textContent = "Starting a real handshake…";
+  const r = await api("/api/selftest");
+  busy(e.currentTarget, false);
+  if (r.ok) {
+    out.innerHTML = '<div style="color:var(--good); font-size:13.5px; font-weight:560">' +
+      "Answered in a real handshake</div>" +
+      '<div style="margin-top:8px; font-size:13px; color:var(--ink-2)">' +
+      "Server <b>" + esc(r.server) + "</b> · version <b>" + esc(r.version) +
+      "</b> · <b>" + esc(r.tools) + "</b> tools advertised</div>";
+  } else {
+    out.innerHTML = '<div style="color:var(--bad)">Handshake failed — ' +
+      esc(r.why || r.message || "unknown") + "</div>";
+  }
+};
+
+
+/* ------------------------------------------------------------- services */
+function toast(text, bad) {
+  const t = $("#toast");
+  t.textContent = text;
+  t.className = "toast on" + (bad ? " bad" : "");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { t.className = "toast" + (bad ? " bad" : ""); }, 4200);
+}
+
+function renderServices(list) {
+  state.services = list || [];
+  const bar = $("#svcbar");
+  if (!state.services.length) { bar.innerHTML = '<span class="lbl">Services</span><span>none</span>'; return; }
+  const parts = state.services.filter(sv => sv.name === "tunnel").map(sv => {
+    const kind = sv.running ? "ok" : (sv.installed ? "warn" : "");
+    const txt = sv.running ? "tunnel up"
+      : sv.installed ? "tunnel ready — startable" : "remote tunnel not set up (optional)";
+    return `<span class="chip ${kind}"><i class="dot"></i><span>${esc(txt)}</span></span>`;
+  });
+  const wired = (state.summary && state.summary.clients || []).filter(c => c.wired).length;
+  parts.unshift(`<span class="chip ${wired ? "ok" : ""}"><i class="dot"></i><span>` +
+    (wired ? `${wired} client${wired > 1 ? "s" : ""} wired` : "no client wired yet") + "</span></span>");
+  bar.innerHTML = '<span class="lbl">Also</span>' + parts.join("");
+  bar.style.display = "flex";
+
+  const any = state.services.some(sv => sv.running);
+  const core = state.services.find(sv => sv.name === "mcpd");
+  const allUp = !!core && core.running;
+
+  $("#btn-stop-all").disabled = !any;
+
+  // "Start all" becomes a settled "Running" card instead of a disabled accent
+  // button, which reads as broken rather than as done.
+  const start = $("#btn-start-all");
+  start.disabled = allUp;
+  start.classList.toggle("done", allUp);
+  $("#start-ttl").textContent = allUp ? "Running" : "Start all";
+  $("#start-sub").textContent = allUp
+    ? `MCP server live on ${core.endpoint} · ${core.tools} tools`
+    : "Bring the MCP server up so a client or agent can connect.";
+  $("#start-ico").innerHTML = allUp
+    ? '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m3.4 8.4 3.1 3.1L12.7 5"/></svg>'
+    : '<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.8 13 8l-8.5 5.2V2.8Z"/></svg>';
+}
+
+async function serviceAction(btn, path, doneMsg) {
+  busy(btn, true);
+  const r = await api(path);
+  busy(btn, false);
+  const res = r.results || [];
+  const bad = res.filter(x => !x.ok);
+  if (bad.length) toast(bad.map(x => `${x.name}: ${x.message}`).join(" · "), true);
+  else toast(doneMsg);
+  if (r.services) renderServices(r.services);
+  await refresh();
+}
+
+$("#btn-start-all").onclick = e => serviceAction(e.currentTarget,
+  "/api/services/start-all", "Everything that can run is running.");
+$("#btn-stop-all").onclick = e => serviceAction(e.currentTarget,
+  "/api/services/stop-all", "All services stopped.");
+$("#btn-rotate-all").onclick = async e => {
+  busy(e.currentTarget, true);
+  const r = await api("/api/rotate-all", {});
+  busy(e.currentTarget, false);
+  const res = r.results || [];
+  const set = res.filter(x => x.ok !== null);
+  if (!set.length) { toast("No keys are stored yet — nothing to rotate. Everything works without them.", true); return; }
+  const bad = set.filter(x => !x.ok);
+  toast(bad.length
+    ? `${bad.length} of ${set.length} keys refused: ` + bad.map(x => x.name).join(", ")
+    : `All ${set.length} stored keys verified with their providers.`, bad.length > 0);
+  await refresh(); await loadLog();
+};
+
+/* --------------------------------------------------------------- handoff */
+async function loadHandoff() {
+  const h = await api("/api/handoff");
+  state.handoff = h;
+  $("#prompt-preview").textContent = h.prompt.trim();
+  $("#prompt-meta").textContent =
+    `${h.tools} tools · endpoint ${h.endpoint}` +
+    (h.running ? " · live" : " · not started yet");
+}
+
+async function copyText(text, what) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(what + " copied — paste it as the first message.");
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast(what + " copied."); }
+    catch { toast("Clipboard blocked by the browser — select the preview and copy manually.", true); }
+    ta.remove();
+  }
+}
+
+const handoffReady = () => state.handoff || { prompt: "", snippet: {}, endpoint: "" };
+
+$("#btn-copy-all").onclick = async () => {
+  if (!state.handoff) await loadHandoff();
+  const h = handoffReady();
+  await copyText(h.prompt, "Agent setup");
+};
+$("#btn-copy-prompt").onclick = async () => {
+  if (!state.handoff) await loadHandoff();
+  await copyText(handoffReady().prompt, "Prompt");
+};
+$("#btn-copy-json").onclick = async () => {
+  if (!state.handoff) await loadHandoff();
+  const h = handoffReady();
+  await copyText(JSON.stringify({ mcpServers: { "alomato-resolve": h.snippet } }, null, 2),
+                 "Client JSON");
+};
+$("#btn-show-prompt").onclick = async () => {
+  if (!state.handoff) await loadHandoff();
+  const pre = $("#prompt-preview");
+  pre.scrollTop = 0;
+  pre.style.borderColor = "#c9a78f";
+  setTimeout(() => { pre.style.borderColor = ""; }, 1200);
+  pre.scrollIntoView({ behavior: "smooth", block: "center" });
+};
+
+/* ---------------------------------------------------------------- refresh */
+async function refresh() {
+  const s = await api("/api/summary");
+  state.summary = s;
+  renderOverview(s);
+  renderCreds(s);
+  renderClients(s);
+  const sv = await api("/api/services");
+  renderServices(sv.services);
+  await loadHandoff();
+}
+
+// Stop a re-render from destroying anything the user is in the middle of.
+function typing() {
+  const a = document.activeElement;
+  return a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA");
+}
+
+/* ---------------------------------------------------------------- routing */
+function showTab(name) {
+  const t = tabs.find(x => x.dataset.tab === name) || tabs[0];
+  tabs.forEach(x => x.setAttribute("aria-selected", String(x === t)));
+  panels.forEach(p => { p.hidden = p.id !== "p-" + t.dataset.tab; });
+  if (location.hash.slice(1) !== t.dataset.tab) history.replaceState(null, "", "#" + t.dataset.tab);
+  if (t.dataset.tab === "system") loadHealth();
+}
+tabs.forEach(t => t.addEventListener("click", () => showTab(t.dataset.tab)));
+if (location.hash) showTab(location.hash.slice(1));
+
+refresh();
+setInterval(() => {
+  if (typing()) return;
+  if (location.hash === "#activity") loadLog(); else refresh();
+}, 8000);
+})();
+</script>
+</body>
+</html>

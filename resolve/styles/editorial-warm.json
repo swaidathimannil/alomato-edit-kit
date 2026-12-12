@@ -1,0 +1,128 @@
+{
+  "id": "editorial-warm",
+  "name": "Editorial Warm",
+  "useWhen": "Alomato's own brand voice: interior studios, human-first business stories, anything where warmth and precision must coexist.",
+  "avoidWhen": "Cold technical explainers, or films where the brand must recede entirely.",
+  "palette": {
+    "roles": {
+      "ground": "#FBF3EE",
+      "ink": "#2E0D08",
+      "accent": "#C02028",
+      "deepAccent": "#8E1218",
+      "muted": "#7C5A50",
+      "gold": "#A65D17",
+      "paper": "#FFFFFF"
+    },
+    "usage": {
+      "accentMaxFrameShare": 0.18,
+      "groundIsWarmNotWhite": true,
+      "never": "blue/purple gradients, neon glow, HUD chrome"
+    }
+  },
+  "type": {
+    "display": {
+      "family": "Inter",
+      "weight": 700,
+      "tracking": "-0.02em",
+      "sizeScale": 1.0
+    },
+    "body": {
+      "family": "Inter",
+      "weight": 400,
+      "sizeScale": 0.36
+    },
+    "caption": {
+      "sizeScale": 0.3,
+      "weight": 500
+    },
+    "malayalam": {
+      "family": "Noto Sans Malayalam",
+      "weight": 600,
+      "lineHeight": 1.55,
+      "rule": "word or line animation only — never per character; a matra detached from its base is a broken glyph, not a design choice",
+      "minimumBodySize": "0.026 of frame height"
+    }
+  },
+  "composition": {
+    "grid": "12-col, 1080 logical width, 72px x-safe and 150px y-safe",
+    "hierarchy": "one idea per frame; the accent colour belongs to the argument, not the decoration",
+    "asymmetry": "subject off-centre by 6-12% — centred frames are the default and therefore invisible",
+    "leadRoom": "leave 18% of the frame empty on the side the eye exits"
+  },
+  "motion": {
+    "feel": "settles, never bounces",
+    "entranceFrames": "10-18",
+    "easing": "cubic settle",
+    "driftPx": "4-8",
+    "never": "elastic, bounce, spin, or motion that fights the narration"
+  },
+  "transition": {
+    "default": "cut",
+    "language": [
+      "cut",
+      "dissolve for time",
+      "dip for a chapter turn"
+    ],
+    "forbidden": [
+      "whip pan",
+      "glitch",
+      "zoom blur as a transition"
+    ]
+  },
+  "depth": {
+    "layers": 3,
+    "mechanism": "figure/ground contrast plus one soft wash; never drop shadows on type",
+    "blurUse": "only to separate a background from a subject"
+  },
+  "light": {
+    "key": "warm practical light from upper-left",
+    "contrastRatio": "~4:1",
+    "highlight": "cream, never white"
+  },
+  "graphics": {
+    "rules": "hairline rules at 1-3px, full-bleed colour fields, one accent bar",
+    "textures": "very subtle paper grain at ≤18% opacity — never enough to shift the palette"
+  },
+  "components": {
+    "kinetic-headline": "primary",
+    "kinetic-number": "for proof",
+    "stat-pair": "primary (for comparisons)",
+    "dashboard-panel": "for product",
+    "chat-exchange": "for conversation",
+    "quote-card": "for breath",
+    "chapter-title": "max 3",
+    "before-after": "for transformation",
+    "logo-endcard": "always last",
+    "human-presence": "for presence in a room",
+    "cinematic-shot": "for the opening shot",
+    "human-shot": "when a person is the point"
+  },
+  "componentMix": {
+    "kinetic-headline": "primary",
+    "kinetic-number": "for proof",
+    "stat-pair": "for comparisons",
+    "dashboard-panel": "for product",
+    "chat-exchange": "for conversation",
+    "quote-card": "for breath",
+    "chapter-title": "max 3",
+    "before-after": "for transformation",
+    "logo-endcard": "always last"
+  },
+  "sound": {
+    "design": "narration plus designed effects, no music",
+    "sfxCats": [
+      "notification",
+      "ui",
+      "transition",
+      "feedback"
+    ],
+    "levels": "effects 15-25dB under the voice",
+    "ambience": "at most once, ≤-28dB"
+  },
+  "references": [
+    "Alomato brand site",
+    "Kinfolk magazine layout",
+    "Aesop retail photography"
+  ],
+  "version": 1
+}

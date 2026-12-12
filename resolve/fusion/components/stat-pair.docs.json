@@ -1,0 +1,39 @@
+{
+ "id": "stat-pair",
+ "name": "Stat Pair",
+ "family": "data",
+ "purpose": "Two numbers side by side, one of them the point.",
+ "motion": "Resolves from small and dim to full size with an expo-out landing; the number appears to arrive.",
+ "keyframes": false,
+ "tools": [
+  {
+   "name": "A",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "B",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Rule",
+   "tool": "RectangleMask"
+  },
+  {
+   "name": "Cap",
+   "tool": "TextPlus"
+  }
+ ],
+ "inputs": {
+  "A": {
+   "StyledText": "string"
+  },
+  "B": {
+   "StyledText": "string"
+  },
+  "Cap": {
+   "StyledText": "string"
+  }
+ },
+ "docs": "Never colour both numbers; only the one that carries the argument.",
+ "setting": "stat-pair.setting"
+}

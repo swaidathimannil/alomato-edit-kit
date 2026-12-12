@@ -1,0 +1,103 @@
+{
+  "id": "bold-kinetic",
+  "name": "Bold Kinetic Type",
+  "useWhen": "Social-first hooks, high-energy announcements, anything designed to stop a thumb in 0.4s.",
+  "avoidWhen": "Long-form explainers or premium positioning.",
+  "palette": {
+    "roles": {
+      "ground": "#FFFFFF",
+      "ink": "#0A0A0A",
+      "accent": "#C02028",
+      "inverse": "#FBF3EE"
+    },
+    "usage": {
+      "accentMaxFrameShare": 0.3,
+      "contrast": "maximum; this style earns loudness"
+    }
+  },
+  "type": {
+    "display": {
+      "family": "Inter",
+      "weight": 800,
+      "tracking": "-0.04em",
+      "sizeScale": 1.6
+    },
+    "body": {
+      "family": "Inter",
+      "weight": 600,
+      "sizeScale": 0.34
+    },
+    "caption": {
+      "sizeScale": 0.32,
+      "weight": 700,
+      "style": "word-synced, bold"
+    },
+    "malayalam": {
+      "family": "Noto Sans Malayalam",
+      "weight": 600,
+      "lineHeight": 1.55,
+      "rule": "word or line animation only — never per character; a matra detached from its base is a broken glyph, not a design choice",
+      "minimumBodySize": "0.026 of frame height"
+    }
+  },
+  "composition": {
+    "grid": "full-bleed type, edge-to-edge lines, deliberate cropping",
+    "hierarchy": "one word can be the frame"
+  },
+  "motion": {
+    "feel": "driven",
+    "entranceFrames": "3-8",
+    "driftPx": "20-40",
+    "easing": "expo-out",
+    "never": "slow fades"
+  },
+  "transition": {
+    "default": "cut",
+    "language": [
+      "cut",
+      "push",
+      "whip between beats"
+    ],
+    "forbidden": [
+      "long dissolves"
+    ]
+  },
+  "depth": {
+    "layers": 2,
+    "mechanism": "flat colour, hard edges"
+  },
+  "light": {
+    "key": "flat",
+    "contrastRatio": "~15:1"
+  },
+  "graphics": {
+    "rules": "no hairlines, no shadows, no gradients",
+    "textures": "none"
+  },
+  "components": {
+    "kinetic-headline": "primary",
+    "kinetic-number": "primary",
+    "stat-pair": "primary",
+    "before-after": "for contrast",
+    "logo-endcard": "last",
+    "cinematic-shot": "for the opening hit"
+  },
+  "componentMix": {
+    "kinetic-headline": "primary",
+    "kinetic-number": "primary",
+    "stat-pair": "primary",
+    "before-after": "for contrast",
+    "logo-endcard": "last"
+  },
+  "sound": {
+    "design": "punchy, rhythmic",
+    "levels": "effects 12dB under",
+    "ambience": "none"
+  },
+  "references": [
+    "Kinetic type reels",
+    "Pentagram motion",
+    "Nike social edits"
+  ],
+  "version": 1
+}

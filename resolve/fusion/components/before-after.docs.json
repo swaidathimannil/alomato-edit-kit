@@ -1,0 +1,48 @@
+{
+ "id": "before-after",
+ "name": "Before / After",
+ "family": "data",
+ "purpose": "A split frame: the state now, and the state after.",
+ "motion": "A hard edge travels left-to-right and reveals the type behind it (expo-out, 22 frames).",
+ "keyframes": false,
+ "tools": [
+  {
+   "name": "LeftBg",
+   "tool": "RectangleMask"
+  },
+  {
+   "name": "RightBg",
+   "tool": "RectangleMask"
+  },
+  {
+   "name": "BeforeL",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "AfterL",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "BeforeT",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "AfterT",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Seam",
+   "tool": "RectangleMask"
+  }
+ ],
+ "inputs": {
+  "BeforeT": {
+   "StyledText": "string"
+  },
+  "AfterT": {
+   "StyledText": "string"
+  }
+ },
+ "docs": "Use the same syntax on both sides so the difference is content, not formatting.",
+ "setting": "before-after.setting"
+}

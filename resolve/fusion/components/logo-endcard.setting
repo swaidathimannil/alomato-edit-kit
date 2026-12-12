@@ -1,0 +1,112 @@
+-- ===========================================================================
+-- Alomato component: Logo End Card (logo-endcard)
+-- The final brand moment: mark, one line, one call to action.
+--
+-- GENERATED FILE — do not edit by hand.
+-- Source of truth: resolve/fusion/components/logo-endcard.json
+-- Rebuild:        python3 resolve/lib/build_components.py
+--
+-- Motion: A radial mask opens first and light arrives before the subject; the subject fades in behind it.
+-- ===========================================================================
+Inputs = {
+    Mark_StyledText = { Value = "alomato" },
+    Mark_Size = { Value = 0.075 },
+    Mark_Font = { Value = "Inter" },
+    Mark_Style = { Value = "Bold" },
+    Mark_Red1 = { Value = 0.753 },
+    Mark_Green1 = { Value = 0.125 },
+    Mark_Blue1 = { Value = 0.157 },
+    Mark_Center = { Value = { ["1"] = 0.5, ["2"] = 0.42 } },
+    Line_StyledText = { Value = "Enquiry automation for interior studios" },
+    Line_Size = { Value = 0.028 },
+    Line_Font = { Value = "Inter" },
+    Line_Style = { Value = "Regular" },
+    Line_Red1 = { Value = 0.18 },
+    Line_Green1 = { Value = 0.051 },
+    Line_Blue1 = { Value = 0.031 },
+    Line_Center = { Value = { ["1"] = 0.5, ["2"] = 0.53 } },
+    Cta_StyledText = { Value = "COMMENT “DETAILS”" },
+    Cta_Size = { Value = 0.03 },
+    Cta_Font = { Value = "Inter" },
+    Cta_Style = { Value = "Semibold" },
+    Cta_Red1 = { Value = 0.753 },
+    Cta_Green1 = { Value = 0.125 },
+    Cta_Blue1 = { Value = 0.157 },
+    Cta_Center = { Value = { ["1"] = 0.5, ["2"] = 0.66 } },
+    Bg_TopLeftRed = { Value = 0.984 },
+    Bg_TopLeftGreen = { Value = 0.953 },
+    Bg_TopLeftBlue = { Value = 0.933 },
+}
+
+Tools = ordered() {
+    Mark = TextPlus {
+        ID = "Mark",
+        NameSet = true,
+        Pos = { -6, 2 },
+        Inputs = {
+            StyledText = Input { Value = "alomato", Expression = "" },
+            Size = Input { Value = 0.075 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Bold" },
+            Red1 = Input { Value = 0.753 },
+            Green1 = Input { Value = 0.125 },
+            Blue1 = Input { Value = 0.157 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.42 } },
+            MaskOpacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28))) - 2*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28))))" },
+            Width = Input { Value = 0.06, Expression = "((3*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28))) - 2*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28)))) * 1.2) + 0.001" },
+            Height = Input { Value = 0.0018, Expression = "((3*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28))) - 2*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28)))) * 1.2) + 0.001" },
+        },
+    },
+    Line = TextPlus {
+        ID = "Line",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -4, 2 },
+        Inputs = {
+            StyledText = Input { Value = "Enquiry automation for interior studios", Expression = "" },
+            Size = Input { Value = 0.028 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Regular" },
+            Red1 = Input { Value = 0.18 },
+            Green1 = Input { Value = 0.051 },
+            Blue1 = Input { Value = 0.031 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.53 } },
+            MaskOpacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28))) - 2*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28))))" },
+            Width = Input { Value = 0.06, Expression = "((3*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28))) - 2*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28)))) * 1.2) + 0.001" },
+            Height = Input { Value = 0.0018, Expression = "((3*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28))) - 2*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28)))) * 1.2) + 0.001" },
+        },
+    },
+    Cta = TextPlus {
+        ID = "Cta",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -2, 2 },
+        Inputs = {
+            StyledText = Input { Value = "COMMENT “DETAILS”", Expression = "" },
+            Size = Input { Value = 0.03 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Semibold" },
+            Red1 = Input { Value = 0.753 },
+            Green1 = Input { Value = 0.125 },
+            Blue1 = Input { Value = 0.157 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.66 } },
+            MaskOpacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28))) - 2*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28))))" },
+            Width = Input { Value = 0.06, Expression = "((3*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28))) - 2*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28)))) * 1.2) + 0.001" },
+            Height = Input { Value = 0.0018, Expression = "((3*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28))) - 2*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28)))) * 1.2) + 0.001" },
+        },
+    },
+    Bg = Background {
+        ID = "Bg",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { 0, 2 },
+        Inputs = {
+            TopLeftRed = Input { Value = 0.984 },
+            TopLeftGreen = Input { Value = 0.953 },
+            TopLeftBlue = Input { Value = 0.933 },
+            MaskOpacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 18) / 28)))*(min(1, max(0, (time - 18) / 28))) - 2*(min(1, max(0, (time - 18) / 28)))*(min(1, max(0, (time - 18) / 28)))*(min(1, max(0, (time - 18) / 28))))" },
+            Width = Input { Value = 0.06, Expression = "((3*(min(1, max(0, (time - 18) / 28)))*(min(1, max(0, (time - 18) / 28))) - 2*(min(1, max(0, (time - 18) / 28)))*(min(1, max(0, (time - 18) / 28)))*(min(1, max(0, (time - 18) / 28)))) * 1.2) + 0.001" },
+            Height = Input { Value = 0.0018, Expression = "((3*(min(1, max(0, (time - 18) / 28)))*(min(1, max(0, (time - 18) / 28))) - 2*(min(1, max(0, (time - 18) / 28)))*(min(1, max(0, (time - 18) / 28)))*(min(1, max(0, (time - 18) / 28)))) * 1.2) + 0.001" },
+        },
+    },
+}

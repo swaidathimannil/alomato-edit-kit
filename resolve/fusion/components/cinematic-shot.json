@@ -1,0 +1,65 @@
+{
+  "id": "cinematic-shot",
+  "name": "Cinematic Shot",
+  "family": "footage",
+  "purpose": "A real shot, framed and graded, with no graphic furniture on it unless the beat needs a line.",
+  "blurb": "This is the component that makes a film a film. A MediaIn carries real footage or a photograph; a subtle grade and vignette sit over it; the caption is off by default. Nothing else is added — the frame is the shot.",
+  "choreo": "push-in",
+  "media": true,
+  "keyframes": false,
+  "motion": "A slow 4.5% push across the whole shot so a still photograph still breathes; the grade holds.",
+  "inputs": {
+    "Cap": {
+      "type": "text",
+      "default": ""
+    }
+  },
+  "tools": [
+    {
+      "name": "Footage",
+      "tool": "MediaIn",
+      "inputs": {
+        "Source": "",
+        "Opacity": 1
+      }
+    },
+    {
+      "name": "Grade",
+      "tool": "ColorCorrector",
+      "inputs": {
+        "Gain": 1.02,
+        "Lift": 0.0,
+        "Saturation": 0.94
+      }
+    },
+    {
+      "name": "Vignette",
+      "tool": "EllipseMask",
+      "inputs": {
+        "Soft Edge": 0.6,
+        "Width": 1.35,
+        "Height": 1.35
+      }
+    },
+    {
+      "name": "Cap",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "",
+        "Size": 0.026,
+        "Font": "Inter",
+        "Style": "Medium",
+        "Red1": 0.98,
+        "Green1": 0.94,
+        "Blue1": 0.9,
+        "Center": {
+          "1": 0.5,
+          "2": 0.86
+        },
+        "HorizontalJustification": 0,
+        "Opacity": 0
+      }
+    }
+  ],
+  "docs": "Apply to a clip that already carries real footage. Pass `media` (path or manifest asset name) when applying it by hand; build_timeline_from_plan wires the scene's asset automatically. Leave `Cap` empty unless the beat genuinely needs a line — the shot is the point. Use it for openings, transitions between worlds, and any beat where 'where we are' matters more than 'what we say'."
+}

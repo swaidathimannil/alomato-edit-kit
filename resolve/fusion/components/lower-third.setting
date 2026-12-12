@@ -1,0 +1,84 @@
+-- ===========================================================================
+-- Alomato component: Lower Third (lower-third)
+-- Name / role identification for a speaker or a source.
+--
+-- GENERATED FILE — do not edit by hand.
+-- Source of truth: resolve/fusion/components/lower-third.json
+-- Rebuild:        python3 resolve/lib/build_components.py
+--
+-- Motion: Arrives 10% large and settles to size while opacity smoothsteps in — a held breath, not a slide.
+-- ===========================================================================
+Inputs = {
+    Name_StyledText = { Value = "Name" },
+    Name_Size = { Value = 0.036 },
+    Name_Font = { Value = "Inter" },
+    Name_Style = { Value = "Semibold" },
+    Name_Red1 = { Value = 1 },
+    Name_Green1 = { Value = 0.953 },
+    Name_Blue1 = { Value = 0.933 },
+    Name_Center = { Value = { ["1"] = 0.5, ["2"] = 0.78 } },
+    Name_HorizontalJustification = { Value = 0 },
+    Role_StyledText = { Value = "Role, Studio" },
+    Role_Size = { Value = 0.024 },
+    Role_Font = { Value = "Inter" },
+    Role_Style = { Value = "Regular" },
+    Role_Red1 = { Value = 0.984 },
+    Role_Green1 = { Value = 0.71 },
+    Role_Blue1 = { Value = 0.68 },
+    Role_Center = { Value = { ["1"] = 0.5, ["2"] = 0.82 } },
+    Role_HorizontalJustification = { Value = 0 },
+    Bar_TopLeftRed = { Value = 0.753 },
+    Bar_TopLeftGreen = { Value = 0.125 },
+    Bar_TopLeftBlue = { Value = 0.157 },
+}
+
+Tools = ordered() {
+    Name = TextPlus {
+        ID = "Name",
+        NameSet = true,
+        Pos = { -6, 2 },
+        Inputs = {
+            StyledText = Input { Value = "Name", Expression = "" },
+            Size = Input { Value = 0.036 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Semibold" },
+            Red1 = Input { Value = 1 },
+            Green1 = Input { Value = 0.953 },
+            Blue1 = Input { Value = 0.933 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.78 } },
+            HorizontalJustification = Input { Value = 0 },
+            Opacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 0) / 10)))*(min(1, max(0, (time - 0) / 10))) - 2*(min(1, max(0, (time - 0) / 10)))*(min(1, max(0, (time - 0) / 10)))*(min(1, max(0, (time - 0) / 10))))" },
+        },
+    },
+    Role = TextPlus {
+        ID = "Role",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -4, 2 },
+        Inputs = {
+            StyledText = Input { Value = "Role, Studio", Expression = "" },
+            Size = Input { Value = 0.024 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Regular" },
+            Red1 = Input { Value = 0.984 },
+            Green1 = Input { Value = 0.71 },
+            Blue1 = Input { Value = 0.68 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.82 } },
+            HorizontalJustification = Input { Value = 0 },
+            Opacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 6) / 10)))*(min(1, max(0, (time - 6) / 10))) - 2*(min(1, max(0, (time - 6) / 10)))*(min(1, max(0, (time - 6) / 10)))*(min(1, max(0, (time - 6) / 10))))" },
+        },
+    },
+    Bar = Background {
+        ID = "Bar",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -2, 2 },
+        Inputs = {
+            TopLeftRed = Input { Value = 0.753 },
+            TopLeftGreen = Input { Value = 0.125 },
+            TopLeftBlue = Input { Value = 0.157 },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1 + (1 - (3*(min(1, max(0, (time - 12) / 16)))*(min(1, max(0, (time - 12) / 16))) - 2*(min(1, max(0, (time - 12) / 16)))*(min(1, max(0, (time - 12) / 16)))*(min(1, max(0, (time - 12) / 16))))) * 0.10))" },
+            BackgroundAlpha = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 12) / 10)))*(min(1, max(0, (time - 12) / 10))) - 2*(min(1, max(0, (time - 12) / 10)))*(min(1, max(0, (time - 12) / 10)))*(min(1, max(0, (time - 12) / 10))))" },
+        },
+    },
+}

@@ -1,0 +1,110 @@
+{
+  "id": "swiss-grid",
+  "name": "Swiss Grid",
+  "useWhen": "Explaining systems and process with total clarity: how the automation works, what happens in sixty seconds, the architecture of a workflow. Confident, unsentimental, extremely legible.",
+  "avoidWhen": "Warm human stories where this rationality would feel like a lecture.",
+  "palette": {
+    "roles": {
+      "ground": "#FFFFFF",
+      "ink": "#111111",
+      "accent": "#C02028",
+      "muted": "#767676",
+      "rule": "#111111"
+    },
+    "usage": {
+      "accentMaxFrameShare": 0.08,
+      "groundIsWarmNotWhite": false,
+      "never": "more than one accent colour, gradients, shadows, decorative icons"
+    }
+  },
+  "type": {
+    "display": {
+      "family": "Helvetica Now / Neue Haas Grotesk",
+      "weight": 700,
+      "tracking": "-0.03em",
+      "sizeScale": 1.08
+    },
+    "body": {
+      "family": "Helvetica Now",
+      "weight": 400,
+      "sizeScale": 0.33
+    },
+    "caption": {
+      "sizeScale": 0.26,
+      "weight": 400
+    },
+    "malayalam": {
+      "family": "Noto Sans Malayalam",
+      "weight": 600,
+      "lineHeight": 1.55,
+      "rule": "word or line animation only — never per character; a matra detached from its base is a broken glyph, not a design choice",
+      "minimumBodySize": "0.026 of frame height"
+    }
+  },
+  "composition": {
+    "grid": "strict columns with visible alignment; type flush left, ragged right, never justified",
+    "hierarchy": "scale does the work — one enormous statement per frame",
+    "asymmetry": "heavy left alignment with a hard right margin",
+    "leadRoom": "generous top margin; the frame breathes at the top, not the edges"
+  },
+  "motion": {
+    "feel": "mechanical precision — moves land exactly on the beat of the sentence",
+    "entranceFrames": "8-12",
+    "easing": "linear or hard cubic; no soft settle",
+    "driftPx": "0",
+    "never": "overlapping motion, elastic easing, decorative flourishes"
+  },
+  "transition": {
+    "default": "cut",
+    "language": [
+      "hard cut",
+      "cut on a word",
+      "4-frame dip to white for a section change"
+    ],
+    "forbidden": [
+      "dissolve as a default",
+      "whip pan",
+      "glitch",
+      "light leak"
+    ]
+  },
+  "depth": {
+    "layers": 1,
+    "mechanism": "flat by conviction — hierarchy replaces depth",
+    "blurUse": "none"
+  },
+  "light": {
+    "key": "n/a — graphic, not photographic",
+    "contrastRatio": "~18:1",
+    "highlight": "pure white"
+  },
+  "graphics": {
+    "rules": "one accent rule, one accent bar, monospace numerals; data as typography",
+    "textures": "none"
+  },
+  "components": {
+    "kinetic-headline": "primary — set like a poster headline",
+    "kinetic-number": "primary — huge numerals, mono",
+    "processing-flow": "primary — the system explained as a diagram",
+    "stat-pair": "for comparisons",
+    "chapter-title": "numbered sections",
+    "lower-third": "small caps, minimal",
+    "logo-endcard": "always last"
+  },
+  "sound": {
+    "design": "narration plus percussive UI ticks; no music",
+    "sfxCats": [
+      "ui",
+      "tick",
+      "transition",
+      "paper"
+    ],
+    "levels": "effects 16-24dB under the voice",
+    "ambience": "none"
+  },
+  "references": [
+    "Josef Müller-Brockmann",
+    "Helvetica (2007)",
+    "Bloomberg Businessweek data pages"
+  ]
+}

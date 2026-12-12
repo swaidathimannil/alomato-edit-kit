@@ -1,0 +1,64 @@
+/* mo-kinetic — a sentence that changes its mind. */
+
+.alo-c-kin { background: transparent; }
+.alo-c-kin__field {
+  position: absolute; inset: -10%;
+  background:
+    radial-gradient(52% 48% at 22% 32%, rgba(192,32,40,.18) 0%, rgba(232,90,60,0) 62%),
+    radial-gradient(44% 40% at 82% 84%, rgba(166,93,23,.14) 0%, rgba(166,93,23,0) 68%),
+    #150705;
+  will-change: transform;
+}
+.alo-c-kin__canvas { position: absolute; inset: 0; }
+
+/* One slot, two states stacked in it. Both are laid out at the same origin so
+   the second can be matched to the first's measured position. */
+.alo-c-kin__stack {
+  position: absolute;
+  left: var(--alo-safe-x);
+  bottom: calc(var(--alo-safe-y) + 24px);
+  width: min(62ch, 68%);
+  z-index: 4;
+}
+.alo-c-kin__slot { position: relative; }
+.alo-c-kin__state { position: absolute; inset: 0 auto auto 0; width: 100%; }
+.alo-c-kin__state--a { position: relative; }
+
+.alo-c-kin__line {
+  color: var(--alo-bg);
+  font-family: var(--alo-font);
+  font-weight: 800;
+  font-size: min(var(--alo-t-display), 4.9vw);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.alo-c-kin__state--b .alo-c-kin__line {
+  color: var(--alo-bg);
+  /* The turn is carried by the words changing and the rule drawing — not by a
+     colour swap into a lower-contrast red on a dark red field. */
+}
+
+/* The strike and the underline are children of the state, positioned relative
+   to it, and scaled from the left — a rule is drawn, not wiped. */
+.alo-c-kin__strike,
+.alo-c-kin__rule {
+  height: 3px;
+  margin-top: 16px;
+  border-radius: 2px;
+  transform: scaleX(0);
+}
+.alo-c-kin__strike { background: rgba(251,243,238,.45); width: 74%; }
+.alo-c-kin__rule   { background: var(--alo-red); height: 5px; width: 30%; }
+
+.alo-c-kin__kick { color: rgba(251,243,238,.55); margin-bottom: 18px; }
+.alo-c-kin__sweep { mix-blend-mode: screen; opacity: 0; }
+
+.alo-c-kin--light .alo-c-kin__field {
+  background:
+    radial-gradient(52% 48% at 22% 32%, rgba(255,255,255,.62) 0%, rgba(255,255,255,0) 66%),
+    radial-gradient(44% 40% at 84% 86%, rgba(166,93,23,.10) 0%, rgba(166,93,23,0) 68%),
+    var(--alo-bg);
+}
+.alo-c-kin--light .alo-c-kin__line { color: var(--alo-ink); }
+.alo-c-kin--light .alo-c-kin--light .alo-c-kin__state--b .alo-c-kin__line { color: var(--alo-ink); }

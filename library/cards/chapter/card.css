@@ -1,0 +1,17 @@
+.alo-c-chapter__bg { position: absolute; inset: 0;
+  background: linear-gradient(180deg, var(--alo-ink) 0%, #3A120C 100%); }
+.alo-c-chapter { color: var(--alo-bg); }
+.alo-c-chapter__safe { position: relative; display: flex; flex-direction: column; justify-content: center;
+  height: 100%; gap: 30px; }
+.alo-c-chapter__meta { display: flex; align-items: baseline; gap: 14px; color: #E8A6A0; }
+.alo-c-chapter__idx { font-size: 44px; font-weight: 800; letter-spacing: -.03em; }
+.alo-c-chapter__of { font-size: 26px; font-weight: 600; opacity: .55; }
+.alo-c-chapter__label { font-size: 24px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  margin-left: 8px; color: rgba(251,243,238,.65); }
+.alo-c-chapter__title { font-size: var(--alo-t-display); font-weight: 800; line-height: 1.0;
+  letter-spacing: -.035em; max-width: 20ch; color: #fff; margin: 0; }
+body.fmt-vertical .alo-c-chapter__title { max-width: 13ch; }
+.alo-c-chapter__title .alo-strong { color: #F2B7A6; }
+.alo-c-chapter__ticks { display: flex; gap: 10px; }
+.alo-c-chapter__ticks i { width: 72px; height: 4px; border-radius: 2px; background: rgba(251,243,238,.18); }
+.alo-c-chapter__ticks i.is-done { background: var(--alo-red); }

@@ -1,0 +1,84 @@
+-- ===========================================================================
+-- Alomato component: Human Silhouette (human-silhouette)
+-- A figure in a room without needing a model release — a person implied, not depicted.
+--
+-- GENERATED FILE — do not edit by hand.
+-- Source of truth: resolve/fusion/components/human-silhouette.json
+-- Rebuild:        python3 resolve/lib/build_components.py
+--
+-- Motion: Counter-directional parallax: layers move at different rates so depth is visible.
+-- ===========================================================================
+Inputs = {
+    Shape_Width = { Value = 0.16 },
+    Shape_Height = { Value = 0.34 },
+    Shape_Soft Edge = { Value = 0.02 },
+    Shape_Center = { Value = { ["1"] = 0.5, ["2"] = 0.56 } },
+    Body_TopLeftRed = { Value = 0.11 },
+    Body_TopLeftGreen = { Value = 0.051 },
+    Body_TopLeftBlue = { Value = 0.031 },
+    Light_Width = { Value = 0.7 },
+    Light_Height = { Value = 0.5 },
+    Light_Soft Edge = { Value = 0.4 },
+    Light_Center = { Value = { ["1"] = 0.5, ["2"] = 0.3 } },
+    Bg_TopLeftRed = { Value = 0.129 },
+    Bg_TopLeftGreen = { Value = 0.063 },
+    Bg_TopLeftBlue = { Value = 0.043 },
+    Bg_BottomLeftRed = { Value = 0.29 },
+    Bg_BottomLeftGreen = { Value = 0.106 },
+    Bg_BottomLeftBlue = { Value = 0.075 },
+}
+
+Tools = ordered() {
+    Shape = EllipseMask {
+        ID = "Shape",
+        NameSet = true,
+        Pos = { -6, 2 },
+        Inputs = {
+            Width = Input { Value = 0.16 },
+            Height = Input { Value = 0.34 },
+            Soft Edge = Input { Value = 0.02 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.56 } },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1.045 - (3*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24))) - 2*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))) * 0.045))" },
+        },
+    },
+    Body = Background {
+        ID = "Body",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -4, 2 },
+        Inputs = {
+            TopLeftRed = Input { Value = 0.11 },
+            TopLeftGreen = Input { Value = 0.051 },
+            TopLeftBlue = Input { Value = 0.031 },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1.045 - (3*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24))) - 2*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))) * 0.045))" },
+        },
+    },
+    Light = EllipseMask {
+        ID = "Light",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -2, 2 },
+        Inputs = {
+            Width = Input { Value = 0.7 },
+            Height = Input { Value = 0.5 },
+            Soft Edge = Input { Value = 0.4 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.3 } },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1.045 - (3*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24))) - 2*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))) * 0.045))" },
+        },
+    },
+    Bg = Background {
+        ID = "Bg",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { 0, 2 },
+        Inputs = {
+            TopLeftRed = Input { Value = 0.129 },
+            TopLeftGreen = Input { Value = 0.063 },
+            TopLeftBlue = Input { Value = 0.043 },
+            BottomLeftRed = Input { Value = 0.29 },
+            BottomLeftGreen = Input { Value = 0.106 },
+            BottomLeftBlue = Input { Value = 0.075 },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1.045 - (3*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24))) - 2*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))) * 0.045))" },
+        },
+    },
+}

@@ -1,0 +1,67 @@
+{
+  "id": "chapter-title",
+  "name": "Chapter Mark",
+  "family": "typography",
+  "purpose": "A numbered chapter break — '01 / 03 The gap'.",
+  "blurb": "Ink ground, cream display type, a chapter index in warm red. This is the only component that should ever use a dip-to-black transition.",
+  "motion": "A hard edge travels left-to-right and reveals the type behind it (expo-out, 22 frames).",
+  "keyframes": false,
+  "inputs": {
+    "Idx": {
+      "StyledText": "string"
+    },
+    "Title": {
+      "StyledText": "string"
+    }
+  },
+  "tools": [
+    {
+      "name": "Idx",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "01 / 03",
+        "Size": 0.026,
+        "Font": "Inter",
+        "Style": "Medium",
+        "Red1": 0.91,
+        "Green1": 0.65,
+        "Blue1": 0.63,
+        "Center": {
+          "1": 0.5,
+          "2": 0.4
+        },
+        "HorizontalJustification": 0
+      }
+    },
+    {
+      "name": "Title",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "The gap",
+        "Size": 0.11,
+        "Font": "Inter",
+        "Style": "Bold",
+        "Red1": 1,
+        "Green1": 0.953,
+        "Blue1": 0.933,
+        "Center": {
+          "1": 0.5,
+          "2": 0.47
+        },
+        "HorizontalJustification": 0
+      }
+    },
+    {
+      "name": "Bg",
+      "tool": "Background",
+      "inputs": {
+        "TopLeftRed": 0.11,
+        "TopLeftGreen": 0.051,
+        "TopLeftBlue": 0.031
+      }
+    }
+  ],
+  "docs": "Maximum three per film. More than three chapters in a 45s film is a structure problem.",
+  "version": 1,
+  "choreo": "mask-wipe"
+}

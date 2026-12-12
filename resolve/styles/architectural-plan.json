@@ -1,0 +1,118 @@
+{
+  "id": "architectural-plan",
+  "name": "Architectural Plan",
+  "useWhen": "Interior design and architecture clients. Anything about rooms, layouts, plans, measurement, craft of space. Reads as a designer's own drawing set rather than a marketing film.",
+  "avoidWhen": "Fast product demos or emotionally-led stories where the rigour becomes cold.",
+  "palette": {
+    "roles": {
+      "ground": "#F4F1EC",
+      "ink": "#1C1A17",
+      "accent": "#C02028",
+      "muted": "#8A857C",
+      "line": "#D9D3C9",
+      "paper": "#FFFFFF"
+    },
+    "usage": {
+      "accentMaxFrameShare": 0.1,
+      "groundIsWarmNotWhite": true,
+      "never": "rounded corners, drop shadows, gradients of any kind"
+    }
+  },
+  "type": {
+    "display": {
+      "family": "Söhne / Inter Tight",
+      "weight": 500,
+      "tracking": "-0.01em",
+      "sizeScale": 1.0
+    },
+    "body": {
+      "family": "Inter",
+      "weight": 400,
+      "sizeScale": 0.34
+    },
+    "caption": {
+      "sizeScale": 0.28,
+      "weight": 400
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weight": 400,
+      "note": "measurements and dimensions only"
+    },
+    "malayalam": {
+      "family": "Noto Sans Malayalam",
+      "weight": 600,
+      "lineHeight": 1.55,
+      "rule": "word or line animation only — never per character; a matra detached from its base is a broken glyph, not a design choice",
+      "minimumBodySize": "0.026 of frame height"
+    }
+  },
+  "composition": {
+    "grid": "strict 12-col with visible baseline; hairline rules may extend edge to edge",
+    "hierarchy": "a plan view or section drawing supplies the frame; type annotates it like a specification",
+    "asymmetry": "align to the grid, not to the centre — but never centre anything",
+    "leadRoom": "rules lead the eye; leave the lower-right 25% quiet for captions"
+  },
+  "motion": {
+    "feel": "draws on, like a plan being annotated",
+    "entranceFrames": "14-22",
+    "easing": "linear for rules, cubic for type",
+    "driftPx": "0-4",
+    "never": "bounces, elastic, or anything that makes a drawing feel like a sticker"
+  },
+  "transition": {
+    "default": "cut",
+    "language": [
+      "cut",
+      "hard wipe along a rule line",
+      "dissolve through white paper"
+    ],
+    "forbidden": [
+      "glitch",
+      "whip pan",
+      "light leaks",
+      "zoom blur"
+    ]
+  },
+  "depth": {
+    "layers": 2,
+    "mechanism": "flat plan layers stacked with hairline offsets; depth is drawn, not blurred",
+    "blurUse": "none — depth of field would contradict the drawing language"
+  },
+  "light": {
+    "key": "even, shadowless, like a daylight studio",
+    "contrastRatio": "~6:1 on type only",
+    "highlight": "paper white, never cream"
+  },
+  "graphics": {
+    "rules": "1px rules are the primary graphic; dimension ticks, arrows and callout dots allowed",
+    "textures": "none, or a barely-there blueprint grid at ≤8% opacity"
+  },
+  "components": {
+    "chapter-title": "primary — numbered like a sheet index",
+    "stat-pair": "for dimensions and specs",
+    "before-after": "primary — plan before / plan after",
+    "lower-third": "for room or material names",
+    "kinetic-headline": "for section headings",
+    "dashboard-panel": "to show a spec sheet",
+    "logo-endcard": "always last",
+    "environment-shot": "primary — the space itself",
+    "cinematic-shot": "for the finished room"
+  },
+  "sound": {
+    "design": "narration plus minimal material sounds; no music",
+    "sfxCats": [
+      "paper",
+      "pencil",
+      "ui",
+      "transition"
+    ],
+    "levels": "effects 18-26dB under the voice",
+    "ambience": "room tone once, ≤-30dB"
+  },
+  "references": [
+    "Vitra design documentation",
+    "Japanese architectural drawing sets",
+    "Kinfolk home tours"
+  ]
+}

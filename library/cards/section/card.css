@@ -1,0 +1,11 @@
+.alo-c-section__band { position: absolute; top: 0; bottom: 0; left: 0; width: 18px;
+  background: var(--alo-grad-red); }
+.alo-c-section__safe { position: relative; display: flex; align-items: center; gap: 56px; height: 100%; }
+body.fmt-vertical .alo-c-section__safe { flex-direction: column; align-items: flex-start; justify-content: center; gap: 20px; }
+.alo-c-section__num { font-size: 220px; font-weight: 800; line-height: .8; letter-spacing: -.06em;
+  color: transparent; -webkit-text-stroke: 3px rgba(192,32,40,.62); }
+body.fmt-vertical .alo-c-section__num { font-size: 150px; }
+.alo-c-section__copy { display: flex; flex-direction: column; gap: 18px; }
+.alo-c-section__title { max-width: 20ch; }
+body.fmt-vertical .alo-c-section__title { max-width: 14ch; }
+.alo-c-section__sub { max-width: 30ch; }

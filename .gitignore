@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+.cache/
+*.log
+
+# render intermediates (regenerable)
+projects/*/out/frames/
+projects/*/out/*.mp4
+!projects/demo-lead-engine/out/demo-lead-engine.mp4
+projects/*/out/qc/
+projects/_gallery/
+projects/_test-*/
+projects/_test-pipeline/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Never commit narration you do not own, or credentials
+.env
+.env.*

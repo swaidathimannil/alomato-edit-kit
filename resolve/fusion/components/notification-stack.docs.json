@@ -1,0 +1,51 @@
+{
+ "id": "notification-stack",
+ "name": "Notification Stack",
+ "family": "interface",
+ "purpose": "Three notifications arriving in sequence — information overload, made countable.",
+ "motion": "Arrives 10% large and settles to size while opacity smoothsteps in — a held breath, not a slide.",
+ "keyframes": false,
+ "tools": [
+  {
+   "name": "N1",
+   "tool": "RectangleMask"
+  },
+  {
+   "name": "N2",
+   "tool": "RectangleMask"
+  },
+  {
+   "name": "N3",
+   "tool": "RectangleMask"
+  },
+  {
+   "name": "T1",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "T2",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "T3",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Bg",
+   "tool": "Background"
+  }
+ ],
+ "inputs": {
+  "T1": {
+   "StyledText": "string"
+  },
+  "T2": {
+   "StyledText": "string"
+  },
+  "T3": {
+   "StyledText": "string"
+  }
+ },
+ "docs": "Times must match the script. This component exists to make an abstract claim 'nobody replied' into something countable.",
+ "setting": "notification-stack.setting"
+}

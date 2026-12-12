@@ -1,0 +1,106 @@
+{
+  "id": "premium-cinematic",
+  "name": "Premium Cinematic",
+  "useWhen": "Brand films, high-ticket positioning, anything where the frame should feel like it cost money.",
+  "avoidWhen": "Fast social cuts; cinematic pacing needs room.",
+  "palette": {
+    "roles": {
+      "ground": "#0E0B0A",
+      "ink": "#F5EFE9",
+      "accent": "#C02028",
+      "muted": "#8A7A72"
+    },
+    "usage": {
+      "accentMaxFrameShare": 0.06,
+      "blackIsNotBlack": "lifted to #0E0B0A, never pure"
+    }
+  },
+  "type": {
+    "display": {
+      "family": "Inter",
+      "weight": 300,
+      "tracking": "0.04em",
+      "sizeScale": 1.15
+    },
+    "body": {
+      "family": "Inter",
+      "weight": 400,
+      "sizeScale": 0.32
+    },
+    "caption": {
+      "sizeScale": 0.26,
+      "weight": 400
+    },
+    "malayalam": {
+      "family": "Noto Sans Malayalam",
+      "weight": 600,
+      "lineHeight": 1.55,
+      "rule": "word or line animation only — never per character; a matra detached from its base is a broken glyph, not a design choice",
+      "minimumBodySize": "0.026 of frame height"
+    }
+  },
+  "composition": {
+    "grid": "cinematic 2.39:1 letterbox inside 9:16, wide negative space",
+    "hierarchy": "subject small in frame, environment dominant",
+    "asymmetry": "extreme",
+    "leadRoom": "40%"
+  },
+  "motion": {
+    "feel": "slow, weighted",
+    "entranceFrames": "24-40",
+    "driftPx": "0 (camera moves, type doesn't)",
+    "never": "snap or pop"
+  },
+  "transition": {
+    "default": "dissolve",
+    "language": [
+      "dissolve",
+      "dip"
+    ],
+    "forbidden": [
+      "wipes",
+      "pushed cuts"
+    ]
+  },
+  "depth": {
+    "layers": 4,
+    "mechanism": "atmospheric perspective, foreground blur, smoke or light haze"
+  },
+  "light": {
+    "key": "single motivated source, deep falloff",
+    "contrastRatio": "~12:1"
+  },
+  "graphics": {
+    "rules": "letterbox, restraint, one type size per frame",
+    "textures": "film grain 8-12%"
+  },
+  "components": {
+    "kinetic-headline": "primary",
+    "quote-card": "primary",
+    "chapter-title": "for acts",
+    "human-silhouette": "for presence",
+    "logo-endcard": "last",
+    "human-presence": "for a figure with weight",
+    "cinematic-shot": "primary — the shot is the film",
+    "environment-shot": "for where we are",
+    "human-shot": "for who it happens to"
+  },
+  "componentMix": {
+    "kinetic-headline": "primary",
+    "quote-card": "primary",
+    "chapter-title": "for acts",
+    "human-silhouette": "for presence",
+    "logo-endcard": "last"
+  },
+  "sound": {
+    "design": "voice plus sparse low effects",
+    "levels": "effects 26dB under",
+    "ambience": "once, -32dB"
+  },
+  "references": [
+    "Roger Deakins photography",
+    "A24 title design",
+    "Apple product films"
+  ],
+  "version": 1
+}

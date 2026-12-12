@@ -1,0 +1,34 @@
+{
+ "id": "cinematic-shot",
+ "name": "Cinematic Shot",
+ "family": "footage",
+ "purpose": "A real shot, framed and graded, with no graphic furniture on it unless the beat needs a line.",
+ "motion": "A slow 4.5% push across the whole shot so a still photograph still breathes; the grade holds.",
+ "keyframes": false,
+ "tools": [
+  {
+   "name": "Footage",
+   "tool": "MediaIn"
+  },
+  {
+   "name": "Grade",
+   "tool": "ColorCorrector"
+  },
+  {
+   "name": "Vignette",
+   "tool": "EllipseMask"
+  },
+  {
+   "name": "Cap",
+   "tool": "TextPlus"
+  }
+ ],
+ "inputs": {
+  "Cap": {
+   "type": "text",
+   "default": ""
+  }
+ },
+ "docs": "Apply to a clip that already carries real footage. Pass `media` (path or manifest asset name) when applying it by hand; build_timeline_from_plan wires the scene's asset automatically. Leave `Cap` empty unless the beat genuinely needs a line — the shot is the point. Use it for openings, transitions between worlds, and any beat where 'where we are' matters more than 'what we say'.",
+ "setting": "cinematic-shot.setting"
+}

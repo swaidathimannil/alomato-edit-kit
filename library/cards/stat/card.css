@@ -1,0 +1,13 @@
+.alo-c-stat__safe { position: relative; display: flex; flex-direction: column; height: 100%; }
+.alo-c-stat__top { display: flex; align-items: center; justify-content: space-between; }
+.alo-c-stat__body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+.alo-c-stat__num { color: var(--alo-ink); display: flex; align-items: baseline; gap: 0.02em; }
+body.fmt-vertical .alo-c-stat__num { font-size: calc(var(--alo-t-stat) * 1.25); }
+body.fmt-vertical .alo-c-stat__note { font-size: calc(var(--alo-t-h3) * .86); max-width: 24ch; }
+body.fmt-vertical .alo-c-stat__body { gap: 32px; }
+.alo-c-stat__pre, .alo-c-stat__suf { color: var(--alo-red); font-weight: 700; font-size: 0.58em; }
+.alo-c-stat__note { color: var(--alo-muted); max-width: 26ch; font-weight: 600; }
+.alo-c-stat__foot { display: flex; flex-direction: column; gap: 12px; padding-bottom: 8px; }
+.alo-c-stat__rule { height: 3px; width: 100%; background: var(--alo-grad-red); opacity: 0.5; border-radius: 2px; }
+.alo-c-stat__src { font-size: 20px; color: var(--alo-muted); }
+body.fmt-vertical .alo-c-stat__note { max-width: 20ch; }

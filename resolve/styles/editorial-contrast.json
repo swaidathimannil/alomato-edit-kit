@@ -1,0 +1,108 @@
+{
+  "id": "editorial-contrast",
+  "name": "Editorial Contrast",
+  "useWhen": "A single strong claim that deserves a bigger voice — campaign films, launch openers, a stat that should stop a scroll. Magazine-scale typography over cropped photography.",
+  "avoidWhen": "Long explanatory sequences; the intensity fatigues over 60+ seconds.",
+  "palette": {
+    "roles": {
+      "ground": "#111111",
+      "ink": "#FAF6F0",
+      "accent": "#C02028",
+      "gold": "#A65D17",
+      "muted": "#9A9288"
+    },
+    "usage": {
+      "accentMaxFrameShare": 0.16,
+      "groundIsWarmNotWhite": false,
+      "never": "full-bleed bright colour fields behind type, multiple accents"
+    }
+  },
+  "type": {
+    "display": {
+      "family": "PP Editorial New / Freight Display",
+      "weight": 700,
+      "tracking": "-0.035em",
+      "sizeScale": 1.25
+    },
+    "body": {
+      "family": "Inter",
+      "weight": 400,
+      "sizeScale": 0.32
+    },
+    "caption": {
+      "sizeScale": 0.26,
+      "weight": 500
+    },
+    "malayalam": {
+      "family": "Noto Sans Malayalam",
+      "weight": 600,
+      "lineHeight": 1.55,
+      "rule": "word or line animation only — never per character; a matra detached from its base is a broken glyph, not a design choice",
+      "minimumBodySize": "0.026 of frame height"
+    }
+  },
+  "composition": {
+    "grid": "type bleeds to the edge; photography crops hard into the subject",
+    "hierarchy": "one line, enormous, that the whole frame is built around",
+    "asymmetry": "deliberate imbalance — type low-left, image high-right",
+    "leadRoom": "allow type to touch the frame edge on one side only"
+  },
+  "motion": {
+    "feel": "confident, weighted",
+    "entranceFrames": "8-14",
+    "easing": "fast out, heavy settle",
+    "driftPx": "8-14 on slow push-ins",
+    "never": "bounce, spin, letter-by-letter animation"
+  },
+  "transition": {
+    "default": "cut",
+    "language": [
+      "hard cut",
+      "cut on a word of narration",
+      "dip to black for a chapter turn"
+    ],
+    "forbidden": [
+      "whip pan",
+      "glitch",
+      "zoom blur",
+      "light leak"
+    ]
+  },
+  "depth": {
+    "layers": 3,
+    "mechanism": "foreground type over mid-ground subject over dark ground",
+    "blurUse": "background pushed out of focus to isolate the line"
+  },
+  "light": {
+    "key": "hard directional key, deep falloff",
+    "contrastRatio": "~10:1",
+    "highlight": "warm white, never blue-white"
+  },
+  "graphics": {
+    "rules": "type is the graphic; hairline rules only to separate, never to decorate",
+    "textures": "grain at 15-20%"
+  },
+  "components": {
+    "kinetic-headline": "primary — one line, edge to edge",
+    "kinetic-number": "primary — the claim as a figure",
+    "quote-card": "for a testimonial or a line of copy",
+    "chapter-title": "for section turns",
+    "before-after": "for a dramatic comparison",
+    "logo-endcard": "always last"
+  },
+  "sound": {
+    "design": "narration plus a single designed impact per claim; no music",
+    "sfxCats": [
+      "impact",
+      "ui",
+      "transition"
+    ],
+    "levels": "effects 12-20dB under the voice",
+    "ambience": "none — silence is the drama"
+  },
+  "references": [
+    "Kinfolk campaign films",
+    "Zara editorial films",
+    "Massimo Vignelli posters"
+  ]
+}

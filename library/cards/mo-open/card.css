@@ -1,0 +1,48 @@
+/* mo-open — the seed becomes a world. */
+
+.alo-c-open { background: transparent; }
+.alo-c-open__field {
+  position: absolute; inset: -8%;
+  background:
+    radial-gradient(58% 52% at 50% 46%, rgba(192,32,40,.20) 0%, rgba(232,90,60,0) 58%),
+    radial-gradient(46% 44% at 24% 78%, rgba(166,93,23,.16) 0%, rgba(166,93,23,0) 66%),
+    #170805;
+  will-change: transform;
+}
+
+.alo-c-open__canvas { position: absolute; inset: 0; }
+
+/* Type sits low-left, on the rail the composition drew. It is part of the
+   structure rather than centred over the artwork. */
+.alo-c-open__copy {
+  position: absolute;
+  left: var(--alo-safe-x);
+  bottom: calc(var(--alo-safe-y) + 8px);
+  width: min(46ch, 31%);
+  display: flex; flex-direction: column; gap: 14px;
+  z-index: 4;
+}
+.alo-c-open__kick { color: rgba(251,243,238,.62); }
+.alo-c-open__head {
+  color: var(--alo-bg);
+  font-size: min(var(--alo-t-display), 4.5vw);
+  max-width: 20ch;
+  text-wrap: balance;
+}
+.alo-c-open__sub {
+  color: rgba(251,243,238,.78);
+  max-width: 38ch;
+  font-size: min(calc(var(--alo-t-body)*.92), 1.9vw);
+}
+.alo-c-open__sweep { mix-blend-mode: screen; opacity: 0; }
+
+/* On the light tone the scene is a warm paper world instead of a dark one. */
+.alo-c-open--light .alo-c-open__field {
+  background:
+    radial-gradient(58% 52% at 50% 46%, rgba(255,255,255,.96) 0%, rgba(255,255,255,0) 60%),
+    radial-gradient(46% 44% at 22% 76%, rgba(166,93,23,.12) 0%, rgba(166,93,23,0) 66%),
+    var(--alo-bg);
+}
+.alo-c-open--light .alo-c-open__head { color: var(--alo-ink); }
+.alo-c-open--light .alo-c-open__sub { color: var(--alo-muted); }
+.alo-c-open--light .alo-c-open__kick { color: var(--alo-muted); }

@@ -1,0 +1,1143 @@
+{
+  "schema": 2,
+  "kind": "alo-resolve-timeline",
+  "slug": "resolve-demo",
+  "title": "The 11:47 PM enquiry — Resolve demo",
+  "format": "landscape",
+  "fps": 30,
+  "planHash": "6acb6d50a1668dcd",
+  "style": "after-hours-nocturne",
+  "scenes": [
+    {
+      "index": 0,
+      "id": "cold-open",
+      "family": "footage",
+      "component": "cinematic-shot",
+      "asset": "desk-morning",
+      "start": 0.0,
+      "end": 2.06,
+      "duration": 2.06,
+      "startFrame": 0,
+      "frames": 62,
+      "transition": {
+        "type": "cut",
+        "frames": 0,
+        "duration": 0.0,
+        "intent": "hard cut — the default, and almost always the strongest"
+      },
+      "events": {},
+      "text": null,
+      "notes": "Opening impact by 0.45s: the time IS the hook. No logo animation to open.",
+      "style": "after-hours-nocturne"
+    },
+    {
+      "index": 1,
+      "id": "night-city",
+      "family": "footage",
+      "component": "environment-shot",
+      "asset": "night-city-aerial",
+      "start": 2.06,
+      "end": 3.2,
+      "duration": 1.14,
+      "startFrame": 62,
+      "frames": 34,
+      "transition": {
+        "type": "cut",
+        "frames": 0,
+        "duration": 0.0,
+        "intent": "hard cut — the default, and almost always the strongest"
+      },
+      "events": {},
+      "text": null,
+      "notes": "Real aerial night footage lands on the word 'customer': the person is awake, the city is not.",
+      "style": "after-hours-nocturne"
+    },
+    {
+      "index": 2,
+      "id": "three-studios",
+      "family": "data",
+      "component": "stat-pair",
+      "asset": "studio-interior",
+      "start": 3.2,
+      "end": 5.4,
+      "duration": 2.2,
+      "startFrame": 96,
+      "frames": 66,
+      "transition": {
+        "type": "cut",
+        "frames": 0,
+        "duration": 0.0,
+        "intent": "hard cut — the default, and almost always the strongest"
+      },
+      "events": {
+        "enquiry-lands": 0.35,
+        "fan-out": 0.9
+      },
+      "text": null,
+      "notes": "One enquiry fanning out to three studios — the shape of the problem, not three cards.",
+      "style": "after-hours-nocturne"
+    },
+    {
+      "index": 3,
+      "id": "two-asleep",
+      "family": "footage",
+      "component": "cinematic-shot",
+      "asset": "office-empty",
+      "start": 5.4,
+      "end": 6.84,
+      "duration": 1.44,
+      "startFrame": 162,
+      "frames": 43,
+      "transition": {
+        "type": "cut",
+        "frames": 0,
+        "duration": 0.0,
+        "intent": "hard cut — the default, and almost always the strongest"
+      },
+      "events": {},
+      "text": null,
+      "notes": "Absence made visible: the studios that are asleep, as dark, empty presence.",
+      "style": "after-hours-nocturne"
+    },
+    {
+      "index": 4,
+      "id": "the-third",
+      "family": "typography",
+      "component": "kinetic-number",
+      "asset": "street-night",
+      "start": 6.84,
+      "end": 14.04,
+      "duration": 7.2,
+      "startFrame": 205,
+      "frames": 216,
+      "transition": {
+        "type": "cut",
+        "frames": 0,
+        "duration": 0.0,
+        "intent": "hard cut — the default, and almost always the strongest"
+      },
+      "events": {},
+      "text": "3",
+      "notes": "The third answers in under a minute — one number, large, nothing else.",
+      "style": "after-hours-nocturne"
+    },
+    {
+      "index": 5,
+      "id": "lose-in-the-gap",
+      "family": "interface",
+      "component": "device-shot",
+      "asset": "desk-laptop",
+      "start": 14.04,
+      "end": 15.16,
+      "duration": 1.12,
+      "startFrame": 421,
+      "frames": 34,
+      "transition": {
+        "type": "cut",
+        "frames": 0,
+        "duration": 0.0,
+        "intent": "hard cut — the default, and almost always the strongest"
+      },
+      "events": {
+        "gap-measured": 0.5
+      },
+      "text": "The gap",
+      "notes": "The gap drawn as a before/after, so the problem is spatial rather than asserted.",
+      "style": "after-hours-nocturne"
+    },
+    {
+      "index": 6,
+      "id": "eight-hours",
+      "family": "data",
+      "component": "stat-pair",
+      "asset": "desk-books",
+      "start": 15.16,
+      "end": 18.34,
+      "duration": 3.18,
+      "startFrame": 455,
+      "frames": 95,
+      "transition": {
+        "type": "cut",
+        "frames": 0,
+        "duration": 0.0,
+        "intent": "hard cut — the default, and almost always the strongest"
+      },
+      "events": {},
+      "text": "8 hours",
+      "notes": "The gap as a measured quantity. Proof, not adjective.",
+      "style": "after-hours-nocturne"
+    },
+    {
+      "index": 7,
+      "id": "four-steps",
+      "family": "diagram",
+      "component": "processing-flow",
+      "asset": "wall-detail",
+      "start": 18.34,
+      "end": 22.62,
+      "duration": 4.28,
+      "startFrame": 550,
+      "frames": 129,
+      "transition": {
+        "type": "cut",
+        "frames": 0,
+        "duration": 0.0,
+        "intent": "hard cut — the default, and almost always the strongest"
+      },
+      "events": {
+        "panel-open": 0.3
+      },
+      "text": "Four steps",
+      "notes": "The system as it actually looks: enquiry, qualification, booking, follow-up in one view.",
+      "style": "after-hours-nocturne"
+    },
+    {
+      "index": 8,
+      "id": "decides",
+      "family": "footage",
+      "component": "cinematic-shot",
+      "asset": "door-light",
+      "start": 22.62,
+      "end": 23.9,
+      "duration": 1.28,
+      "startFrame": 679,
+      "frames": 38,
+      "transition": {
+        "type": "cut",
+        "frames": 0,
+        "duration": 0.0,
+        "intent": "hard cut — the default, and almost always the strongest"
+      },
+      "events": {},
+      "text": null,
+      "notes": "The decision point: an agent core, not a magic wand. The system qualifies, it does not replace judgement.",
+      "style": "after-hours-nocturne"
+    },
+    {
+      "index": 9,
+      "id": "revenue-or-number",
+      "family": "metaphor",
+      "component": "ai-agent-core",
+      "asset": "interior-room",
+      "start": 23.9,
+      "end": 27.8,
+      "duration": 3.9,
+      "startFrame": 717,
+      "frames": 117,
+      "transition": {
+        "type": "cut",
+        "frames": 0,
+        "duration": 0.0,
+        "intent": "hard cut — the default, and almost always the strongest"
+      },
+      "events": {},
+      "text": null,
+      "notes": "Revenue or a number you never call back — the two outcomes, side by side.",
+      "style": "after-hours-nocturne"
+    },
+    {
+      "index": 10,
+      "id": "depends-on-a-person",
+      "family": "typography",
+      "component": "lower-third",
+      "asset": "plant",
+      "start": 27.8,
+      "end": 30.0,
+      "duration": 2.2,
+      "startFrame": 834,
+      "frames": 66,
+      "transition": {
+        "type": "cut",
+        "frames": 0,
+        "duration": 0.0,
+        "intent": "hard cut — the default, and almost always the strongest"
+      },
+      "events": {},
+      "text": null,
+      "notes": "All four steps resting on one person remembering. This is about people, not software failure.",
+      "style": "after-hours-nocturne"
+    },
+    {
+      "index": 11,
+      "id": "replaced-the-remembering",
+      "family": "typography",
+      "component": "kinetic-headline",
+      "asset": "desk-lamp",
+      "start": 30.0,
+      "end": 33.14,
+      "duration": 3.14,
+      "startFrame": 900,
+      "frames": 94,
+      "transition": {
+        "type": "cut",
+        "frames": 0,
+        "duration": 0.0,
+        "intent": "hard cut — the default, and almost always the strongest"
+      },
+      "events": {},
+      "text": "Remembering, replaced.",
+      "notes": "'We replaced the remembering' — the claim, stated plainly on a dark frame.",
+      "style": "after-hours-nocturne"
+    },
+    {
+      "index": 12,
+      "id": "conversation",
+      "family": "interface",
+      "component": "chat-exchange",
+      "asset": "desk-books",
+      "start": 33.14,
+      "end": 34.62,
+      "duration": 1.48,
+      "startFrame": 994,
+      "frames": 45,
+      "transition": {
+        "type": "cut",
+        "frames": 0,
+        "duration": 0.0,
+        "intent": "hard cut — the default, and almost always the strongest"
+      },
+      "events": {
+        "reply-sent": 1.1
+      },
+      "text": "Conversation",
+      "notes": "The customer's own language. This is the chatbot — one part of the system, never the whole product.",
+      "style": "after-hours-nocturne"
+    },
+    {
+      "index": 13,
+      "id": "the-questions",
+      "family": "diagram",
+      "component": "before-after",
+      "asset": "office-empty",
+      "start": 34.62,
+      "end": 36.54,
+      "duration": 1.92,
+      "startFrame": 1039,
+      "frames": 57,
+      "transition": {
+        "type": "cut",
+        "frames": 0,
+        "duration": 0.0,
+        "intent": "hard cut — the default, and almost always the strongest"
+      },
+      "events": {},
+      "text": null,
+      "notes": "Three qualifying questions, set as a number.",
+      "style": "after-hours-nocturne"
+    },
+    {
+      "index": 14,
+      "id": "calendar",
+      "family": "interface",
+      "component": "notification-stack",
+      "asset": "desk-morning",
+      "start": 36.54,
+      "end": 39.5,
+      "duration": 2.96,
+      "startFrame": 1096,
+      "frames": 89,
+      "transition": {
+        "type": "cut",
+        "frames": 0,
+        "duration": 0.0,
+        "intent": "hard cut — the default, and almost always the strongest"
+      },
+      "events": {
+        "slot-held": 0.8,
+        "followup-ticks": 1.6
+      },
+      "text": "Today",
+      "notes": "A real slot held; follow-up running on its own clock.",
+      "style": "after-hours-nocturne"
+    },
+    {
+      "index": 15,
+      "id": "no-babysitting",
+      "family": "footage",
+      "component": "cinematic-shot",
+      "asset": "street-night",
+      "start": 39.5,
+      "end": 42.58,
+      "duration": 3.08,
+      "startFrame": 1185,
+      "frames": 92,
+      "transition": {
+        "type": "cut",
+        "frames": 0,
+        "duration": 0.0,
+        "intent": "hard cut — the default, and almost always the strongest"
+      },
+      "events": {},
+      "text": null,
+      "notes": "Breath. One held line over a real photograph of a person lit from one side. Nothing else moves.",
+      "style": "after-hours-nocturne"
+    },
+    {
+      "index": 16,
+      "id": "same-team",
+      "family": "metaphor",
+      "component": "human-presence",
+      "asset": "studio-interior",
+      "start": 42.58,
+      "end": 46.66,
+      "duration": 4.08,
+      "startFrame": 1277,
+      "frames": 123,
+      "transition": {
+        "type": "cut",
+        "frames": 0,
+        "duration": 0.0,
+        "intent": "hard cut — the default, and almost always the strongest"
+      },
+      "events": {},
+      "text": null,
+      "notes": "Real studio, real team. Alomato never claims to replace people — same team, same enquiries.",
+      "style": "after-hours-nocturne"
+    },
+    {
+      "index": 17,
+      "id": "endcard",
+      "family": "brand",
+      "component": "logo-endcard",
+      "asset": "interior-room",
+      "start": 46.66,
+      "end": 47.664,
+      "duration": 1.004,
+      "startFrame": 1400,
+      "frames": 30,
+      "transition": {
+        "type": "cut",
+        "frames": 0,
+        "duration": 0.0,
+        "intent": "hard cut — the default, and almost always the strongest"
+      },
+      "events": {
+        "endcard-in": 0.25
+      },
+      "text": null,
+      "notes": "Comment DETAILS. No pricing, ever.",
+      "style": "after-hours-nocturne"
+    }
+  ],
+  "audio": {
+    "cues": [
+      {
+        "id": "three-studios-enquiry-lands",
+        "file": "files/notification/confirmation-tone.mp3",
+        "sound": "confirmation-tone",
+        "licence": "Mixkit Free License",
+        "scene": "three-studios",
+        "event": "enquiry-lands",
+        "t": 3.55,
+        "frame": 106,
+        "category": "notification",
+        "gain_db": -19.0,
+        "duration": 0.0
+      },
+      {
+        "id": "three-studios-fan-out",
+        "file": "files/ui/interface-click.mp3",
+        "sound": "interface-click",
+        "licence": "CC0",
+        "scene": "three-studios",
+        "event": "fan-out",
+        "t": 4.1,
+        "frame": 123,
+        "category": "ui",
+        "gain_db": -24.0,
+        "duration": 0.0
+      },
+      {
+        "id": "lose-in-the-gap-gap-measured",
+        "file": "files/transition/air-whoosh-soft.mp3",
+        "sound": "air-whoosh-soft",
+        "licence": "Mixkit Free License",
+        "scene": "lose-in-the-gap",
+        "event": "gap-measured",
+        "t": 14.54,
+        "frame": 436,
+        "category": "transition",
+        "gain_db": -22.0,
+        "duration": 0.0
+      },
+      {
+        "id": "four-steps-panel-open",
+        "file": "files/ui/interface-click.mp3",
+        "sound": "interface-click",
+        "licence": "CC0",
+        "scene": "four-steps",
+        "event": "panel-open",
+        "t": 18.64,
+        "frame": 559,
+        "category": "ui",
+        "gain_db": -23.0,
+        "duration": 0.0
+      },
+      {
+        "id": "conversation-reply-sent",
+        "file": "files/notification/confirmation-tone.mp3",
+        "sound": "confirmation-tone",
+        "licence": "Mixkit Free License",
+        "scene": "conversation",
+        "event": "reply-sent",
+        "t": 34.24,
+        "frame": 1027,
+        "category": "notification",
+        "gain_db": -18.0,
+        "duration": 0.0
+      },
+      {
+        "id": "calendar-slot-held",
+        "file": "files/ui/interface-click.mp3",
+        "sound": "interface-click",
+        "licence": "CC0",
+        "scene": "calendar",
+        "event": "slot-held",
+        "t": 37.34,
+        "frame": 1120,
+        "category": "ui",
+        "gain_db": -21.0,
+        "duration": 0.0
+      },
+      {
+        "id": "calendar-followup-ticks",
+        "file": "files/ui/interface-click.mp3",
+        "sound": "interface-click",
+        "licence": "CC0",
+        "scene": "calendar",
+        "event": "followup-ticks",
+        "t": 38.14,
+        "frame": 1144,
+        "category": "ui",
+        "gain_db": -26.0,
+        "duration": 0.0
+      },
+      {
+        "id": "endcard-endcard-in",
+        "file": "files/transition/air-whoosh-soft.mp3",
+        "sound": "air-whoosh-soft",
+        "licence": "Mixkit Free License",
+        "scene": "endcard",
+        "event": "endcard-in",
+        "t": 46.91,
+        "frame": 1407,
+        "category": "transition",
+        "gain_db": -20.0,
+        "duration": 0.0
+      }
+    ],
+    "cueCount": 8,
+    "cuesPerMinute": 10.16,
+    "music": {
+      "present": false,
+      "enforced": true
+    },
+    "duck": {
+      "marginDb": 17.0,
+      "speechWindows": [
+        [
+          0.0,
+          0.36
+        ],
+        [
+          0.36,
+          1.18
+        ],
+        [
+          1.18,
+          1.5
+        ],
+        [
+          1.5,
+          1.78
+        ],
+        [
+          2.06,
+          2.18
+        ],
+        [
+          2.06,
+          2.4
+        ],
+        [
+          2.4,
+          2.78
+        ],
+        [
+          2.78,
+          3.2
+        ],
+        [
+          3.2,
+          3.68
+        ],
+        [
+          3.68,
+          4.14
+        ],
+        [
+          4.14,
+          4.64
+        ],
+        [
+          4.64,
+          5.0
+        ],
+        [
+          5.0,
+          5.32
+        ],
+        [
+          5.4,
+          5.58
+        ],
+        [
+          5.58,
+          5.8
+        ],
+        [
+          5.8,
+          5.92
+        ],
+        [
+          5.92,
+          6.16
+        ],
+        [
+          6.16,
+          6.28
+        ],
+        [
+          6.74,
+          6.84
+        ],
+        [
+          6.84,
+          7.1
+        ],
+        [
+          7.1,
+          7.4
+        ],
+        [
+          7.64,
+          7.72
+        ],
+        [
+          7.72,
+          7.92
+        ],
+        [
+          7.92,
+          8.02
+        ],
+        [
+          8.02,
+          8.28
+        ],
+        [
+          8.48,
+          8.7
+        ],
+        [
+          8.7,
+          9.08
+        ],
+        [
+          9.08,
+          9.32
+        ],
+        [
+          9.32,
+          9.52
+        ],
+        [
+          9.52,
+          9.78
+        ],
+        [
+          9.78,
+          10.18
+        ],
+        [
+          10.44,
+          10.66
+        ],
+        [
+          10.66,
+          11.14
+        ],
+        [
+          11.14,
+          11.5
+        ],
+        [
+          11.5,
+          11.78
+        ],
+        [
+          11.78,
+          12.22
+        ],
+        [
+          12.22,
+          12.56
+        ],
+        [
+          12.56,
+          12.92
+        ],
+        [
+          13.12,
+          13.26
+        ],
+        [
+          13.26,
+          13.48
+        ],
+        [
+          13.48,
+          13.76
+        ],
+        [
+          13.76,
+          13.88
+        ],
+        [
+          13.88,
+          14.04
+        ],
+        [
+          14.04,
+          14.24
+        ],
+        [
+          14.46,
+          14.62
+        ],
+        [
+          14.62,
+          14.84
+        ],
+        [
+          14.84,
+          15.16
+        ],
+        [
+          15.16,
+          15.56
+        ],
+        [
+          15.56,
+          16.02
+        ],
+        [
+          16.02,
+          16.36
+        ],
+        [
+          16.36,
+          16.8
+        ],
+        [
+          16.8,
+          17.14
+        ],
+        [
+          17.14,
+          17.46
+        ],
+        [
+          17.46,
+          17.96
+        ],
+        [
+          18.34,
+          18.48
+        ],
+        [
+          18.48,
+          19.02
+        ],
+        [
+          19.4,
+          19.8
+        ],
+        [
+          20.32,
+          20.58
+        ],
+        [
+          20.92,
+          21.02
+        ],
+        [
+          21.5,
+          21.7
+        ],
+        [
+          21.7,
+          22.0
+        ],
+        [
+          22.0,
+          22.28
+        ],
+        [
+          22.28,
+          22.62
+        ],
+        [
+          22.62,
+          22.92
+        ],
+        [
+          22.92,
+          23.14
+        ],
+        [
+          23.14,
+          23.54
+        ],
+        [
+          23.54,
+          23.9
+        ],
+        [
+          23.9,
+          24.32
+        ],
+        [
+          24.72,
+          24.9
+        ],
+        [
+          24.9,
+          24.98
+        ],
+        [
+          24.98,
+          25.18
+        ],
+        [
+          25.18,
+          25.46
+        ],
+        [
+          25.46,
+          25.6
+        ],
+        [
+          25.6,
+          25.8
+        ],
+        [
+          25.8,
+          26.08
+        ],
+        [
+          26.08,
+          26.4
+        ],
+        [
+          26.62,
+          26.84
+        ],
+        [
+          26.84,
+          27.18
+        ],
+        [
+          27.48,
+          27.6
+        ],
+        [
+          27.6,
+          27.8
+        ],
+        [
+          27.8,
+          28.14
+        ],
+        [
+          28.14,
+          28.34
+        ],
+        [
+          28.34,
+          28.58
+        ],
+        [
+          28.58,
+          28.84
+        ],
+        [
+          28.84,
+          29.24
+        ],
+        [
+          29.24,
+          29.8
+        ],
+        [
+          29.8,
+          30.0
+        ],
+        [
+          30.0,
+          30.42
+        ],
+        [
+          30.42,
+          30.7
+        ],
+        [
+          30.7,
+          31.08
+        ],
+        [
+          31.54,
+          31.66
+        ],
+        [
+          31.54,
+          31.84
+        ],
+        [
+          31.84,
+          32.24
+        ],
+        [
+          32.24,
+          32.52
+        ],
+        [
+          32.52,
+          32.64
+        ],
+        [
+          32.64,
+          33.14
+        ],
+        [
+          33.14,
+          33.54
+        ],
+        [
+          34.04,
+          34.18
+        ],
+        [
+          34.18,
+          34.42
+        ],
+        [
+          34.42,
+          34.62
+        ],
+        [
+          34.62,
+          35.12
+        ],
+        [
+          35.12,
+          35.5
+        ],
+        [
+          35.5,
+          35.86
+        ],
+        [
+          35.86,
+          36.16
+        ],
+        [
+          36.16,
+          36.34
+        ],
+        [
+          36.34,
+          36.54
+        ],
+        [
+          36.54,
+          36.92
+        ],
+        [
+          36.92,
+          37.4
+        ],
+        [
+          37.76,
+          37.9
+        ],
+        [
+          37.9,
+          38.1
+        ],
+        [
+          38.1,
+          38.42
+        ],
+        [
+          38.42,
+          38.54
+        ],
+        [
+          38.54,
+          38.68
+        ],
+        [
+          38.68,
+          38.86
+        ],
+        [
+          38.86,
+          39.16
+        ],
+        [
+          39.3,
+          39.5
+        ],
+        [
+          39.5,
+          39.88
+        ],
+        [
+          39.88,
+          40.2
+        ],
+        [
+          40.2,
+          40.74
+        ],
+        [
+          41.02,
+          41.16
+        ],
+        [
+          41.16,
+          41.44
+        ],
+        [
+          41.44,
+          41.82
+        ],
+        [
+          41.82,
+          42.0
+        ],
+        [
+          42.0,
+          42.28
+        ],
+        [
+          42.58,
+          42.78
+        ],
+        [
+          42.78,
+          43.26
+        ],
+        [
+          43.4,
+          43.58
+        ],
+        [
+          43.58,
+          44.16
+        ],
+        [
+          44.58,
+          44.82
+        ],
+        [
+          44.82,
+          45.18
+        ],
+        [
+          45.18,
+          45.38
+        ],
+        [
+          45.38,
+          45.5
+        ],
+        [
+          45.5,
+          45.72
+        ],
+        [
+          45.94,
+          46.28
+        ],
+        [
+          46.28,
+          46.44
+        ],
+        [
+          46.44,
+          46.66
+        ],
+        [
+          46.66,
+          46.96
+        ]
+      ],
+      "attackMs": 90,
+      "releaseMs": 260
+    },
+    "ambienceCeilingDb": -28.0
+  },
+  "variety": {
+    "counts": {
+      "footage": 5,
+      "data": 2,
+      "typography": 3,
+      "interface": 3,
+      "diagram": 2,
+      "metaphor": 2,
+      "brand": 1
+    },
+    "share": {
+      "footage": 0.278,
+      "data": 0.111,
+      "typography": 0.167,
+      "interface": 0.167,
+      "diagram": 0.111,
+      "metaphor": 0.111,
+      "brand": 0.056
+    },
+    "longestRun": 2,
+    "longestRunFamily": "footage",
+    "familiesUsed": 7,
+    "verdict": [],
+    "pass": true
+  },
+  "realism": {
+    "realScenes": 18,
+    "realShare": 1.0,
+    "typeOnlyScenes": 0,
+    "typeOnlyShare": 0.0,
+    "distinctLayouts": 14,
+    "verdict": [],
+    "pass": true
+  },
+  "render": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "totalFrames": 1430,
+    "format": "mp4",
+    "codec": "H264",
+    "quality": "Best",
+    "audioCodec": "aac",
+    "audioSampleRate": 48000,
+    "durationSeconds": 47.664
+  },
+  "narration": {
+    "file": "audio/narration.wav",
+    "duration": 47.264,
+    "words": 137
+  }
+}

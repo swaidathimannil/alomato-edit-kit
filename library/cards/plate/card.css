@@ -1,0 +1,21 @@
+/* plate — the breath between shots. One line, generous space, no picture. */
+
+.alo-c-plate { justify-content: center; gap: 26px; }
+
+/* The plate is a held breath, not a title slide. It sits on the warm canvas and
+   carries no branding, no mark and no corner furniture — those belong to the
+   first and last frames only. */
+.alo-c-plate--centre { align-items: center; text-align: center; }
+
+.alo-c-plate__rule { width: 88px; height: 3px; background: var(--alo-red, #A83A2A);
+  border-radius: 2px; }
+.alo-c-plate--centre .alo-c-plate__rule { width: 64px; }
+
+.alo-c-plate__line { margin: 0; max-width: 22ch;
+  font-size: min(calc(var(--alo-t-h1) * 0.82), 5.6vw);
+  line-height: 1.1; letter-spacing: -0.028em; font-weight: 700;
+  color: var(--alo-ink); text-wrap: balance; }
+.alo-c-plate--centre .alo-c-plate__line { max-width: 18ch; }
+
+.alo-c-plate--dark .alo-c-plate__line { color: var(--alo-bg); }
+.alo-c-plate .alo-indic { line-height: 1.3; font-weight: 600; }

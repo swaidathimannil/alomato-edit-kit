@@ -1,0 +1,566 @@
+{
+  "artlist": {
+    "family": "typography",
+    "axis": "rows",
+    "dense": "medium",
+    "motion": "stagger",
+    "jobs": [
+      "list",
+      "manifest",
+      "close"
+    ],
+    "best": [
+      "a ledger of removals or rules"
+    ],
+    "avoid": "never more than five rows",
+    "sound": [
+      0.5,
+      1,
+      1.5
+    ]
+  },
+  "artobject": {
+    "family": "object",
+    "axis": "asymmetric",
+    "dense": "airy",
+    "motion": "layered",
+    "jobs": [
+      "hook",
+      "cost",
+      "turn",
+      "mechanism"
+    ],
+    "best": [
+      "one physical thing carries the beat"
+    ],
+    "avoid": "never with no object that means something",
+    "sound": [
+      0.5,
+      1.5
+    ]
+  },
+  "artsplit": {
+    "family": "split",
+    "axis": "split",
+    "dense": "medium",
+    "motion": "wipe",
+    "jobs": [
+      "cost",
+      "compare",
+      "resolution"
+    ],
+    "best": [
+      "two states held against each other"
+    ],
+    "avoid": "never for two unrelated ideas",
+    "sound": [
+      0.5,
+      1.4
+    ]
+  },
+  "arttype": {
+    "family": "typography",
+    "axis": "left",
+    "dense": "airy",
+    "motion": "kinetic",
+    "jobs": [
+      "hook",
+      "cost",
+      "turn",
+      "reframe",
+      "close"
+    ],
+    "best": [
+      "the words ARE the argument"
+    ],
+    "avoid": "never with a diagram or a list in it",
+    "sound": [
+      0.6,
+      1.25
+    ]
+  },
+  "bars": {
+    "family": "data",
+    "axis": "rows",
+    "dense": "medium",
+    "motion": "growth",
+    "jobs": [
+      "proof",
+      "compare"
+    ],
+    "best": [
+      "magnitude across categories"
+    ],
+    "avoid": "never for a single value",
+    "sound": [
+      0.25
+    ]
+  },
+  "chapter": {
+    "family": "typography",
+    "axis": "left-asym",
+    "dense": "airy",
+    "motion": "mask",
+    "jobs": [
+      "turn",
+      "section"
+    ],
+    "best": [
+      "a change of register"
+    ],
+    "avoid": "never more than twice a minute",
+    "sound": []
+  },
+  "chat": {
+    "family": "interface",
+    "axis": "right",
+    "dense": "medium",
+    "motion": "sequence",
+    "jobs": [
+      "proof",
+      "mechanism"
+    ],
+    "best": [
+      "the customer's side of the exchange"
+    ],
+    "avoid": "never for internal dashboards",
+    "sound": [
+      0.9,
+      1.7,
+      2.5
+    ]
+  },
+  "close": {
+    "family": "brand",
+    "axis": "centre",
+    "dense": "airy",
+    "motion": "settle",
+    "jobs": [
+      "close"
+    ],
+    "best": [
+      "the final frame"
+    ],
+    "avoid": "never mid-film, never with a CTA button",
+    "sound": [
+      0.7,
+      1.4
+    ]
+  },
+  "compare": {
+    "family": "split",
+    "axis": "split",
+    "dense": "medium",
+    "motion": "stagger",
+    "jobs": [
+      "compare",
+      "cost"
+    ],
+    "best": [
+      "matched before/after columns"
+    ],
+    "avoid": "never with asymmetric content",
+    "sound": [
+      0.15,
+      0.35,
+      1.05
+    ]
+  },
+  "cta": {
+    "family": "brand",
+    "axis": "centre",
+    "dense": "airy",
+    "motion": "settle",
+    "jobs": [
+      "close"
+    ],
+    "best": [
+      "the ask, with an action"
+    ],
+    "avoid": "never before the mechanism is proven",
+    "sound": [
+      0.8
+    ]
+  },
+  "donut": {
+    "family": "data",
+    "axis": "centre",
+    "dense": "medium",
+    "motion": "sweep",
+    "jobs": [
+      "proof",
+      "share"
+    ],
+    "best": [
+      "one proportion of a whole"
+    ],
+    "avoid": "never for more than one ring",
+    "sound": [
+      0.2
+    ]
+  },
+  "end-card": {
+    "family": "brand",
+    "axis": "centre",
+    "dense": "airy",
+    "motion": "settle",
+    "jobs": [
+      "close"
+    ],
+    "best": [
+      "a logo lockup with a line"
+    ],
+    "avoid": "never as the second scene",
+    "sound": [
+      0.25
+    ]
+  },
+  "flow": {
+    "family": "diagram",
+    "axis": "graph",
+    "dense": "dense",
+    "motion": "trace",
+    "jobs": [
+      "mechanism",
+      "process",
+      "consequence"
+    ],
+    "best": [
+      "a sequence with decisions in it"
+    ],
+    "avoid": "never for steps that run in parallel",
+    "sound": [
+      0.5,
+      1.15,
+      1.8
+    ]
+  },
+  "hero": {
+    "family": "typography",
+    "axis": "left-asym",
+    "dense": "airy",
+    "motion": "mask",
+    "jobs": [
+      "hook",
+      "statement"
+    ],
+    "best": [
+      "a claim with a supporting line"
+    ],
+    "avoid": "never twice in one film",
+    "sound": [
+      0.55,
+      1.35
+    ]
+  },
+  "kpi-row": {
+    "family": "data",
+    "axis": "rows",
+    "dense": "medium",
+    "motion": "counter",
+    "jobs": [
+      "proof"
+    ],
+    "best": [
+      "three or four numbers together"
+    ],
+    "avoid": "never without a source on every cell",
+    "sound": [
+      0.25,
+      0.41,
+      0.57
+    ]
+  },
+  "list": {
+    "family": "typography",
+    "axis": "rows",
+    "dense": "medium",
+    "motion": "stagger",
+    "jobs": [
+      "list",
+      "rules"
+    ],
+    "best": [
+      "three to five short items"
+    ],
+    "avoid": "never more than five",
+    "sound": [
+      0.34,
+      0.47,
+      0.6
+    ]
+  },
+  "loop": {
+    "family": "diagram",
+    "axis": "centre",
+    "dense": "medium",
+    "motion": "orbit",
+    "jobs": [
+      "mechanism",
+      "cycle"
+    ],
+    "best": [
+      "a cycle that closes"
+    ],
+    "avoid": "never for a linear process",
+    "sound": [
+      0.2
+    ]
+  },
+  "lower-third": {
+    "family": "interface",
+    "axis": "left-asym",
+    "dense": "dense",
+    "motion": "slide",
+    "jobs": [
+      "interface",
+      "caption"
+    ],
+    "best": [
+      "naming something inside a frame"
+    ],
+    "avoid": "never as a full scene",
+    "sound": []
+  },
+  "mechanism": {
+    "family": "diagram",
+    "axis": "graph",
+    "dense": "medium",
+    "motion": "sequence",
+    "jobs": [
+      "mechanism"
+    ],
+    "best": [
+      "labelled parts of one system"
+    ],
+    "avoid": "never as a list of steps",
+    "sound": [
+      0.3,
+      0.46
+    ]
+  },
+  "opening": {
+    "family": "typography",
+    "axis": "left-asym",
+    "dense": "airy",
+    "motion": "mask",
+    "jobs": [
+      "hook",
+      "turn"
+    ],
+    "best": [
+      "first frame of a marketing film"
+    ],
+    "avoid": "never as a mid-film scene \u2014 it is an opening, not a layout",
+    "sound": [
+      0.55,
+      1.35
+    ]
+  },
+  "process": {
+    "family": "diagram",
+    "axis": "graph",
+    "dense": "medium",
+    "motion": "sequence",
+    "jobs": [
+      "mechanism",
+      "process"
+    ],
+    "best": [
+      "four numbered steps"
+    ],
+    "avoid": "never for a sequence with a decision",
+    "sound": [
+      0.5,
+      1.28
+    ]
+  },
+  "quote": {
+    "family": "typography",
+    "axis": "left-asym",
+    "dense": "airy",
+    "motion": "mask",
+    "jobs": [
+      "proof",
+      "quiet"
+    ],
+    "best": [
+      "a human voice, attributed"
+    ],
+    "avoid": "never without an attribution",
+    "sound": []
+  },
+  "section": {
+    "family": "typography",
+    "axis": "left-asym",
+    "dense": "airy",
+    "motion": "mask",
+    "jobs": [
+      "section"
+    ],
+    "best": [
+      "a numbered part of an argument"
+    ],
+    "avoid": "never as the opening",
+    "sound": []
+  },
+  "stat": {
+    "family": "data",
+    "axis": "left-asym",
+    "dense": "medium",
+    "motion": "counter",
+    "jobs": [
+      "proof",
+      "cost"
+    ],
+    "best": [
+      "one number, sourced"
+    ],
+    "avoid": "never without a source",
+    "sound": [
+      0.25
+    ]
+  },
+  "statement": {
+    "family": "typography",
+    "axis": "left-asym",
+    "dense": "airy",
+    "motion": "mask",
+    "jobs": [
+      "turn",
+      "reframe",
+      "quiet"
+    ],
+    "best": [
+      "one sentence with air around it"
+    ],
+    "avoid": "never with two claims",
+    "sound": []
+  },
+  "timeline": {
+    "family": "diagram",
+    "axis": "rows",
+    "dense": "medium",
+    "motion": "sequence",
+    "jobs": [
+      "process",
+      "history"
+    ],
+    "best": [
+      "events along a rail"
+    ],
+    "avoid": "never fewer than three events",
+    "sound": [
+      0.45,
+      0.69,
+      0.93
+    ]
+  },
+  "ui": {
+    "family": "interface",
+    "axis": "right",
+    "dense": "medium",
+    "motion": "sequence",
+    "jobs": [
+      "proof",
+      "mechanism"
+    ],
+    "best": [
+      "an inbox or list working"
+    ],
+    "avoid": "never as the only interface card in a film",
+    "sound": [
+      0.55,
+      0.69,
+      1.25
+    ]
+  },
+  "versus": {
+    "family": "split",
+    "axis": "rows",
+    "dense": "airy",
+    "motion": "strike",
+    "jobs": [
+      "cost",
+      "compare"
+    ],
+    "best": [
+      "a myth struck through"
+    ],
+    "avoid": "never for a list of three",
+    "sound": [
+      0.6,
+      0.72
+    ]
+  },
+  "shot": {
+    "family": "footage",
+    "axis": "full-bleed",
+    "dense": "airy",
+    "motion": "push|drift|pan|hold",
+    "jobs": [
+      "hook",
+      "cost",
+      "turn",
+      "mechanism",
+      "proof",
+      "close"
+    ],
+    "best": [
+      "a real place, object or moment that carries the beat on its own"
+    ],
+    "avoid": "never with type covering the subject; never as wallpaper behind a headline",
+    "sound": [
+      0.5,
+      1.5
+    ],
+    "media": "required",
+    "shot": {
+      "distances": {
+        "wide": "24mm \u2014 the place, not the person",
+        "medium": "35mm \u2014 subject and context together",
+        "close": "50mm \u2014 the subject, world falling away",
+        "detail": "85mm \u2014 one texture, one gesture"
+      },
+      "lights": {
+        "window": "soft directional, implies a real room",
+        "daylight": "even and honest \u2014 for evidence, not mood",
+        "low": "the small hours",
+        "practical": "lamps and screens, intimate",
+        "shadow": "most of the frame withheld \u2014 once per film"
+      },
+      "motions": {
+        "push": "leaning in",
+        "drift": "breathing",
+        "pan": "looking across",
+        "hold": "confidence"
+      }
+    },
+    "requires": [
+      "data.media",
+      "data.distance",
+      "data.motionWhy (for any move but hold)",
+      "a licence-recorded asset"
+    ]
+  },
+  "plate": {
+    "family": "typography",
+    "axis": "centre-ish",
+    "dense": "airy",
+    "motion": "hold",
+    "jobs": [
+      "transition",
+      "breath",
+      "chapter"
+    ],
+    "best": [
+      "one line, held, with nothing else in the frame"
+    ],
+    "avoid": "never more than one in a short film; never as a scene you forgot to fill",
+    "sound": [
+      0,
+      0.8
+    ],
+    "note": "The one picture-free card a film is allowed. It exists so a run of photographs has a place to breathe; a plan built from plates fails the footage floor."
+  }
+}

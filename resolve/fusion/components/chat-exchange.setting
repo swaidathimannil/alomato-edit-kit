@@ -1,0 +1,116 @@
+-- ===========================================================================
+-- Alomato component: Chat Exchange (chat-exchange)
+-- A real conversation in a message thread — customer left, agent right.
+--
+-- GENERATED FILE — do not edit by hand.
+-- Source of truth: resolve/fusion/components/chat-exchange.json
+-- Rebuild:        python3 resolve/lib/build_components.py
+--
+-- Motion: Arrives 10% large and settles to size while opacity smoothsteps in — a held breath, not a slide.
+-- ===========================================================================
+Inputs = {
+    Bubble1_Width = { Value = 0.62 },
+    Bubble1_Height = { Value = 0.075 },
+    Bubble1_Soft Edge = { Value = 0.01 },
+    Bubble1_Center = { Value = { ["1"] = 0.42, ["2"] = 0.34 } },
+    Bubble2_Width = { Value = 0.58 },
+    Bubble2_Height = { Value = 0.075 },
+    Bubble2_Soft Edge = { Value = 0.01 },
+    Bubble2_Center = { Value = { ["1"] = 0.58, ["2"] = 0.46 } },
+    Msg1_StyledText = { Value = "Do you have space in March?" },
+    Msg1_Size = { Value = 0.024 },
+    Msg1_Font = { Value = "Inter" },
+    Msg1_Style = { Value = "Regular" },
+    Msg1_Red1 = { Value = 0.11 },
+    Msg1_Green1 = { Value = 0.051 },
+    Msg1_Blue1 = { Value = 0.031 },
+    Msg1_Center = { Value = { ["1"] = 0.42, ["2"] = 0.34 } },
+    Msg2_StyledText = { Value = "We do — here are three dates." },
+    Msg2_Size = { Value = 0.024 },
+    Msg2_Font = { Value = "Inter" },
+    Msg2_Style = { Value = "Regular" },
+    Msg2_Red1 = { Value = 1 },
+    Msg2_Green1 = { Value = 0.953 },
+    Msg2_Blue1 = { Value = 0.933 },
+    Msg2_Center = { Value = { ["1"] = 0.58, ["2"] = 0.46 } },
+    Bg_TopLeftRed = { Value = 0.11 },
+    Bg_TopLeftGreen = { Value = 0.051 },
+    Bg_TopLeftBlue = { Value = 0.031 },
+}
+
+Tools = ordered() {
+    Bubble1 = RectangleMask {
+        ID = "Bubble1",
+        NameSet = true,
+        Pos = { -6, 2 },
+        Inputs = {
+            Width = Input { Value = 0.62 },
+            Height = Input { Value = 0.075 },
+            Soft Edge = Input { Value = 0.01 },
+            Center = Input { Value = { ["1"] = 0.42, ["2"] = 0.34 } },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1 + (1 - (3*(min(1, max(0, (time - 0) / 16)))*(min(1, max(0, (time - 0) / 16))) - 2*(min(1, max(0, (time - 0) / 16)))*(min(1, max(0, (time - 0) / 16)))*(min(1, max(0, (time - 0) / 16))))) * 0.10))" },
+            MaskOpacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 0) / 10)))*(min(1, max(0, (time - 0) / 10))) - 2*(min(1, max(0, (time - 0) / 10)))*(min(1, max(0, (time - 0) / 10)))*(min(1, max(0, (time - 0) / 10))))" },
+        },
+    },
+    Bubble2 = RectangleMask {
+        ID = "Bubble2",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -4, 2 },
+        Inputs = {
+            Width = Input { Value = 0.58 },
+            Height = Input { Value = 0.075 },
+            Soft Edge = Input { Value = 0.01 },
+            Center = Input { Value = { ["1"] = 0.58, ["2"] = 0.46 } },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1 + (1 - (3*(min(1, max(0, (time - 6) / 16)))*(min(1, max(0, (time - 6) / 16))) - 2*(min(1, max(0, (time - 6) / 16)))*(min(1, max(0, (time - 6) / 16)))*(min(1, max(0, (time - 6) / 16))))) * 0.10))" },
+            MaskOpacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 6) / 10)))*(min(1, max(0, (time - 6) / 10))) - 2*(min(1, max(0, (time - 6) / 10)))*(min(1, max(0, (time - 6) / 10)))*(min(1, max(0, (time - 6) / 10))))" },
+        },
+    },
+    Msg1 = TextPlus {
+        ID = "Msg1",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -2, 2 },
+        Inputs = {
+            StyledText = Input { Value = "Do you have space in March?", Expression = "" },
+            Size = Input { Value = 0.024 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Regular" },
+            Red1 = Input { Value = 0.11 },
+            Green1 = Input { Value = 0.051 },
+            Blue1 = Input { Value = 0.031 },
+            Center = Input { Value = { ["1"] = 0.42, ["2"] = 0.34 } },
+            Opacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 12) / 10)))*(min(1, max(0, (time - 12) / 10))) - 2*(min(1, max(0, (time - 12) / 10)))*(min(1, max(0, (time - 12) / 10)))*(min(1, max(0, (time - 12) / 10))))" },
+        },
+    },
+    Msg2 = TextPlus {
+        ID = "Msg2",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { 0, 2 },
+        Inputs = {
+            StyledText = Input { Value = "We do — here are three dates.", Expression = "" },
+            Size = Input { Value = 0.024 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Regular" },
+            Red1 = Input { Value = 1 },
+            Green1 = Input { Value = 0.953 },
+            Blue1 = Input { Value = 0.933 },
+            Center = Input { Value = { ["1"] = 0.58, ["2"] = 0.46 } },
+            Opacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 18) / 10)))*(min(1, max(0, (time - 18) / 10))) - 2*(min(1, max(0, (time - 18) / 10)))*(min(1, max(0, (time - 18) / 10)))*(min(1, max(0, (time - 18) / 10))))" },
+        },
+    },
+    Bg = Background {
+        ID = "Bg",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -6, 1 },
+        Inputs = {
+            TopLeftRed = Input { Value = 0.11 },
+            TopLeftGreen = Input { Value = 0.051 },
+            TopLeftBlue = Input { Value = 0.031 },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1 + (1 - (3*(min(1, max(0, (time - 24) / 16)))*(min(1, max(0, (time - 24) / 16))) - 2*(min(1, max(0, (time - 24) / 16)))*(min(1, max(0, (time - 24) / 16)))*(min(1, max(0, (time - 24) / 16))))) * 0.10))" },
+            BackgroundAlpha = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 24) / 10)))*(min(1, max(0, (time - 24) / 10))) - 2*(min(1, max(0, (time - 24) / 10)))*(min(1, max(0, (time - 24) / 10)))*(min(1, max(0, (time - 24) / 10))))" },
+        },
+    },
+}

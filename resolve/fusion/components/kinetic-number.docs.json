@@ -1,0 +1,33 @@
+{
+ "id": "kinetic-number",
+ "name": "Kinetic Number",
+ "family": "typography",
+ "purpose": "One large number that counts up or lands hard. Use for proof, cost, time.",
+ "motion": "Resolves from small and dim to full size with an expo-out landing; the number appears to arrive.",
+ "keyframes": false,
+ "tools": [
+  {
+   "name": "Num",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Cap",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Bg",
+   "tool": "Background"
+  }
+ ],
+ "inputs": {
+  "Num": {
+   "StyledText": "string — the number, formatted",
+   "Size": "number"
+  },
+  "Cap": {
+   "StyledText": "string — what the number means"
+  }
+ },
+ "docs": "Set Num.StyledText to the *formatted* number ('60s', '0', '₹1.5L'). Never let the agent animate digits individually unless the change is the point.",
+ "setting": "kinetic-number.setting"
+}

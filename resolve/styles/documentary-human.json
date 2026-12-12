@@ -1,0 +1,106 @@
+{
+  "id": "documentary-human",
+  "name": "Documentary / Human-centred",
+  "useWhen": "Real people, real rooms, testimony and observation. Closest to actual documentary grammar.",
+  "avoidWhen": "Pure product explainers; documentary needs a human subject.",
+  "palette": {
+    "roles": {
+      "ground": "#1A1512",
+      "ink": "#F2EAE3",
+      "accent": "#C02028",
+      "muted": "#9A8B82"
+    },
+    "usage": {
+      "accentMaxFrameShare": 0.05,
+      "naturalism": "no graphic overlay unless it is a caption"
+    }
+  },
+  "type": {
+    "display": {
+      "family": "Inter",
+      "weight": 500,
+      "tracking": "-0.01em",
+      "sizeScale": 0.95
+    },
+    "body": {
+      "family": "Inter",
+      "weight": 400,
+      "sizeScale": 0.32
+    },
+    "caption": {
+      "sizeScale": 0.3,
+      "weight": 500,
+      "style": "burned-in documentary caption"
+    },
+    "malayalam": {
+      "family": "Noto Sans Malayalam",
+      "weight": 600,
+      "lineHeight": 1.55,
+      "rule": "word or line animation only — never per character; a matra detached from its base is a broken glyph, not a design choice",
+      "minimumBodySize": "0.026 of frame height"
+    }
+  },
+  "composition": {
+    "grid": "interview framing: subject slightly off-centre, eye-line room",
+    "hierarchy": "the person is the hierarchy"
+  },
+  "motion": {
+    "feel": "unforced",
+    "entranceFrames": "0 (cuts only)",
+    "driftPx": "0",
+    "never": "animated type over a face"
+  },
+  "transition": {
+    "default": "cut",
+    "language": [
+      "cut"
+    ],
+    "forbidden": [
+      "dissolve",
+      "wipe",
+      "dip"
+    ]
+  },
+  "depth": {
+    "layers": 3,
+    "mechanism": "depth of field, natural fall-off"
+  },
+  "light": {
+    "key": "available light, window light, imperfect",
+    "contrastRatio": "~5:1"
+  },
+  "graphics": {
+    "rules": "captions in the lower third, no decoration",
+    "textures": "grain 6%"
+  },
+  "components": {
+    "lower-third": "for identification",
+    "quote-card": "primary — direct testimony",
+    "human-silhouette": "only when privacy is the point",
+    "logo-endcard": "last",
+    "human-presence": "primary — a real person, present",
+    "chat-exchange": "for real message threads, quoted verbatim",
+    "stat-pair": "for measured before and after",
+    "cinematic-shot": "for observed moments",
+    "human-shot": "primary — a person, really there",
+    "environment-shot": "for the room they are in",
+    "device-shot": "for the phone in their hand"
+  },
+  "componentMix": {
+    "lower-third": "for identification",
+    "quote-card": "for direct testimony",
+    "human-silhouette": "only when privacy is the point",
+    "logo-endcard": "last"
+  },
+  "sound": {
+    "design": "room tone at most",
+    "levels": "effects 24dB under",
+    "ambience": "once, -34dB"
+  },
+  "references": [
+    "Verité documentary",
+    "Frederick Wiseman",
+    "Netflix documentary titling"
+  ],
+  "version": 1
+}

@@ -1,0 +1,96 @@
+-- ===========================================================================
+-- Alomato component: Human Shot (human-shot)
+-- A person in the frame, carried by real footage, with a lower third only when they need naming.
+--
+-- GENERATED FILE — do not edit by hand.
+-- Source of truth: resolve/fusion/components/human-shot.json
+-- Rebuild:        python3 resolve/lib/build_components.py
+--
+-- Motion: The shot pushes 4.5%; the name plate settles in 6 frames later on the shared stagger.
+-- ===========================================================================
+Inputs = {
+    Footage_Source = { Value = "" },
+    Footage_Opacity = { Value = 1 },
+    Scrim_Soft Edge = { Value = 0.45 },
+    Scrim_Width = { Value = 1.4 },
+    Scrim_Height = { Value = 0.32 },
+    Scrim_Center = { Value = { ["1"] = 0.5, ["2"] = 0.86 } },
+    Name_StyledText = { Value = "" },
+    Name_Size = { Value = 0.03 },
+    Name_Font = { Value = "Inter" },
+    Name_Style = { Value = "Semibold" },
+    Name_Red1 = { Value = 0.98 },
+    Name_Green1 = { Value = 0.94 },
+    Name_Blue1 = { Value = 0.9 },
+    Name_Center = { Value = { ["1"] = 0.12, ["2"] = 0.84 } },
+    Name_HorizontalJustification = { Value = -1 },
+    Role_StyledText = { Value = "" },
+    Role_Size = { Value = 0.022 },
+    Role_Font = { Value = "Inter" },
+    Role_Style = { Value = "Regular" },
+    Role_Red1 = { Value = 0.8 },
+    Role_Green1 = { Value = 0.72 },
+    Role_Blue1 = { Value = 0.68 },
+    Role_Center = { Value = { ["1"] = 0.12, ["2"] = 0.88 } },
+    Role_HorizontalJustification = { Value = -1 },
+}
+
+Tools = ordered() {
+    Footage = MediaIn {
+        ID = "Footage",
+        NameSet = true,
+        Pos = { -6, 2 },
+        Inputs = {
+            Source = Input { Value = "" },
+            Opacity = Input { Value = 1 },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1 + (3*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24))) - 2*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))) * 0.045))" },
+        },
+    },
+    Scrim = RectangleMask {
+        ID = "Scrim",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -4, 2 },
+        Inputs = {
+            Soft Edge = Input { Value = 0.45 },
+            Width = Input { Value = 1.4 },
+            Height = Input { Value = 0.32 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.86 } },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1 + (3*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24))) - 2*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))) * 0.045))" },
+        },
+    },
+    Name = TextPlus {
+        ID = "Name",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -2, 2 },
+        Inputs = {
+            StyledText = Input { Value = "", Expression = "" },
+            Size = Input { Value = 0.03 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Semibold" },
+            Red1 = Input { Value = 0.98 },
+            Green1 = Input { Value = 0.94 },
+            Blue1 = Input { Value = 0.9 },
+            Center = Input { Value = { ["1"] = 0.12, ["2"] = 0.84 } },
+            HorizontalJustification = Input { Value = -1 },
+        },
+    },
+    Role = TextPlus {
+        ID = "Role",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { 0, 2 },
+        Inputs = {
+            StyledText = Input { Value = "", Expression = "" },
+            Size = Input { Value = 0.022 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Regular" },
+            Red1 = Input { Value = 0.8 },
+            Green1 = Input { Value = 0.72 },
+            Blue1 = Input { Value = 0.68 },
+            Center = Input { Value = { ["1"] = 0.12, ["2"] = 0.88 } },
+            HorizontalJustification = Input { Value = -1 },
+        },
+    },
+}

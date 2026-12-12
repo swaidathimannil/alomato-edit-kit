@@ -1,0 +1,29 @@
+{
+ "id": "quote-card",
+ "name": "Quote",
+ "family": "typography",
+ "purpose": "A held sentence with room around it. The breath between two dense ideas.",
+ "motion": "A radial mask opens first and light arrives before the subject; the subject fades in behind it.",
+ "keyframes": false,
+ "tools": [
+  {
+   "name": "Q",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Rule",
+   "tool": "RectangleMask"
+  },
+  {
+   "name": "Bg",
+   "tool": "Background"
+  }
+ ],
+ "inputs": {
+  "Q": {
+   "StyledText": "string — the quote"
+  }
+ },
+ "docs": "Use after two dense scenes, never twice in a row. Set the ink background via the Background tool's colour inputs.",
+ "setting": "quote-card.setting"
+}

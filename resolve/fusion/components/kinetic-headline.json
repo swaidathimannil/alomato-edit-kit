@@ -1,0 +1,78 @@
+{
+  "id": "kinetic-headline",
+  "name": "Kinetic Headline",
+  "family": "typography",
+  "purpose": "A headline that arrives by word and settles — the backbone of every spoken idea.",
+  "blurb": "The house headline. Two type levels, a warm ground, a word-level settle. Never per-character: Fusion's Follower operates on code points and shreds Malayalam matras.",
+  "motion": "Arrives 10% large and settles to size while opacity smoothsteps in — a held breath, not a slide.",
+  "keyframes": false,
+  "inputs": {
+    "Text1": {
+      "StyledText": "string — the headline",
+      "Size": "number 0.02–0.2",
+      "Font": "font family name (supply a Malayalam-capable family for ml)"
+    },
+    "Text2": {
+      "StyledText": "string — the sub-line"
+    }
+  },
+  "tools": [
+    {
+      "name": "Text1",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "Headline",
+        "Size": 0.088,
+        "Font": "Inter",
+        "Style": "Semibold",
+        "Red1": 0.18,
+        "Green1": 0.051,
+        "Blue1": 0.031,
+        "Center": {
+          "1": 0.5,
+          "2": 0.42
+        },
+        "HorizontalJustification": 0
+      }
+    },
+    {
+      "name": "Text2",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "The line underneath it, quieter.",
+        "Size": 0.032,
+        "Font": "Inter",
+        "Style": "Regular",
+        "Red1": 0.18,
+        "Green1": 0.051,
+        "Blue1": 0.031,
+        "Center": {
+          "1": 0.5,
+          "2": 0.53
+        },
+        "HorizontalJustification": 0
+      }
+    },
+    {
+      "name": "Bg",
+      "tool": "Background",
+      "inputs": {
+        "TopLeftRed": 0.984,
+        "TopLeftGreen": 0.953,
+        "TopLeftBlue": 0.933,
+        "TopRightRed": 0.984,
+        "TopRightGreen": 0.953,
+        "TopRightBlue": 0.933,
+        "BottomLeftRed": 0.945,
+        "BottomLeftGreen": 0.906,
+        "BottomLeftBlue": 0.878,
+        "BottomRightRed": 0.945,
+        "BottomRightGreen": 0.906,
+        "BottomRightBlue": 0.878
+      }
+    }
+  ],
+  "docs": "Apply to a colour-mat clip the length of the scene. Set Text1.StyledText to the\nheadline and Text2.StyledText to the sub-line. For Malayalam, set Text1.Font to\n\"Noto Sans Malayalam\" and keep the headline to 1–2 lines — word-level motion only.",
+  "version": 1,
+  "choreo": "settle"
+}

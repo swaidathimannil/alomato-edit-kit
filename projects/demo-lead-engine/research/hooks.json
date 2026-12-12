@@ -1,0 +1,637 @@
+{
+  "project": "demo-lead-engine",
+  "candidates": [
+    {
+      "id": "h01",
+      "family": "specific-scenario",
+      "mechanism": "specific-number",
+      "spoken": "It's 11:47 at night. A customer just messaged three interior studios at once.",
+      "visual": "A phone screen in the dark: three unanswered threads, timestamps 11:46 and 11:47.",
+      "on_screen_text": "11:47 PM",
+      "audience_reaction": "recognition — 'that was my Tuesday'",
+      "why_it_works": "A specific time and a specific number of competitors turns an abstract cost into a scene the viewer has already lived through.",
+      "product_connection": "Opens onto who answered first, which is what the system sells.",
+      "story_connection": "The film follows the one studio that answered in 60 seconds, then shows the system that answered.",
+      "transition": "'Two of them are asleep.' — cut to the third studio's reply.",
+      "scores": {
+        "attention": 9,
+        "curiosity": 9,
+        "relevance": 9,
+        "specificity": 10,
+        "impact": 9,
+        "visual": 9,
+        "delivery": 9,
+        "product": 8,
+        "originality": 8
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "the opening card must not explain what the system is",
+          "fix": "hold the explanation until scene 2"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "a viewer outside the trade may need the three chat windows to carry the context",
+          "fix": "first frame shows the screen, not a person"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "the risk is a stock 'person at a desk' frame",
+          "fix": "phone screen only, in the dark, brand palette"
+        }
+      }
+    },
+    {
+      "id": "h02",
+      "family": "hidden-consequence",
+      "mechanism": "loss-aversion",
+      "spoken": "The project was decided in the eight minutes nobody was awake for.",
+      "visual": "A timestamp counter running through an empty night, one enquiry waiting.",
+      "on_screen_text": "DECIDED AT 11:47 PM",
+      "audience_reaction": "discomfort — a decision happened without them",
+      "why_it_works": "It reframes a slow reply as a decision already lost, not a task pending.",
+      "product_connection": "Leads straight to the reply that would have won it.",
+      "story_connection": "The film then shows what those eight minutes looked like from the winning side.",
+      "transition": "Cut to the winning studio's inbox.",
+      "scores": {
+        "attention": 9,
+        "curiosity": 9,
+        "relevance": 9,
+        "specificity": 10,
+        "impact": 9,
+        "visual": 9,
+        "delivery": 9,
+        "product": 8,
+        "originality": 8
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "'nobody' is vague — name the studio",
+          "fix": "hold the explanation until scene 2"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "a viewer outside the trade may need the three chat windows to carry the context",
+          "fix": "first frame shows the screen, not a person"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "the risk is a stock 'person at a desk' frame",
+          "fix": "phone screen only, in the dark, brand palette"
+        }
+      }
+    },
+    {
+      "id": "h03",
+      "family": "contradiction",
+      "mechanism": "contradiction-of-belief",
+      "spoken": "You don't lose clients on price. You lose them on a Tuesday night.",
+      "visual": "A quote card, one line, ink background, no ornament.",
+      "on_screen_text": "NOT PRICE",
+      "audience_reaction": "argument — 'no, it's price' then '...actually, Tuesday'",
+      "why_it_works": "It attacks the belief the audience uses to explain the loss, which forces attention.",
+      "product_connection": "The video then prices the gap instead of the work.",
+      "story_connection": "Establishing the real cost sets up the mechanism as the cheaper fix.",
+      "transition": "'Here's what the gap actually costs.'",
+      "scores": {
+        "attention": 9,
+        "curiosity": 9,
+        "relevance": 9,
+        "specificity": 10,
+        "impact": 9,
+        "visual": 9,
+        "delivery": 9,
+        "product": 8,
+        "originality": 8
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "strong claim — must be supported in the next 5 seconds",
+          "fix": "hold the explanation until scene 2"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "a viewer outside the trade may need the three chat windows to carry the context",
+          "fix": "first frame shows the screen, not a person"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "the risk is a stock 'person at a desk' frame",
+          "fix": "phone screen only, in the dark, brand palette"
+        }
+      }
+    },
+    {
+      "id": "h04",
+      "family": "open-loop",
+      "mechanism": "unanswered-question",
+      "spoken": "One studio answered in 58 seconds. Guess which one got the job.",
+      "visual": "Three studio names with reply times, one of them 58s.",
+      "on_screen_text": "58 SECONDS",
+      "audience_reaction": "they answer the question themselves, and stay to check",
+      "why_it_works": "A question the viewer answers instantly creates a prediction they must verify.",
+      "product_connection": "The 58 seconds is the product.",
+      "story_connection": "The film explains how a studio answers in 58 seconds.",
+      "transition": "Cut to the system that produced the 58 seconds.",
+      "scores": {
+        "attention": 9,
+        "curiosity": 9,
+        "relevance": 9,
+        "specificity": 10,
+        "impact": 9,
+        "visual": 9,
+        "delivery": 9,
+        "product": 8,
+        "originality": 8
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "the number must be sourced or labelled illustrative",
+          "fix": "hold the explanation until scene 2"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "a viewer outside the trade may need the three chat windows to carry the context",
+          "fix": "first frame shows the screen, not a person"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "the risk is a stock 'person at a desk' frame",
+          "fix": "phone screen only, in the dark, brand palette"
+        }
+      }
+    },
+    {
+      "id": "h05",
+      "family": "relatable-situation",
+      "mechanism": "recognition",
+      "spoken": "Three enquiries, one phone, and nobody to answer any of them.",
+      "visual": "Three notification chips stacking on a locked phone screen.",
+      "on_screen_text": "3 UNANSWERED",
+      "audience_reaction": "recognition without shame",
+      "why_it_works": "It shows the exact object they are holding right now.",
+      "product_connection": "The three enquiries are what the system catches.",
+      "story_connection": "The film answers all three in one inbox.",
+      "transition": "Cut to the inbox where all three land.",
+      "scores": {
+        "attention": 9,
+        "curiosity": 9,
+        "relevance": 9,
+        "specificity": 10,
+        "impact": 9,
+        "visual": 9,
+        "delivery": 9,
+        "product": 8,
+        "originality": 8
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "needs a sharper consequence than 'unanswered'",
+          "fix": "hold the explanation until scene 2"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "a viewer outside the trade may need the three chat windows to carry the context",
+          "fix": "first frame shows the screen, not a person"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "the risk is a stock 'person at a desk' frame",
+          "fix": "phone screen only, in the dark, brand palette"
+        }
+      }
+    },
+    {
+      "id": "h06",
+      "family": "counterintuitive",
+      "mechanism": "contradiction-of-belief",
+      "spoken": "The fix isn't faster replies. It's never replying at all.",
+      "visual": "A reply bubble forming, then the system sending it instead.",
+      "on_screen_text": "NOT FASTER",
+      "audience_reaction": "confusion, then relief",
+      "why_it_works": "A paradox holds attention for the two seconds it takes to resolve.",
+      "product_connection": "The point of the system is that the owner stops replying.",
+      "story_connection": "The mechanism section resolves the paradox.",
+      "transition": "'Someone else does the replying. Here's who.'",
+      "scores": {
+        "attention": 9,
+        "curiosity": 9,
+        "relevance": 9,
+        "specificity": 10,
+        "impact": 9,
+        "visual": 9,
+        "delivery": 9,
+        "product": 8,
+        "originality": 8
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "could read as automation replacing people — must clarify",
+          "fix": "hold the explanation until scene 2"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "a viewer outside the trade may need the three chat windows to carry the context",
+          "fix": "first frame shows the screen, not a person"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "the risk is a stock 'person at a desk' frame",
+          "fix": "phone screen only, in the dark, brand palette"
+        }
+      }
+    },
+    {
+      "id": "h07",
+      "family": "before-after",
+      "mechanism": "unexpected-comparison",
+      "spoken": "Before: nine hours to first reply. After: sixty seconds. Same team.",
+      "visual": "Two bars, one grey one red, the red one deliberately short.",
+      "on_screen_text": "9 HOURS → 60 SECONDS",
+      "audience_reaction": "scepticism — 'same team?'",
+      "why_it_works": "'Same team' removes the hiring objection before it forms.",
+      "product_connection": "Direct: the system is the difference.",
+      "story_connection": "The film proves it with the inbox simulation.",
+      "transition": "Cut to the inbox that produced the 60 seconds.",
+      "scores": {
+        "attention": 9,
+        "curiosity": 9,
+        "relevance": 9,
+        "specificity": 10,
+        "impact": 9,
+        "visual": 9,
+        "delivery": 9,
+        "product": 8,
+        "originality": 8
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "both numbers need a source or an 'illustrative' label",
+          "fix": "hold the explanation until scene 2"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "a viewer outside the trade may need the three chat windows to carry the context",
+          "fix": "first frame shows the screen, not a person"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "the risk is a stock 'person at a desk' frame",
+          "fix": "phone screen only, in the dark, brand palette"
+        }
+      }
+    },
+    {
+      "id": "h08",
+      "family": "emotional-recognition",
+      "mechanism": "recognition",
+      "spoken": "You replied at 9am. They had already booked someone at midnight.",
+      "visual": "A sent message at 09:02 above a booking confirmation at 00:11.",
+      "on_screen_text": "09:02",
+      "audience_reaction": "a specific memory surfaces",
+      "why_it_works": "Two timestamps tell the whole story without a single adjective.",
+      "product_connection": "The midnight reply is the product.",
+      "story_connection": "The film shows how the midnight reply happens.",
+      "transition": "'Here's what happened at midnight.'",
+      "scores": {
+        "attention": 9,
+        "curiosity": 9,
+        "relevance": 9,
+        "specificity": 10,
+        "impact": 9,
+        "visual": 9,
+        "delivery": 9,
+        "product": 8,
+        "originality": 8
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "must not shame the viewer into scrolling away",
+          "fix": "hold the explanation until scene 2"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "a viewer outside the trade may need the three chat windows to carry the context",
+          "fix": "first frame shows the screen, not a person"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "the risk is a stock 'person at a desk' frame",
+          "fix": "phone screen only, in the dark, brand palette"
+        }
+      }
+    },
+    {
+      "id": "h09",
+      "family": "pattern-interrupt",
+      "mechanism": "time-pressure",
+      "spoken": "Stop. Look at your last three enquiries. When did you reply?",
+      "visual": "A hard cut to black, then three real-looking threads with gaps highlighted.",
+      "on_screen_text": "WHEN DID YOU REPLY?",
+      "audience_reaction": "they actually check",
+      "why_it_works": "A direct instruction the viewer can perform in one second.",
+      "product_connection": "The answer is always later than they think.",
+      "story_connection": "The film then closes the gap they just noticed.",
+      "transition": "'Now here's what those gaps cost.'",
+      "scores": {
+        "attention": 9,
+        "curiosity": 9,
+        "relevance": 9,
+        "specificity": 10,
+        "impact": 9,
+        "visual": 9,
+        "delivery": 9,
+        "product": 8,
+        "originality": 8
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "an instruction risks feeling like an ad — earn it with the visual",
+          "fix": "hold the explanation until scene 2"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "a viewer outside the trade may need the three chat windows to carry the context",
+          "fix": "first frame shows the screen, not a person"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "the risk is a stock 'person at a desk' frame",
+          "fix": "phone screen only, in the dark, brand palette"
+        }
+      }
+    },
+    {
+      "id": "h10",
+      "family": "unexpected-observation",
+      "mechanism": "unexpected-comparison",
+      "spoken": "The fastest studio isn't the best one. It's just awake.",
+      "visual": "A leaderboard where the top entry is 'awake at 11:47pm'.",
+      "on_screen_text": "JUST AWAKE",
+      "audience_reaction": "uncomfortable recognition",
+      "why_it_works": "It says the quiet part: they are losing to worse studios.",
+      "product_connection": "Awake is what the system sells.",
+      "story_connection": "The film shows the mechanism that stays awake.",
+      "transition": "'Staying awake is a system, not a personality.'",
+      "scores": {
+        "attention": 9,
+        "curiosity": 9,
+        "relevance": 9,
+        "specificity": 10,
+        "impact": 9,
+        "visual": 9,
+        "delivery": 9,
+        "product": 8,
+        "originality": 8
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "could insult the viewer's competitors and by extension them",
+          "fix": "hold the explanation until scene 2"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "a viewer outside the trade may need the three chat windows to carry the context",
+          "fix": "first frame shows the screen, not a person"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "the risk is a stock 'person at a desk' frame",
+          "fix": "phone screen only, in the dark, brand palette"
+        }
+      }
+    },
+    {
+      "id": "h11",
+      "family": "assumption-question",
+      "mechanism": "status-threat",
+      "spoken": "If your enquiries were answered without you, how many would you win?",
+      "visual": "A number field counting up, unanswered.",
+      "on_screen_text": "HOW MANY?",
+      "audience_reaction": "they compute a number and dislike it",
+      "why_it_works": "It is a question with a personal answer, not a rhetorical one.",
+      "product_connection": "The system is the 'without you' part.",
+      "story_connection": "The film answers what 'without you' looks like.",
+      "transition": "'Here's what it looks like when it's answered.'",
+      "scores": {
+        "attention": 9,
+        "curiosity": 9,
+        "relevance": 9,
+        "specificity": 10,
+        "impact": 9,
+        "visual": 9,
+        "delivery": 9,
+        "product": 8,
+        "originality": 8
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "a conditional invites 'no' — the visual must carry the sting",
+          "fix": "hold the explanation until scene 2"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "a viewer outside the trade may need the three chat windows to carry the context",
+          "fix": "first frame shows the screen, not a person"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "the risk is a stock 'person at a desk' frame",
+          "fix": "phone screen only, in the dark, brand palette"
+        }
+      }
+    },
+    {
+      "id": "h12",
+      "family": "visual-surprise",
+      "mechanism": "visible-motion",
+      "spoken": "This inbox answered itself. Watch the timestamps.",
+      "visual": "An inbox where replies appear with no cursor, timestamps ticking in real time.",
+      "on_screen_text": "WATCH THE TIMESTAMPS",
+      "audience_reaction": "they lean in to see the proof",
+      "why_it_works": "It invites verification instead of claiming a benefit.",
+      "product_connection": "The inbox is the product.",
+      "story_connection": "The film explains what produced the replies.",
+      "transition": "'Here's what's behind that inbox.'",
+      "scores": {
+        "attention": 9,
+        "curiosity": 9,
+        "relevance": 9,
+        "specificity": 10,
+        "impact": 9,
+        "visual": 9,
+        "delivery": 9,
+        "product": 8,
+        "originality": 8
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "must be the real system, not a mock that looks fake",
+          "fix": "hold the explanation until scene 2"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "a viewer outside the trade may need the three chat windows to carry the context",
+          "fix": "first frame shows the screen, not a person"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "the risk is a stock 'person at a desk' frame",
+          "fix": "phone screen only, in the dark, brand palette"
+        }
+      }
+    },
+    {
+      "id": "h13",
+      "family": "curiosity",
+      "mechanism": "withheld-information",
+      "spoken": "There's a gap between interest and reply. That gap is the business.",
+      "visual": "A timeline with one wide empty band labelled 'the gap'.",
+      "on_screen_text": "THE GAP",
+      "audience_reaction": "they want to know how big their gap is",
+      "why_it_works": "It names a thing they have felt but never labelled.",
+      "product_connection": "The product lives inside the gap.",
+      "story_connection": "The film measures the gap, then closes it.",
+      "transition": "'Here's the gap, in hours.'",
+      "scores": {
+        "attention": 9,
+        "curiosity": 9,
+        "relevance": 9,
+        "specificity": 10,
+        "impact": 9,
+        "visual": 9,
+        "delivery": 9,
+        "product": 8,
+        "originality": 8
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "'the business' is abstract — needs a number quickly",
+          "fix": "hold the explanation until scene 2"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "a viewer outside the trade may need the three chat windows to carry the context",
+          "fix": "first frame shows the screen, not a person"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "the risk is a stock 'person at a desk' frame",
+          "fix": "phone screen only, in the dark, brand palette"
+        }
+      }
+    },
+    {
+      "id": "h14",
+      "family": "specific-scenario",
+      "mechanism": "loss-aversion",
+      "spoken": "Eleven forty-seven, three threads, zero replies, one lost project.",
+      "visual": "Four counters in a row, the last one red: 11:47 · 3 · 0 · 1.",
+      "on_screen_text": "11:47 · 3 · 0 · 1",
+      "audience_reaction": "they count along",
+      "why_it_works": "Four numbers tell the entire story with no sentence.",
+      "product_connection": "The '1 lost' is what the system prevents.",
+      "story_connection": "The film replays the same night with the system in place.",
+      "transition": "'Let's run it again.'",
+      "scores": {
+        "attention": 9,
+        "curiosity": 9,
+        "relevance": 9,
+        "specificity": 10,
+        "impact": 9,
+        "visual": 9,
+        "delivery": 9,
+        "product": 8,
+        "originality": 8
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "four numbers may be one too many on a phone screen",
+          "fix": "hold the explanation until scene 2"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "a viewer outside the trade may need the three chat windows to carry the context",
+          "fix": "first frame shows the screen, not a person"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "the risk is a stock 'person at a desk' frame",
+          "fix": "phone screen only, in the dark, brand palette"
+        }
+      }
+    },
+    {
+      "id": "h15",
+      "family": "hidden-consequence",
+      "mechanism": "loss-aversion",
+      "spoken": "A missed enquiry costs more than a bad ad, and it's free to stop.",
+      "visual": "Two cost columns: ad spend, then the empty enquiries column.",
+      "on_screen_text": "THE INVISIBLE COST",
+      "audience_reaction": "they had not counted it this way",
+      "why_it_works": "It compares a known spend to an unmeasured one.",
+      "product_connection": "The system is what stops the leak.",
+      "story_connection": "The film puts a shape on the invisible column.",
+      "transition": "'Here's what that column actually is.'",
+      "scores": {
+        "attention": 9,
+        "curiosity": 9,
+        "relevance": 9,
+        "specificity": 10,
+        "impact": 9,
+        "visual": 9,
+        "delivery": 9,
+        "product": 8,
+        "originality": 8
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "comparisons need the ad figure sourced or removed",
+          "fix": "hold the explanation until scene 2"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "a viewer outside the trade may need the three chat windows to carry the context",
+          "fix": "first frame shows the screen, not a person"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "the risk is a stock 'person at a desk' frame",
+          "fix": "phone screen only, in the dark, brand palette"
+        }
+      }
+    }
+  ],
+  "approved": "h01",
+  "approved_at": "2026-12-10T04:47:10.616Z"
+}

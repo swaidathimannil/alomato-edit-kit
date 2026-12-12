@@ -1,0 +1,109 @@
+{
+  "id": "modern-technology",
+  "name": "Modern Technology",
+  "useWhen": "AI/automation stories told to a technical audience, where the system itself is the subject.",
+  "avoidWhen": "Human-first emotional stories; this style cools the room.",
+  "palette": {
+    "roles": {
+      "ground": "#0A0C10",
+      "ink": "#E8EEF5",
+      "accent": "#C02028",
+      "secondary": "#5B6672",
+      "signal": "#8FB3C7"
+    },
+    "usage": {
+      "accentMaxFrameShare": 0.12,
+      "noNeon": "the accent is still brand red, not cyan",
+      "never": "blue-purple AI gradients, glowing brains, particle storms"
+    }
+  },
+  "type": {
+    "display": {
+      "family": "Inter",
+      "weight": 600,
+      "tracking": "-0.01em",
+      "sizeScale": 1.0
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weight": 400,
+      "use": "labels, timings, values"
+    },
+    "caption": {
+      "sizeScale": 0.28,
+      "weight": 500
+    },
+    "malayalam": {
+      "family": "Noto Sans Malayalam",
+      "weight": 600,
+      "lineHeight": 1.55,
+      "rule": "word or line animation only — never per character; a matra detached from its base is a broken glyph, not a design choice",
+      "minimumBodySize": "0.026 of frame height"
+    }
+  },
+  "composition": {
+    "grid": "modular 8px, panels and rails",
+    "hierarchy": "system diagram first, prose second",
+    "asymmetry": "moderate"
+  },
+  "motion": {
+    "feel": "mechanical, precise",
+    "entranceFrames": "6-12",
+    "driftPx": "0",
+    "easing": "linear or expo-out only",
+    "never": "organic easing"
+  },
+  "transition": {
+    "default": "cut",
+    "language": [
+      "cut",
+      "whip only between two states of the same system"
+    ],
+    "forbidden": [
+      "dissolve — it suggests time passing, which is wrong for a state change"
+    ]
+  },
+  "depth": {
+    "layers": 3,
+    "mechanism": "panel stacking, thin borders, z-depth via scale not blur"
+  },
+  "light": {
+    "key": "screen light, cool, flat",
+    "contrastRatio": "~14:1"
+  },
+  "graphics": {
+    "rules": "1px rails, mono labels, no rounded corners above 8px",
+    "textures": "none"
+  },
+  "components": {
+    "processing-flow": "primary",
+    "ai-agent-core": "primary",
+    "dashboard-panel": "primary",
+    "chat-exchange": "for conversation",
+    "notification-stack": "for volume",
+    "kinetic-number": "for metrics",
+    "logo-endcard": "last",
+    "device-shot": "primary — the interface in a real hand",
+    "cinematic-shot": "for the workspace"
+  },
+  "componentMix": {
+    "processing-flow": "primary",
+    "ai-agent-core": "primary",
+    "dashboard-panel": "primary",
+    "chat-exchange": "for conversation",
+    "notification-stack": "for volume",
+    "kinetic-number": "for metrics",
+    "logo-endcard": "last"
+  },
+  "sound": {
+    "design": "synthetic UI sounds only",
+    "levels": "effects 18dB under",
+    "ambience": "none"
+  },
+  "references": [
+    "Linear app marketing",
+    "Stripe docs motion",
+    "Vercel black-and-white systems"
+  ],
+  "version": 1
+}

@@ -1,0 +1,59 @@
+{
+  "id": "environment-shot",
+  "name": "Environment Shot",
+  "family": "footage",
+  "purpose": "The room, the street, the studio — a wide that tells the viewer where they are.",
+  "blurb": "An establishing shot earns its length by giving the scene a place. Footage only; a hairline rule and a place name are the sole graphics, and both are optional.",
+  "choreo": "drift",
+  "media": true,
+  "keyframes": false,
+  "motion": "A 4.5% pull-back across the shot, so the space opens up rather than being stared at.",
+  "inputs": {
+    "Place": {
+      "type": "text",
+      "default": ""
+    }
+  },
+  "tools": [
+    {
+      "name": "Footage",
+      "tool": "MediaIn",
+      "inputs": {
+        "Source": "",
+        "Opacity": 1
+      }
+    },
+    {
+      "name": "Rule",
+      "tool": "RectangleMask",
+      "inputs": {
+        "Soft Edge": 0.0,
+        "Width": 0.06,
+        "Height": 0.0018,
+        "Center": {
+          "1": 0.1,
+          "2": 0.88
+        }
+      }
+    },
+    {
+      "name": "Place",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "",
+        "Size": 0.02,
+        "Font": "Inter",
+        "Style": "Medium",
+        "Red1": 0.98,
+        "Green1": 0.94,
+        "Blue1": 0.9,
+        "Center": {
+          "1": 0.17,
+          "2": 0.88
+        },
+        "HorizontalJustification": -1
+      }
+    }
+  ],
+  "docs": "Apply over an establishing shot (media required). Bind `Place` only when naming the location adds information the picture does not already give. Use it to open a sequence, to breathe between arguments, and to make the film feel like it happened somewhere."
+}

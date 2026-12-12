@@ -1,0 +1,101 @@
+{
+  "id": "warm-intimate",
+  "name": "Warm & Intimate",
+  "useWhen": "Small-business stories, family-run studios, anything about care and craft.",
+  "avoidWhen": "Enterprise or technical positioning.",
+  "palette": {
+    "roles": {
+      "ground": "#F6EDE4",
+      "ink": "#3A2419",
+      "accent": "#B8382E",
+      "gold": "#C08A3E",
+      "muted": "#8A6A56"
+    },
+    "usage": {
+      "accentMaxFrameShare": 0.14
+    }
+  },
+  "type": {
+    "display": {
+      "family": "Inter",
+      "weight": 600,
+      "tracking": "-0.015em",
+      "sizeScale": 0.95
+    },
+    "serif": {
+      "family": "Source Serif 4",
+      "weight": 500,
+      "use": "quotes and human lines"
+    },
+    "caption": {
+      "sizeScale": 0.3,
+      "weight": 500
+    },
+    "malayalam": {
+      "family": "Noto Sans Malayalam",
+      "weight": 600,
+      "lineHeight": 1.55,
+      "rule": "word or line animation only — never per character; a matra detached from its base is a broken glyph, not a design choice",
+      "minimumBodySize": "0.026 of frame height"
+    }
+  },
+  "composition": {
+    "grid": "soft centred compositions, generous margin",
+    "hierarchy": "face or hands first"
+  },
+  "motion": {
+    "feel": "calm",
+    "entranceFrames": "16-24",
+    "driftPx": "4",
+    "never": "snap"
+  },
+  "transition": {
+    "default": "dissolve",
+    "language": [
+      "dissolve",
+      "soft dip"
+    ],
+    "forbidden": [
+      "hard wipes"
+    ]
+  },
+  "depth": {
+    "layers": 3,
+    "mechanism": "shallow depth, warm haze"
+  },
+  "light": {
+    "key": "golden hour, practical lamps",
+    "contrastRatio": "~4:1"
+  },
+  "graphics": {
+    "rules": "serif for human lines, sans for facts",
+    "textures": "paper grain 10%"
+  },
+  "components": {
+    "quote-card": "serif variant",
+    "human-silhouette": "private moments",
+    "studio-team": "for the team",
+    "logo-endcard": "last",
+    "human-presence": "for a person in the frame",
+    "cinematic-shot": "for a small, close moment",
+    "human-shot": "for the person",
+    "device-shot": "for a screen in a dark room"
+  },
+  "componentMix": {
+    "quote-card": "serif variant",
+    "human-silhouette": "private moments",
+    "studio-team": "for the team",
+    "logo-endcard": "last"
+  },
+  "sound": {
+    "design": "soft, low",
+    "levels": "effects 22dB under",
+    "ambience": "once, -30dB"
+  },
+  "references": [
+    "Kinfolk",
+    "Toast restaurants",
+    "Small studio branding"
+  ],
+  "version": 1
+}

@@ -1,0 +1,36 @@
+{
+ "id": "logo-endcard",
+ "name": "Logo End Card",
+ "family": "brand",
+ "purpose": "The final brand moment: mark, one line, one call to action.",
+ "motion": "A radial mask opens first and light arrives before the subject; the subject fades in behind it.",
+ "keyframes": false,
+ "tools": [
+  {
+   "name": "Mark",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Line",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Cta",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Bg",
+   "tool": "Background"
+  }
+ ],
+ "inputs": {
+  "Line": {
+   "StyledText": "string"
+  },
+  "Cta": {
+   "StyledText": "string"
+  }
+ },
+ "docs": "CTA is COMMENT \"DETAILS\" for the promotional Reel. Never add a price. Mention the 30-day free trial only if the script already did.",
+ "setting": "logo-endcard.setting"
+}
