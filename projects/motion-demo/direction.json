@@ -1,0 +1,55 @@
+{
+  "$note": "Colour and brand only. Everything else about the picture is the video agent's to invent from the creative brief. Run: npm run direction -- motion-demo --check",
+  "project": "motion-demo",
+  "authored": "2026-12-10",
+  "colour": {
+    "$why": "Colours chosen for a film about the night shift: a warm near-black background, warm paper primary for the words, and a single oxide red that is spent only when the film turns from the problem to the answer.",
+    "background": "#14100E",
+    "primary": "#F4EBE3",
+    "secondary": "#9C8377",
+    "accent": "#C02028",
+    "highlight": "#A65D17",
+    "shadow": "#0A0605",
+    "surface": "#221A16",
+    "contrast": "high — the film is about what is missing, so most of the frame is withheld; the primary is warm, never pure white",
+    "relationships": "the accent is spent once, at the turn, and never carries a large field; the primary never sits on the accent; the highlight is light, never type; the secondary only supports",
+    "brand": ["#FBF3EE", "#FFFFFF", "#2E0D08", "#7C5A50", "#C02028", "#8E1218", "#A65D17"],
+    "shifts": [
+      {
+        "at": "open",
+        "to": "#14100E",
+        "why": "the dark field is the world before the system answers"
+      },
+      {
+        "at": "turn",
+        "to": "#1E0B09",
+        "why": "when the enquiry becomes a decision, the ground warms a degree and red enters for the first time"
+      },
+      {
+        "at": "close",
+        "to": "#14100E",
+        "why": "the film returns to the dark, but it is now a watched dark, not an empty one"
+      }
+    ]
+  },
+  "brand": {
+    "logo": "the chamfered Alomato mark — belongs at the end of the film, never mid-frame as furniture",
+    "typography": {
+      "families": ["Plus Jakarta Sans", "Noto Sans Malayalam"],
+      "indicRule": "word or line animation only — never per character"
+    },
+    "boundaries": [
+      "no religious symbolism of any kind — the audience is Muslim",
+      "no people and no faces — the film never shows a person",
+      "no music — narration and event cues only",
+      "no blue or purple anywhere",
+      "the mark appears at the end, never as mid-frame furniture"
+    ]
+  },
+  "quality": "An exceptional result feels like five different films that share one night. Every scene could be paused on and would stand as a designed frame; no two consecutive scenes sit in the same place; the dark is doing the arguing, and the single moment of red lands exactly when the film stops describing the problem and starts answering it.",
+  "_briefEcho": {
+    "centralIdea": "The work is not lost to a better studio. It is lost to a room where the lights were off.",
+    "audience": "studio owners who answer their own enquiries",
+    "emotional": "unease"
+  }
+}

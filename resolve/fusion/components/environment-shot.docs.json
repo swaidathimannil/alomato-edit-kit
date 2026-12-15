@@ -1,0 +1,30 @@
+{
+ "id": "environment-shot",
+ "name": "Environment Shot",
+ "family": "footage",
+ "purpose": "The room, the street, the studio — a wide that tells the viewer where they are.",
+ "motion": "A 4.5% pull-back across the shot, so the space opens up rather than being stared at.",
+ "keyframes": false,
+ "tools": [
+  {
+   "name": "Footage",
+   "tool": "MediaIn"
+  },
+  {
+   "name": "Rule",
+   "tool": "RectangleMask"
+  },
+  {
+   "name": "Place",
+   "tool": "TextPlus"
+  }
+ ],
+ "inputs": {
+  "Place": {
+   "type": "text",
+   "default": ""
+  }
+ },
+ "docs": "Apply over an establishing shot (media required). Bind `Place` only when naming the location adds information the picture does not already give. Use it to open a sequence, to breathe between arguments, and to make the film feel like it happened somewhere.",
+ "setting": "environment-shot.setting"
+}

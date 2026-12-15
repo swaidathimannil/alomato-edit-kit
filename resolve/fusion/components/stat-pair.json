@@ -1,0 +1,86 @@
+{
+  "id": "stat-pair",
+  "name": "Stat Pair",
+  "family": "data",
+  "purpose": "Two numbers side by side, one of them the point.",
+  "blurb": "A comparison is a composition, not a sentence: two equal-weight numerals, a hairline between them, and the difference told in colour.",
+  "motion": "Resolves from small and dim to full size with an expo-out landing; the number appears to arrive.",
+  "keyframes": false,
+  "inputs": {
+    "A": {
+      "StyledText": "string"
+    },
+    "B": {
+      "StyledText": "string"
+    },
+    "Cap": {
+      "StyledText": "string"
+    }
+  },
+  "tools": [
+    {
+      "name": "A",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "13s",
+        "Size": 0.13,
+        "Font": "Inter",
+        "Style": "Bold",
+        "Red1": 0.11,
+        "Green1": 0.051,
+        "Blue1": 0.031,
+        "Center": {
+          "1": 0.32,
+          "2": 0.42
+        },
+        "HorizontalJustification": 0
+      }
+    },
+    {
+      "name": "B",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "8h",
+        "Size": 0.13,
+        "Font": "Inter",
+        "Style": "Bold",
+        "Red1": 0.753,
+        "Green1": 0.125,
+        "Blue1": 0.157,
+        "Center": {
+          "1": 0.68,
+          "2": 0.42
+        },
+        "HorizontalJustification": 0
+      }
+    },
+    {
+      "name": "Rule",
+      "tool": "RectangleMask",
+      "inputs": {
+        "Width": 0.0012,
+        "Height": 0.002
+      }
+    },
+    {
+      "name": "Cap",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "First reply vs. first reply while everyone else slept",
+        "Size": 0.026,
+        "Font": "Inter",
+        "Style": "Regular",
+        "Red1": 0.486,
+        "Green1": 0.353,
+        "Blue1": 0.314,
+        "Center": {
+          "1": 0.5,
+          "2": 0.58
+        }
+      }
+    }
+  ],
+  "docs": "Never colour both numbers; only the one that carries the argument.",
+  "version": 1,
+  "choreo": "count"
+}

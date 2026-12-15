@@ -1,0 +1,58 @@
+{
+  "project": "example",
+  "approved": null,
+  "candidates": [
+    {
+      "id": "h01",
+      "family": "specific-scenario",
+      "mechanism": "specific-number",
+      "spoken": "It's 11:47 at night. A customer just messaged three interior studios at once.",
+      "visual": "A phone in the dark: three unanswered threads, timestamps 11:46 and 11:47.",
+      "on_screen_text": "11:47 PM",
+      "audience_reaction": "recognition \u2014 'that was my Tuesday'",
+      "why_it_works": "A specific time and a specific number of competitors turns an abstract cost into a scene the viewer has lived themselves.",
+      "product_connection": "Opens onto who answered first, which is exactly what the system sells.",
+      "story_connection": "The film follows the one studio that answered in sixty seconds.",
+      "transition": "'Two of them are asleep.' \u2014 cut to the third studio's reply.",
+      "scores": {
+        "attention": 9,
+        "curiosity": 9,
+        "relevance": 9,
+        "specificity": 10,
+        "impact": 9,
+        "visual": 9,
+        "delivery": 9,
+        "product": 8,
+        "originality": 8
+      },
+      "rejections": {
+        "generic": false,
+        "interchangeable": false,
+        "no-curiosity": false,
+        "unsupported": false,
+        "unclear": false,
+        "no-visual": false,
+        "explains": false,
+        "self-intro": false,
+        "overpromise": false
+      },
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "the second line explains the stakes too early and lets the viewer off the hook",
+          "fix": "cut the explanation and let scene 2 carry it"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "without the visual, a listener may not picture three separate studios",
+          "fix": "show all three threads on screen in the first second"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "risks the stock 'person at a desk at night' frame",
+          "fix": "phone only; no face, no desk, no lamp"
+        }
+      }
+    }
+  ]
+}

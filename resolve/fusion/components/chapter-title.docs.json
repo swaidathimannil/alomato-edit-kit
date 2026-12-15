@@ -1,0 +1,32 @@
+{
+ "id": "chapter-title",
+ "name": "Chapter Mark",
+ "family": "typography",
+ "purpose": "A numbered chapter break — '01 / 03 The gap'.",
+ "motion": "A hard edge travels left-to-right and reveals the type behind it (expo-out, 22 frames).",
+ "keyframes": false,
+ "tools": [
+  {
+   "name": "Idx",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Title",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Bg",
+   "tool": "Background"
+  }
+ ],
+ "inputs": {
+  "Idx": {
+   "StyledText": "string"
+  },
+  "Title": {
+   "StyledText": "string"
+  }
+ },
+ "docs": "Maximum three per film. More than three chapters in a 45s film is a structure problem.",
+ "setting": "chapter-title.setting"
+}

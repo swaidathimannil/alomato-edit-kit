@@ -1,0 +1,130 @@
+/* shot — a real frame carrying the beat. Type sits in negative space, never on
+   the subject. The grade is per-shot; there is no global look. */
+
+.alo-c-shot { padding: 0; overflow: hidden; }
+
+.alo-c-shot__plate { position: absolute; inset: 0; will-change: transform, opacity; }
+.alo-c-shot__img { position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; display: block; }
+
+/* A shot with no picture is a plan error made visible — it must not quietly
+   become a gradient card and pass. */
+.alo-c-shot__noplate { position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(135deg, rgba(124,90,80,.10) 0 12px, transparent 12px 24px),
+    var(--alo-bg);
+  display: grid; place-items: center; }
+.alo-c-shot__noplate::after { content: "shot: media missing";
+  font: 600 22px/1 var(--alo-mono); color: var(--alo-brown-muted); letter-spacing: .04em; }
+
+/* Grade: shifts the picture toward a temperature without flattening it.
+   Note the discipline the brief sets: temperature separates the acts, and only
+   the beat about loss is allowed to lose its colour entirely. */
+.alo-c-shot__grade { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; }
+.alo-c-shot--warm .alo-c-shot__grade { background: linear-gradient(160deg, #ffd9b0 0%, #a8522f 100%); opacity: .20; }
+.alo-c-shot--cool .alo-c-shot__grade { background: linear-gradient(160deg, #bcd6ff 0%, #2c3f5a 100%); opacity: .18; }
+.alo-c-shot--neutral .alo-c-shot__grade { background: #e9e2d8; opacity: .10; }
+.alo-c-shot--mono .alo-c-shot__grade { background: #d8d2c8; opacity: .06; }
+/* A grade called "mono" that leaves colour on screen is a lie in the plan, so
+   it desaturates the plate itself. Slight contrast lift keeps it from going
+   flat grey once the colour is gone. */
+.alo-c-shot--mono .alo-c-shot__img { filter: saturate(0) contrast(1.08) brightness(0.96); }
+
+/* A frame chosen for its darkness still has to be readable. When the source is
+   underexposed, the grade lifts the mids instead of leaving the picture black —
+   darkness as atmosphere, not as a failed exposure. Applied by grade so the
+   decision stays with the art direction, not with a per-image patch. */
+.alo-c-shot--warm .alo-c-shot__img { filter: brightness(1.06) contrast(1.02); }
+.alo-c-shot--cool .alo-c-shot__img { filter: brightness(1.04) contrast(1.02); }
+
+/* Vignette: keeps the eye in frame. Never a heavy border. */
+.alo-c-shot__vig { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 42%, rgba(30,22,20,.42) 100%); }
+
+/* Type placement: a scrim only where the words are, so the picture stays open. */
+/* The text block is its own box: it must not inherit .alo-safe's full-bleed
+   padding, which would shrink the content area to zero beside an offset edge. */
+.alo-c-shot__safe { position: absolute; display: flex; flex-direction: column;
+  gap: 14px; z-index: 2;
+  /* Never more than a quarter of the frame, so the picture keeps its subject. */
+  max-height: 78%; }
+/* The block's width must come from ONE declaration. Setting left and right
+   together makes the element as wide as the frame minus two margins, and then
+   max-width clamps the box while the children keep wrapping at the clamped
+   width — which is how type ended up 241px past the safe line while the box
+   itself looked correct. Anchor one edge, cap the width, let it wrap inside. */
+.alo-c-shot__safe--left {
+  left: var(--alo-safe-x);
+  width: min(46ch, 46vw);
+  align-items: flex-start; text-align: left; }
+.alo-c-shot__safe--right {
+  right: var(--alo-safe-x);
+  width: min(46ch, 46vw);
+  align-items: flex-end; text-align: right; }
+.alo-c-shot__safe > * { max-width: 100%; }
+.alo-c-shot__safe--upper { top: max(var(--alo-safe-y), 12%); }
+.alo-c-shot__safe--middle { top: 50%; transform: translateY(-50%); }
+/* Anchored so the LAST line's descender lands on the safe line, not the block's
+   box edge. A three-line headline used to push itself 56px below the margin
+   because the box grew upward from a bottom offset while the type grew down. */
+.alo-c-shot__safe--lower {
+  bottom: max(var(--alo-safe-y), 12%);
+  max-height: calc(100% - var(--alo-safe-y) * 2); }
+
+.alo-c-shot__label { color: var(--alo-bg); opacity: .88; }
+.alo-c-shot__title { margin: 0; color: var(--alo-bg); }
+.alo-c-shot__sub { margin: 0; color: var(--alo-bg); opacity: .86; max-width: 34ch; }
+
+/* Light type on a bright photograph needs a scrim; dark type on a dark one the
+   same. Only the text block gets it. */
+/* Legibility: a soft directional scrim anchored to the text side. It must sit
+   ON the photograph and UNDER the type, so it is painted as a sibling with an
+   explicit stacking order — never as a negative-z pseudo element inside a
+   transformed flex container. */
+.alo-c-shot__scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(24,16,14,.78) 0%, rgba(24,16,14,.52) 36%,
+                    rgba(24,16,14,.10) 58%, transparent 74%); }
+.alo-c-shot__scrim--right {
+  background: linear-gradient(to left, rgba(24,16,14,.78) 0%, rgba(24,16,14,.52) 36%,
+                              rgba(24,16,14,.10) 58%, transparent 74%); }
+.alo-c-shot--middle .alo-c-shot__scrim {
+  background: radial-gradient(90% 130% at var(--alo-scrim-x, 22%) 50%,
+                              rgba(24,16,14,.74) 0%, rgba(24,16,14,.46) 42%, transparent 72%); }
+.alo-c-shot--light .alo-c-shot__safe,
+.alo-c-shot--light .alo-c-shot__title,
+.alo-c-shot--light .alo-c-shot__sub { color: var(--alo-bg); }
+.alo-c-shot--light .alo-c-shot__label { color: var(--alo-bg); opacity: .78; }
+
+/* Dark type is not a downgrade — on a bright wall it is the only readable
+   choice, and pretending otherwise produces white-on-white text. */
+.alo-c-shot--dark .alo-c-shot__title,
+.alo-c-shot--dark .alo-c-shot__sub,
+.alo-c-shot--dark .alo-c-shot__label { color: var(--alo-ink); }
+/* Dark type on a bright wall needs only a whisper of lift, not a wash. At 86%
+   the scrim erased the photograph entirely and the scene became a blank card
+   with words on it — the exact failure the shot card exists to prevent. */
+.alo-c-shot--dark .alo-c-shot__scrim { background:
+    linear-gradient(to right, rgba(251,243,238,.52) 0%, rgba(251,243,238,.28) 30%,
+                    transparent 58%); }
+.alo-c-shot--dark .alo-c-shot__scrim--right { background:
+    linear-gradient(to left, rgba(251,243,238,.52) 0%, rgba(251,243,238,.28) 30%,
+                    transparent 58%); }
+
+/* Distance changes the type scale, the way a lens change changes the frame. */
+/* A photograph needs smaller type than a blank canvas — but not timid type. The
+   headline still has to be the loudest thing in the frame; it is the picture
+   that decides how much room it gets, not the other way round.
+
+   Sized off the video type scale (--alo-t-h1 = 104px at 1920 wide) and capped
+   by viewport width so the same card holds on a 1080-wide vertical frame. */
+.alo-c-shot__title { font-size: min(calc(var(--alo-t-h1) * 0.92), 6.4vw);
+  line-height: 1.04; letter-spacing: -0.03em;
+  text-wrap: balance; max-width: 24ch; font-weight: 800; }
+.alo-c-shot--close  .alo-c-shot__title { font-size: min(var(--alo-t-h1), 7.2vw); }
+.alo-c-shot--detail .alo-c-shot__title { font-size: min(calc(var(--alo-t-h1) * 0.74), 5.2vw); }
+.alo-c-shot__sub { font-size: min(calc(var(--alo-t-body) * 0.84), 2.6vw);
+  line-height: 1.44; max-width: 30ch; opacity: .9; }
+
+/* Malayalam over a photograph needs a touch more weight to survive the texture. */
+.alo-c-shot .alo-indic { font-weight: 600; }

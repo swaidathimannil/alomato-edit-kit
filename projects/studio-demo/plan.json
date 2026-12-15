@@ -1,0 +1,144 @@
+{
+  "project": "studio-demo",
+  "title": "Where the lights were off",
+  "format": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration": 33,
+  "centralIdea": "The work is not lost to a better studio. It is lost to a room where the lights were off.",
+  "scenes": [
+    {
+      "id": "open",
+      "card": "shot",
+      "at": 0,
+      "family": "footage",
+      "data": {
+        "media": "assets/media/shot-01.jpg",
+        "label": "18:40 \u2014 the room after everyone leaves",
+        "title": "You finished the work.",
+        "distance": "wide",
+        "light": "daylight",
+        "grade": "warm",
+        "motion": "push",
+        "motionWhy": "a slow push inward, so the viewer enters the room rather than watches it",
+        "place": "lower",
+        "tone": "light",
+        "subject": {
+          "x": 0.66,
+          "y": 0.42
+        }
+      }
+    },
+    {
+      "id": "enquiry",
+      "card": "shot",
+      "at": 5,
+      "family": "footage",
+      "data": {
+        "media": "assets/media/shot-02.jpg",
+        "label": "23:47",
+        "title": "Somebody asked about a commission.",
+        "distance": "wide",
+        "light": "low",
+        "grade": "cool",
+        "motion": "hold",
+        "motionWhy": "the frame does not move because nobody is moving. Stillness is the point.",
+        "place": "lower",
+        "tone": "light",
+        "subject": {
+          "x": 0.36,
+          "y": 0.44
+        }
+      }
+    },
+    {
+      "id": "cost",
+      "card": "shot",
+      "at": 11,
+      "family": "footage",
+      "data": {
+        "media": "assets/media/shot-04.jpg",
+        "label": "that is the whole loss",
+        "title": "By morning, they had booked someone else.",
+        "distance": "medium",
+        "light": "shadow",
+        "grade": "mono",
+        "motion": "hold",
+        "motionWhy": "cut into silence and let the frame sit without motion \u2014 no movement can make this beat softer",
+        "place": "lower",
+        "tone": "dark",
+        "subject": {
+          "x": 0.5,
+          "y": 0.4
+        }
+      }
+    },
+    {
+      "id": "turn",
+      "card": "shot",
+      "at": 17,
+      "family": "footage",
+      "data": {
+        "media": "assets/media/shot-03.jpg",
+        "label": "the turn",
+        "title": "The message sat there for nine hours.",
+        "distance": "detail",
+        "light": "practical",
+        "grade": "warm",
+        "motion": "drift",
+        "motionWhy": "a small drift across the wall, the way your eye moves when you are reading something again",
+        "place": "lower",
+        "tone": "light",
+        "subject": {
+          "x": 0.58,
+          "y": 0.46
+        }
+      }
+    },
+    {
+      "id": "silence",
+      "card": "plate",
+      "at": 19,
+      "family": "typography",
+      "data": {
+        "kicker": "nobody was awake",
+        "line": "Not a better studio. A faster reply.",
+        "align": "centre"
+      }
+    },
+    {
+      "id": "close",
+      "card": "shot",
+      "at": 25,
+      "family": "footage",
+      "data": {
+        "media": "assets/media/shot-05.jpg",
+        "label": "Alomato",
+        "title": "The lights stay on.",
+        "sub": "The Lead Engine answers in the customer's language, asks what matters, and holds the slot \u2014 at 23:47, on its own.",
+        "distance": "close",
+        "light": "window",
+        "grade": "warm",
+        "motion": "push",
+        "motionWhy": "a slow push toward the window, the only bright thing in the last frame",
+        "place": "lower",
+        "tone": "dark",
+        "subject": {
+          "x": 0.5,
+          "y": 0.34
+        }
+      }
+    },
+    {
+      "id": "mark",
+      "card": "end-card",
+      "at": 29,
+      "family": "brand",
+      "data": {
+        "line": "The Lead Engine answers at 23:47, so the morning starts with the work.",
+        "handle": "alomato.com"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+/* Shared card styles. Every card imports its own card.css; the engine copies
+   the file into the render page. Keep card styles scoped under .alo-c-<name>. */
+
+/* ---- Common card furniture -------------------------------------------- */
+.alo-c-wrap { position: absolute; inset: 0; padding: var(--alo-safe-y) var(--alo-safe-x);
+  display: flex; flex-direction: column; }
+.alo-c-wrap--center { justify-content: center; }
+.alo-c-wrap--between { justify-content: space-between; }
+
+.alo-c-top { display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; margin-bottom: var(--alo-s5); }
+.alo-c-foot { margin-top: auto; }
+
+/* Small brand signature reused in the corner of most cards */
+.alo-c-sig { display: inline-flex; align-items: center; gap: 12px; }
+.alo-c-sig img { width: 34px; height: auto; }
+.alo-c-sig span { font-size: 20px; font-weight: 800; letter-spacing: -0.02em;
+  color: var(--alo-ink); opacity: 0.82; }
+.alo-c-sig--light span { color: var(--alo-bg); opacity: 0.9; }

@@ -1,0 +1,67 @@
+/* Typography-led scene. Four sizes, three tones, two alignments — enough range
+   that twenty scenes do not have to look like twenty of the same slide. */
+
+.alo-c-arttype { justify-content: center; }
+.alo-c-arttype__safe {
+  display: flex; flex-direction: column; justify-content: center;
+  gap: clamp(14px, 1.8vh, 30px); max-width: 78%;
+}
+body.fmt-vertical .alo-c-arttype__safe { max-width: 100%; }
+.alo-c-arttype--right .alo-c-arttype__safe { align-items: flex-end; text-align: right; margin-left: auto; }
+
+.alo-c-arttype__body { display: flex; flex-direction: column; gap: 0.06em; }
+
+/* ---- Sizes ------------------------------------------------------------- */
+.alo-size-display .alo-c-arttype__line {
+  font-size: clamp(72px, 9.4vh, 148px); font-weight: 800;
+  line-height: 0.98; letter-spacing: -0.038em;
+}
+body.fmt-vertical .alo-size-display .alo-c-arttype__line { font-size: 104px; }
+.alo-size-h1 .alo-c-arttype__line {
+  font-size: clamp(56px, 7vh, 108px); font-weight: 800;
+  line-height: 1.03; letter-spacing: -0.03em;
+}
+body.fmt-vertical .alo-size-h1 .alo-c-arttype__line { font-size: 78px; }
+.alo-size-h2 .alo-c-arttype__line {
+  font-size: clamp(40px, 4.9vh, 74px); font-weight: 700;
+  line-height: 1.12; letter-spacing: -0.024em;
+}
+
+.alo-c-arttype__line { margin: 0; max-width: 20ch; }
+body.fmt-vertical .alo-c-arttype__line { max-width: 16ch; }
+.alo-size-display .alo-c-arttype__line { max-width: 15ch; }
+body.fmt-vertical .alo-size-display .alo-c-arttype__line { max-width: 13ch; }
+
+/* Malayalam: the same sizes need more room between lines or the matras touch. */
+.alo-c-arttype__body.alo-indic .alo-c-arttype__line {
+  line-height: 1.34; letter-spacing: 0; max-width: 20ch;
+}
+body.fmt-vertical .alo-c-arttype__body.alo-indic .alo-c-arttype__line { max-width: 15ch; }
+
+.alo-c-arttype__kicker {
+  font-size: clamp(22px, 2.4vh, 32px); font-weight: 600; line-height: 1.4;
+  color: var(--alo-muted); max-width: 34ch; margin-top: 0.2em;
+}
+.alo-c-arttype--right .alo-c-arttype__kicker { margin-left: auto; }
+
+/* The structural rule: a vertical hairline in the left margin, not an underline
+   under the text (which would read as a link). */
+.alo-c-arttype__rule {
+  position: absolute; left: calc(var(--alo-safe-x) - 34px); top: 22%; bottom: 22%;
+  width: 3px; border-radius: 2px; background: var(--alo-grad-red); opacity: 0.5;
+}
+.alo-c-arttype--right .alo-c-arttype__rule { left: auto; right: calc(var(--alo-safe-x) - 34px); }
+body.fmt-vertical .alo-c-arttype__rule { top: 26%; bottom: 26%; }
+
+/* ---- Tones ------------------------------------------------------------- */
+.alo-c-arttype--surface { background: var(--alo-surface); }
+.alo-c-arttype--ink { background: var(--alo-ink); color: var(--alo-bg); }
+.alo-c-arttype--ink .alo-c-arttype__line { color: var(--alo-bg); }
+.alo-c-arttype--ink .alo-c-arttype__kicker { color: rgba(251, 243, 238, 0.68); }
+.alo-c-arttype--ink .alo-eyebrow { color: var(--alo-gold); }
+.alo-c-arttype--ink .alo-eyebrow::before { background: var(--alo-gold); }
+.alo-c-arttype--ink .alo-strong { color: var(--alo-gold); }
+.alo-c-arttype--ink .alo-c-arttype__rule { background: linear-gradient(to bottom, var(--alo-gold), var(--alo-red)); }
+.alo-c-arttype--ink .alo-grain { mix-blend-mode: screen; opacity: 0.1; }
+
+.alo-c-arttype--ink .alo-kinetic-mark { background: var(--alo-gold); opacity: 0.3; }

@@ -1,0 +1,125 @@
+{
+  "client": "Alomato",
+  "product": "The Lead Engine — an answering system for interior studios",
+  "audience": "Owner-designers of 5–40 person interior studios who answer their own enquiries on a phone, at night, after a day on site.",
+  "belief": "The enquiries you lose are not lost on price. They are lost in the hours nobody was awake.",
+  "objective": {
+    "emotional": "The quiet dread of a phone face-down on a workbench — recognition, not panic.",
+    "intellectual": "Understanding that response time, not salesmanship, is the variable that decides which studio wins the job."
+  },
+  "insight": "A studio owner never experiences the loss. The client simply books elsewhere, politely, and the studio only ever sees the silence afterwards — so the cost of slow reply stays invisible while it compounds.",
+  "centralIdea": "The work is not lost to a better studio. It is lost to a room where the lights were off.",
+  "tension": "Craft versus availability. The same hands that make the work beautiful are the hands that cannot answer at midnight — and the industry rewards whichever one replies first.",
+  "visualWorld": "A working studio after hours: bare boards, drying clay, a workbench, one window, one lamp. No showroom, no stock-photo glass office, no people. The camera behaves like someone who has stayed late and is looking around the room they know too well.",
+  "artDirection": {
+    "composition": "Off-centre, with the subject — a bench edge, a pot, a window — held in the right third and the frame's left third left open for type. Nothing centred except one deliberate moment of stillness.",
+    "material": "Wood, unfired clay, dust, painted board. Nothing glossy, nothing chrome, nothing invented.",
+    "negativeSpace": "Generous. The emptiness is the argument — an empty studio is the thing the film is about.",
+    "texture": "Grain left in. Slight vignette. No bloom, no glow, no lens flares."
+  },
+  "cinematography": {
+    "distances": [
+      "wide",
+      "medium",
+      "detail"
+    ],
+    "light": "window daylight for the establishing shot; practical lamp warmth for the turn; the coldest, dimmest frame reserved for the single beat about the unanswered message.",
+    "movement": "One push in the opening. One drift across the bench. Everything else holds. The film slows down as it realises what it is saying.",
+    "rule": "Never let the camera move to decorate. A move is only allowed when the viewer needs to be taken somewhere."
+  },
+  "palette": {
+    "hues": [
+      "warm ochre",
+      "unfired clay grey",
+      "deep brown",
+      "one red — used once"
+    ],
+    "discipline": "Red appears exactly once, on the one word that names the loss. Nowhere else.",
+    "forbidden": [
+      "blue-purple gradients",
+      "neon",
+      "pure white",
+      "pure black"
+    ]
+  },
+  "typography": "Type sits in the open third of the frame, never over the subject, at headline scale rather than caption scale. One weight. No italics for emphasis. The last line of the film is the only one allowed to be lonely in the middle of the frame.",
+  "motionLanguage": "Slow deceleration. Everything arrives and settles rather than snapping in. No bouncing, no elastic, no counters ticking up. The film's motion should feel like a held breath.",
+  "sound": {
+    "narration": "One voice, low, unhurried, close-miked. Speaking to one person across a bench, not to a room.",
+    "sfx": "Room tone, a door, a phone face-down on wood. Nothing else.",
+    "music": "None.",
+    "rule": "Silence is allowed and should be used once, at the turn."
+  },
+  "editingRhythm": "Long establishing hold, then shorter cuts as the argument tightens, then one long hold at the end that refuses to cut away. The film earns its final stillness by accelerating into it.",
+  "references": [
+    {
+      "work": "Nike 'Dream Crazy' — the cold open on a face before any product",
+      "principle": "Start on the audience, not the product."
+    },
+    {
+      "work": "Apple 'Underdogs' — the room as a character",
+      "principle": "Let a place carry the argument so the voice does not have to."
+    },
+    {
+      "work": "Zara home films — single-frame compositions held past comfort",
+      "principle": "Confidence is expressed by not cutting."
+    }
+  ],
+  "referencesNote": "Principles borrowed. No shot, sequence, frame or line is reproduced from any of them.",
+  "constraints": {
+    "noPeople": "No faces, no hands, no women, no children in frame. The studio is empty by design.",
+    "noMusic": true,
+    "noInventedFacts": "No statistics, no client names, no results are claimed anywhere in this film."
+  },
+  "concepts": [
+    {
+      "id": "empty-rooms",
+      "idea": "A studio at night, room by room, lit and unstaffed — and in each room the enquiry that arrived while nobody was there is still glowing.",
+      "scores": {
+        "originality": 4,
+        "effectiveness": 4,
+        "visualPotential": 4,
+        "audienceRelevance": 4,
+        "narrativeClarity": 4,
+        "motionPotential": 2,
+        "productRelevance": 3,
+        "platformFit": 4
+      },
+      "why_it_was_considered": "It carries the insight literally and needs almost no explanation.",
+      "why_it_lost": "It is carried by photographs, so the argument sits still. A lit room says 'night' but does not say 'the work was lost'; the film would be describing the problem, not demonstrating it."
+    },
+    {
+      "id": "thread",
+      "idea": "One thread of light runs from a phone to a desk and goes slack each hour nobody answers; when the system starts answering, the same thread stays taut through the night.",
+      "scores": {
+        "originality": 4,
+        "effectiveness": 4,
+        "visualPotential": 5,
+        "audienceRelevance": 3,
+        "narrativeClarity": 4,
+        "motionPotential": 5,
+        "productRelevance": 4,
+        "platformFit": 4
+      },
+      "why_it_was_considered": "It is pure motion, and slack-to-taut is a single continuous transformation — exactly the kind of argument only moving design can make.",
+      "why_it_lost": "It is one idea held for the whole runtime, and 'a thread of light' is a well-worn motion-graphics metaphor. The film would be elegant and slightly generic."
+    },
+    {
+      "id": "lost-then-organised",
+      "idea": "Enquiry elements arrive as scattered fragments, collide and overlap until the frame is saturated, then organise themselves into a working system — the same elements, re-arranged by the product.",
+      "scores": {
+        "originality": 4,
+        "effectiveness": 5,
+        "visualPotential": 5,
+        "audienceRelevance": 4,
+        "narrativeClarity": 4,
+        "motionPotential": 5,
+        "productRelevance": 5,
+        "platformFit": 4
+      },
+      "why_it_was_considered": "It is the only concept where the product does the arguing: chaos and order are the same material, so the transformation IS the claim.",
+      "why_it_won": "It needs no photograph, survives the no-people constraint without becoming abstract, and every beat after the first is a consequence of the beat before it rather than a new example."
+    }
+  ],
+  "chosenConcept": "lost-then-organised"
+}

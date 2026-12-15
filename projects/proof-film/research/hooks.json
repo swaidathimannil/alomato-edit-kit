@@ -1,0 +1,259 @@
+{
+  "project": "proof-film",
+  "candidates": [
+    {
+      "id": "h1",
+      "family": "specific-scenario",
+      "mechanism": "time-pressure",
+      "spoken": "Twenty-three forty-seven. Three studios get the same message — only one is awake to answer.",
+      "visual": "a single phone screen glowing on a dark desk, the only light in the room",
+      "on_screen_text": "23:47",
+      "audience_reaction": "recognition — that is my desk, that is my phone",
+      "why_it_works": "a real clock time and a real situation interrupt the scroll because the viewer has lived the exact minute it names",
+      "product_connection": "opens onto the reply system that is awake when the studio is not",
+      "story_connection": "the film then shows the eight hours between that message and the answer",
+      "transition": "cut to the timeline of the night",
+      "scores": {
+        "attention": 9,
+        "curiosity": 9,
+        "relevance": 9,
+        "specificity": 9,
+        "impact": 9,
+        "visual": 9,
+        "delivery": 9,
+        "product": 9,
+        "originality": 9
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "the clock alone could read as a generic night shot",
+          "fix": "keep the three-studio line on screen so the number has company"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "may assume the viewer knows three studios is normal",
+          "fix": "the thread visual shows the other two replies waiting"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "risk of a stock 'person at a desk' frame",
+          "fix": "phone only, no hands, no faces — the empty room is the point"
+        }
+      }
+    },
+    {
+      "id": "h2",
+      "family": "hidden-consequence",
+      "mechanism": "loss-aversion",
+      "spoken": "The client booked someone else at breakfast. Nobody told you why.",
+      "visual": "a polite one-line reply landing on a phone face-down on a table",
+      "on_screen_text": "we've gone with someone else",
+      "audience_reaction": "discomfort — the sentence they have received before",
+      "why_it_works": "it names the polite rejection the owner has actually read, and withholds the reason, which only the film can supply",
+      "product_connection": "the system exists so the reason is never silent again",
+      "story_connection": "the film rewinds the night that produced that sentence",
+      "transition": "hard cut back to twenty-three forty-seven",
+      "scores": {
+        "attention": 9,
+        "curiosity": 9,
+        "relevance": 9,
+        "specificity": 9,
+        "impact": 9,
+        "visual": 8,
+        "delivery": 9,
+        "product": 8,
+        "originality": 8
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "the line is quiet, so the first frame must carry the interruption",
+          "fix": "open on the sentence itself, typed, then stop"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "could sting too early for some viewers",
+          "fix": "hold the blame until the second scene — nobody is at fault yet"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "risk of reading as a complaint rather than a setup",
+          "fix": "pair it with the empty-desk picture so the silence is the subject"
+        }
+      }
+    },
+    {
+      "id": "h3",
+      "family": "contradiction",
+      "mechanism": "contradiction-of-belief",
+      "spoken": "You reply faster than anyone in town. You still lose the job.",
+      "visual": "a seen-receipt ticking on one side of the screen while the other side stays dark",
+      "on_screen_text": "seen · no reply",
+      "audience_reaction": "defensiveness, then curiosity — how can both be true",
+      "why_it_works": "it attacks the belief that effort equals speed, which is exactly the wrong belief the film has to overturn",
+      "product_connection": "the answer is that speed at midnight cannot come from effort",
+      "story_connection": "the film then shows the hours in which effort is asleep",
+      "transition": "cut to the empty hours on the rail",
+      "scores": {
+        "attention": 9,
+        "curiosity": 9,
+        "relevance": 9,
+        "specificity": 8,
+        "impact": 9,
+        "visual": 8,
+        "delivery": 9,
+        "product": 8,
+        "originality": 9
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "the contradiction lands harder with a number attached",
+          "fix": "the seen-receipt time carries the number visually"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "some will read it as an accusation",
+          "fix": "tone the voice warm, not smug"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "the claim needs evidence within four seconds",
+          "fix": "the timeline scene is the evidence — keep the cut tight"
+        }
+      }
+    },
+    {
+      "id": "h4",
+      "family": "relatable-situation",
+      "mechanism": "recognition",
+      "spoken": "Three unread threads. A full kettle. Morning, and the phone hasn't rung once.",
+      "visual": "kettle steam crossing a dark kitchen window, phone dark on the counter",
+      "on_screen_text": "07:12",
+      "audience_reaction": "this is my morning, described back to me",
+      "why_it_works": "concrete domestic objects do the recognising work before any claim is made, so the viewer lowers their guard",
+      "product_connection": "the unanswered threads are the product's reason to exist",
+      "story_connection": "the film follows those threads back into the night they arrived",
+      "transition": "match-cut from the dark phone to the lit one",
+      "scores": {
+        "attention": 8,
+        "curiosity": 9,
+        "relevance": 9,
+        "specificity": 9,
+        "impact": 8,
+        "visual": 9,
+        "delivery": 9,
+        "product": 8,
+        "originality": 8
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "a quiet opening needs one sharp visual event",
+          "fix": "the kettle steam crossing the window is that event"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "the phone hasn't rung could be misread as no interest",
+          "fix": "show the unread threads — the demand is there, the answer is not"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "risk of lifestyle-film drift",
+          "fix": "keep every object doing argument work, none of it decorative"
+        }
+      }
+    },
+    {
+      "id": "h5",
+      "family": "counterintuitive",
+      "mechanism": "contradiction-of-belief",
+      "spoken": "Whoever answers first does not win. Whoever answers at midnight does.",
+      "visual": "two clocks side by side, one hands-still, one red and advancing",
+      "on_screen_text": "first ≠ wins",
+      "audience_reaction": "a small argument starts in their head",
+      "why_it_works": "it splits the viewer's belief in half — first reply versus right hour — and only one half survives the film",
+      "product_connection": "the system answers at midnight, which is the half that wins",
+      "story_connection": "the film then proves which clock the client was watching",
+      "transition": "cut to the glowing phone at twenty-three forty-seven",
+      "scores": {
+        "attention": 9,
+        "curiosity": 9,
+        "relevance": 8,
+        "specificity": 8,
+        "impact": 9,
+        "visual": 8,
+        "delivery": 9,
+        "product": 8,
+        "originality": 9
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "the paired structure must be visible, not just said",
+          "fix": "two clocks, one still, one moving — the picture carries the split"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "midnight may feel exaggerated at first hearing",
+          "fix": "the clock time on screen keeps it literal"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "the line risks aphorism without evidence",
+          "fix": "land it on the eight-hour gap scene, which is the proof"
+        }
+      }
+    },
+    {
+      "id": "h6",
+      "family": "open-loop",
+      "mechanism": "withheld-information",
+      "spoken": "One enquiry arrived while the lights were off. What it was worth, you will never know.",
+      "visual": "a message notification blooming in total darkness, then nothing",
+      "on_screen_text": "new message · 02:14",
+      "audience_reaction": "they need the number the film is withholding",
+      "why_it_works": "it opens a loop about value and closes the door on it, and the only way through is watching the night play out",
+      "product_connection": "the system's job is to make sure the worth is never lost in the dark",
+      "story_connection": "the film follows that one message through the hours until it is answered",
+      "transition": "cut to the rail where the eight hours get drawn",
+      "scores": {
+        "attention": 9,
+        "curiosity": 10,
+        "relevance": 9,
+        "specificity": 9,
+        "impact": 9,
+        "visual": 8,
+        "delivery": 8,
+        "product": 8,
+        "originality": 8
+      },
+      "rejections": {},
+      "review": {
+        "attention": {
+          "verdict": "keep",
+          "weakness": "the withheld worth needs a visual stand-in",
+          "fix": "the notification bloom in darkness is that stand-in"
+        },
+        "audience": {
+          "verdict": "keep",
+          "weakness": "never know could read as fatalistic",
+          "fix": "the film answers it — the loop closes at the end"
+        },
+        "director": {
+          "verdict": "revise",
+          "weakness": "darkness must be a decision, not a default",
+          "fix": "only the first and last scenes hold the dark; the middle is paper"
+        }
+      }
+    }
+  ],
+  "approved": "h1",
+  "approved_at": "2026-12-15T11:52:49.770Z"
+}

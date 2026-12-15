@@ -1,0 +1,73 @@
+-- ===========================================================================
+-- Alomato component: Quote (quote-card)
+-- A held sentence with room around it. The breath between two dense ideas.
+--
+-- GENERATED FILE — do not edit by hand.
+-- Source of truth: resolve/fusion/components/quote-card.json
+-- Rebuild:        python3 resolve/lib/build_components.py
+--
+-- Motion: A radial mask opens first and light arrives before the subject; the subject fades in behind it.
+-- ===========================================================================
+Inputs = {
+    Q_StyledText = { Value = "“The project was decided in the eight minutes nobody was awake.”" },
+    Q_Size = { Value = 0.052 },
+    Q_Font = { Value = "Inter" },
+    Q_Style = { Value = "Regular" },
+    Q_Red1 = { Value = 0.18 },
+    Q_Green1 = { Value = 0.051 },
+    Q_Blue1 = { Value = 0.031 },
+    Q_Center = { Value = { ["1"] = 0.5, ["2"] = 0.46 } },
+    Q_HorizontalJustification = { Value = 0 },
+    Rule_Width = { Value = 0.0015 },
+    Rule_Height = { Value = 0.0006 },
+    Bg_TopLeftRed = { Value = 0.11 },
+    Bg_TopLeftGreen = { Value = 0.051 },
+    Bg_TopLeftBlue = { Value = 0.031 },
+}
+
+Tools = ordered() {
+    Q = TextPlus {
+        ID = "Q",
+        NameSet = true,
+        Pos = { -6, 2 },
+        Inputs = {
+            StyledText = Input { Value = "“The project was decided in the eight minutes nobody was awake.”", Expression = "" },
+            Size = Input { Value = 0.052 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Regular" },
+            Red1 = Input { Value = 0.18 },
+            Green1 = Input { Value = 0.051 },
+            Blue1 = Input { Value = 0.031 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.46 } },
+            HorizontalJustification = Input { Value = 0 },
+            MaskOpacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28))) - 2*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28))))" },
+            Width = Input { Value = 0.06, Expression = "((3*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28))) - 2*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28)))) * 1.2) + 0.001" },
+            Height = Input { Value = 0.0018, Expression = "((3*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28))) - 2*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28)))) * 1.2) + 0.001" },
+        },
+    },
+    Rule = RectangleMask {
+        ID = "Rule",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -4, 2 },
+        Inputs = {
+            Width = Input { Value = 0.0015 },
+            Height = Input { Value = 0.0006 },
+            MaskOpacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28))) - 2*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28))))" },
+        },
+    },
+    Bg = Background {
+        ID = "Bg",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -2, 2 },
+        Inputs = {
+            TopLeftRed = Input { Value = 0.11 },
+            TopLeftGreen = Input { Value = 0.051 },
+            TopLeftBlue = Input { Value = 0.031 },
+            MaskOpacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28))) - 2*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28))))" },
+            Width = Input { Value = 0.06, Expression = "((3*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28))) - 2*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28)))) * 1.2) + 0.001" },
+            Height = Input { Value = 0.0018, Expression = "((3*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28))) - 2*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28)))) * 1.2) + 0.001" },
+        },
+    },
+}

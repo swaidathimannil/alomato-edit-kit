@@ -1,0 +1,94 @@
+{
+  "id": "processing-flow",
+  "name": "Processing Flow",
+  "family": "diagram",
+  "purpose": "Three to five steps with a travelling highlight — cause and effect made legible.",
+  "blurb": "A horizontal spine with labelled stations. The highlight travels left to right, so the viewer reads it as a process rather than a list.",
+  "motion": "Structure is drawn: rules extend and connectors travel, each tool on the shared 6-frame stagger.",
+  "keyframes": false,
+  "inputs": {
+    "Step1": {
+      "StyledText": "string"
+    },
+    "Step2": {
+      "StyledText": "string"
+    },
+    "Step3": {
+      "StyledText": "string"
+    }
+  },
+  "tools": [
+    {
+      "name": "Step1",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "Capture",
+        "Size": 0.034,
+        "Font": "Inter",
+        "Style": "Semibold",
+        "Red1": 0.11,
+        "Green1": 0.051,
+        "Blue1": 0.031,
+        "Center": {
+          "1": 0.22,
+          "2": 0.4
+        }
+      }
+    },
+    {
+      "name": "Step2",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "Qualify",
+        "Size": 0.034,
+        "Font": "Inter",
+        "Style": "Semibold",
+        "Red1": 0.11,
+        "Green1": 0.051,
+        "Blue1": 0.031,
+        "Center": {
+          "1": 0.5,
+          "2": 0.4
+        }
+      }
+    },
+    {
+      "name": "Step3",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "Book",
+        "Size": 0.034,
+        "Font": "Inter",
+        "Style": "Semibold",
+        "Red1": 0.11,
+        "Green1": 0.051,
+        "Blue1": 0.031,
+        "Center": {
+          "1": 0.78,
+          "2": 0.4
+        }
+      }
+    },
+    {
+      "name": "Track",
+      "tool": "Background",
+      "inputs": {
+        "TopLeftRed": 0.753,
+        "TopLeftGreen": 0.125,
+        "TopLeftBlue": 0.157
+      }
+    },
+    {
+      "name": "Bg",
+      "tool": "Background",
+      "inputs": {
+        "TopLeftRed": 0.984,
+        "TopLeftGreen": 0.953,
+        "TopLeftBlue": 0.933
+      }
+    }
+  ],
+  "docs": "Three steps is the readable maximum at phone size. Four or more belongs in an interface component with a list, not a diagram.",
+  "version": 1,
+  "choreo": "draw-on"
+}

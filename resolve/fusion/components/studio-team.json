@@ -1,0 +1,81 @@
+{
+  "id": "studio-team",
+  "name": "Studio Team",
+  "family": "human",
+  "purpose": "A team implied at a table — for 'the people who do this work'.",
+  "blurb": "Three figures at a table, warm light. Reads as a working studio without pretending to be a photograph of one.",
+  "motion": "Counter-directional parallax: layers move at different rates so depth is visible.",
+  "keyframes": false,
+  "inputs": {},
+  "tools": [
+    {
+      "name": "Table",
+      "tool": "RectangleMask",
+      "inputs": {
+        "Width": 0.9,
+        "Height": 0.18,
+        "Soft Edge": 0.02,
+        "Center": {
+          "1": 0.5,
+          "2": 0.72
+        }
+      }
+    },
+    {
+      "name": "Figure1",
+      "tool": "EllipseMask",
+      "inputs": {
+        "Width": 0.1,
+        "Height": 0.2,
+        "Soft Edge": 0.01,
+        "Center": {
+          "1": 0.3,
+          "2": 0.5
+        }
+      }
+    },
+    {
+      "name": "Figure2",
+      "tool": "EllipseMask",
+      "inputs": {
+        "Width": 0.1,
+        "Height": 0.2,
+        "Soft Edge": 0.01,
+        "Center": {
+          "1": 0.5,
+          "2": 0.48
+        }
+      }
+    },
+    {
+      "name": "Figure3",
+      "tool": "EllipseMask",
+      "inputs": {
+        "Width": 0.1,
+        "Height": 0.2,
+        "Soft Edge": 0.01,
+        "Center": {
+          "1": 0.7,
+          "2": 0.5
+        }
+      }
+    },
+    {
+      "name": "Bg",
+      "tool": "Background",
+      "inputs": {
+        "TopLeftRed": 0.984,
+        "TopLeftGreen": 0.953,
+        "TopLeftBlue": 0.933,
+        "BottomLeftRed": 0.945,
+        "BottomLeftGreen": 0.906,
+        "BottomLeftBlue": 0.878
+      }
+    }
+  ],
+  "docs": "DO NOT USE in Alomato films. This component depicts a person, and studio direction forbids any person on screen. It is retained for other projects only. For the same beat use the trace of a person: environment-shot on the room they left, cinematic-shot on the desk still lit, device-shot on the phone face-up.",
+  "version": 1,
+  "choreo": "drift",
+  "brandPolicy": "not-usable",
+  "brandPolicyNote": "No people appear on screen in this brand."
+}

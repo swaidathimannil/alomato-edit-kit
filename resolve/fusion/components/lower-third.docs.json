@@ -1,0 +1,32 @@
+{
+ "id": "lower-third",
+ "name": "Lower Third",
+ "family": "typography",
+ "purpose": "Name / role identification for a speaker or a source.",
+ "motion": "Arrives 10% large and settles to size while opacity smoothsteps in — a held breath, not a slide.",
+ "keyframes": false,
+ "tools": [
+  {
+   "name": "Name",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Role",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Bar",
+   "tool": "Background"
+  }
+ ],
+ "inputs": {
+  "Name": {
+   "StyledText": "string"
+  },
+  "Role": {
+   "StyledText": "string"
+  }
+ },
+ "docs": "Keep role to ≤40 characters. Place in the lower third but above the caption band.",
+ "setting": "lower-third.setting"
+}

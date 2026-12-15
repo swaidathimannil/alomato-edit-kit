@@ -1,0 +1,91 @@
+{
+  "$note": "The reference project's brief. Written after the film existed, to record the decisions it was actually built on — not to retrofit a story. Where the film and the brief disagree, the film is wrong.",
+  "client": "Alomato",
+  "product": "an AI lead engine: capture, qualification, booking and follow-up for service businesses",
+  "audience": "owners of 5-40 person service businesses who answer their own WhatsApp enquiries and have no front desk at night",
+  "belief": "the loss is invisible, so it compounds; a system that answers closes it",
+  "objective": {
+    "emotional": "quiet dread at the size of what is not being seen",
+    "intellectual": "enquiry handling is a system problem, not an effort problem"
+  },
+  "audiencePsychology": {
+    "attentionTrigger": "a specific late hour, a specific number of competing studios, and the fact that one of them answered — the viewer's own Tuesday, stated as a scene",
+    "wrongBelief": "that the better portfolio wins the job. It protects their pride in their craft, and it is usually false: the first serious reply wins the meeting."
+  },
+  "insight": "The owner never experiences the loss. The client books elsewhere politely; the studio sees only silence, so the cost compounds without ever producing an invoice.",
+  "centralIdea": "The work is not lost to a better studio. It is lost to a room where the lights were off.",
+  "hook": "It is 11:47 at night, and a customer has just messaged three studios at once.",
+  "hookIdea": "the work is not lost to a better studio but to a room where the lights were off",
+  "tension": "craft versus availability — the same hands that make the work cannot answer at midnight",
+  "visualWorld": "a dark field with one warm light source; forms made of light that behave like material. No rooms, no props, no people: the world is the system itself.",
+  "artDirection": "negative space as the subject; the frame is mostly empty and the emptiness is the argument",
+  "cinematography": "no camera; the frame is the composition, with one moving form and light always off-axis",
+  "palette": "ochre, clay grey, near-black, one red used once at the turn",
+  "typography": "type arrives as part of the structure and is placed by the composition, never floated over it",
+  "motionLanguage": "everything settles; nothing slides. Forms travel, transform and come to rest with weight.",
+  "sound": "no music. Cues only where something in the frame happens — a form closing, a threshold crossing, a UI committing.",
+  "editingRhythm": "hold, accelerate, then refuse to cut away at the moment the system resolves",
+  "concepts": [
+    {
+      "id": "empty-rooms",
+      "idea": "empty studio rooms, each still lit, each holding the one enquiry that arrived while nobody was there",
+      "scores": {
+        "originality": 4,
+        "effectiveness": 4,
+        "visualPotential": 3,
+        "audienceRelevance": 4,
+        "narrativeClarity": 4,
+        "motionPotential": 1,
+        "productRelevance": 2,
+        "platformFit": 4
+      },
+      "why_it_was_considered": "states the insight directly",
+      "why_it_lost": "photograph-led, so the argument sits still; a lit room says night, not loss"
+    },
+    {
+      "id": "thread",
+      "idea": "one thread of light runs from a phone to a desk and goes slack every hour nobody answers",
+      "scores": {
+        "originality": 4,
+        "effectiveness": 4,
+        "visualPotential": 5,
+        "audienceRelevance": 3,
+        "narrativeClarity": 3,
+        "motionPotential": 5,
+        "productRelevance": 3,
+        "platformFit": 4
+      },
+      "why_it_was_considered": "pure motion; slack-to-taut is one continuous transformation",
+      "why_it_lost": "one idea held for the whole runtime, and a well-worn motion metaphor"
+    },
+    {
+      "id": "system-resolve",
+      "idea": "enquiry elements arrive as fragments, collide and overlap until the frame saturates, then organise into a working system",
+      "scores": {
+        "originality": 4,
+        "effectiveness": 5,
+        "visualPotential": 5,
+        "audienceRelevance": 4,
+        "narrativeClarity": 5,
+        "motionPotential": 5,
+        "productRelevance": 5,
+        "platformFit": 5
+      },
+      "why_it_was_considered": "the product does the arguing: chaos and order are the same material",
+      "why_it_won": "needs no photograph, survives the no-people constraint, and every beat is caused by the one before it"
+    }
+  ],
+  "chosenConcept": "system-resolve",
+  "references": [
+    {
+      "work": "Apple product films",
+      "principle": "one object, one continuous move, nothing else on screen until the object has made its point",
+      "notTaken": "the hero reveal and the black stage"
+    },
+    {
+      "work": "Google product explainers",
+      "principle": "the UI is the argument, and every state change is legible without narration",
+      "notTaken": "the brand palette and illustrated character style"
+    }
+  ]
+}

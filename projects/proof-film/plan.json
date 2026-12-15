@@ -1,0 +1,60 @@
+{
+  "project": "proof-film",
+  "title": "The eight-hour gap",
+  "format": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration": 16.0,
+  "audio": null,
+  "captions": {
+    "enabled": false
+  },
+  "notes": "Four scenes, four authored sources. Each picture argues its own line; nothing is chosen from a catalogue. No photograph, no footage, no music.",
+  "direction": "direction.json",
+  "scenes": [
+    {
+      "id": "open",
+      "source": "scenes/open.js",
+      "at": 0,
+      "transition": "cut",
+      "data": {
+        "idea": "one phone, still lit, in a studio where nobody is watching",
+        "kicker": "23:47",
+        "headline": "Three studios. One is awake."
+      }
+    },
+    {
+      "id": "gap",
+      "source": "scenes/gap.js",
+      "at": 3.5,
+      "transition": "cut",
+      "data": {
+        "idea": "the eight hours drawn as physical distance the eye crosses",
+        "headline": "The gap nobody sees"
+      }
+    },
+    {
+      "id": "cost",
+      "source": "scenes/cost.js",
+      "at": 8,
+      "transition": "cut",
+      "data": {
+        "headline": "Silence compounds",
+        "thread": "three messages: two seen and cooled, one never answered"
+      }
+    },
+    {
+      "id": "close",
+      "source": "scenes/close.js",
+      "at": 12,
+      "transition": "cut",
+      "data": {
+        "headline": "The work does not wait until morning.",
+        "sub": "alomato.auto@gmail.com",
+        "reply": "Replied 7:12 AM \\u2014 yes, come by at ten. Plans attached."
+      }
+    }
+  ],
+  "marketing": false
+}

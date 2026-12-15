@@ -1,0 +1,130 @@
+-- ===========================================================================
+-- Alomato component: AI Agent Core (ai-agent-core)
+-- An agent shown as a ring of orbiting nodes with one core — processing, not magic.
+--
+-- GENERATED FILE — do not edit by hand.
+-- Source of truth: resolve/fusion/components/ai-agent-core.json
+-- Rebuild:        python3 resolve/lib/build_components.py
+--
+-- Motion: A radial mask opens first and light arrives before the subject; the subject fades in behind it.
+-- ===========================================================================
+Inputs = {
+    Core_Width = { Value = 0.18 },
+    Core_Height = { Value = 0.18 },
+    Core_Soft Edge = { Value = 0.02 },
+    Core_Center = { Value = { ["1"] = 0.5, ["2"] = 0.48 } },
+    CoreFill_TopLeftRed = { Value = 0.753 },
+    CoreFill_TopLeftGreen = { Value = 0.125 },
+    CoreFill_TopLeftBlue = { Value = 0.157 },
+    Ring1_Width = { Value = 0.42 },
+    Ring1_Height = { Value = 0.42 },
+    Ring1_Soft Edge = { Value = 0.006 },
+    Ring1_Center = { Value = { ["1"] = 0.5, ["2"] = 0.48 } },
+    Ring1_Border Width = { Value = 0.002 },
+    Ring2_Width = { Value = 0.62 },
+    Ring2_Height = { Value = 0.62 },
+    Ring2_Soft Edge = { Value = 0.006 },
+    Ring2_Center = { Value = { ["1"] = 0.5, ["2"] = 0.48 } },
+    Ring2_Border Width = { Value = 0.0015 },
+    Bg_TopLeftRed = { Value = 0.11 },
+    Bg_TopLeftGreen = { Value = 0.051 },
+    Bg_TopLeftBlue = { Value = 0.031 },
+    Label_StyledText = { Value = "Enquiry engine" },
+    Label_Size = { Value = 0.03 },
+    Label_Font = { Value = "Inter" },
+    Label_Style = { Value = "Medium" },
+    Label_Red1 = { Value = 0.984 },
+    Label_Green1 = { Value = 0.953 },
+    Label_Blue1 = { Value = 0.933 },
+    Label_Center = { Value = { ["1"] = 0.5, ["2"] = 0.72 } },
+}
+
+Tools = ordered() {
+    Core = EllipseMask {
+        ID = "Core",
+        NameSet = true,
+        Pos = { -6, 2 },
+        Inputs = {
+            Width = Input { Value = 0.18 },
+            Height = Input { Value = 0.18 },
+            Soft Edge = Input { Value = 0.02 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.48 } },
+            MaskOpacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28))) - 2*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28)))*(min(1, max(0, (time - 0) / 28))))" },
+        },
+    },
+    CoreFill = Background {
+        ID = "CoreFill",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -4, 2 },
+        Inputs = {
+            TopLeftRed = Input { Value = 0.753 },
+            TopLeftGreen = Input { Value = 0.125 },
+            TopLeftBlue = Input { Value = 0.157 },
+            MaskOpacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28))) - 2*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28))))" },
+            Width = Input { Value = 0.06, Expression = "((3*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28))) - 2*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28)))) * 1.2) + 0.001" },
+            Height = Input { Value = 0.0018, Expression = "((3*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28))) - 2*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28)))*(min(1, max(0, (time - 6) / 28)))) * 1.2) + 0.001" },
+        },
+    },
+    Ring1 = EllipseMask {
+        ID = "Ring1",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -2, 2 },
+        Inputs = {
+            Width = Input { Value = 0.42 },
+            Height = Input { Value = 0.42 },
+            Soft Edge = Input { Value = 0.006 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.48 } },
+            Border Width = Input { Value = 0.002 },
+            MaskOpacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28))) - 2*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28)))*(min(1, max(0, (time - 12) / 28))))" },
+        },
+    },
+    Ring2 = EllipseMask {
+        ID = "Ring2",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { 0, 2 },
+        Inputs = {
+            Width = Input { Value = 0.62 },
+            Height = Input { Value = 0.62 },
+            Soft Edge = Input { Value = 0.006 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.48 } },
+            Border Width = Input { Value = 0.0015 },
+            MaskOpacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 18) / 28)))*(min(1, max(0, (time - 18) / 28))) - 2*(min(1, max(0, (time - 18) / 28)))*(min(1, max(0, (time - 18) / 28)))*(min(1, max(0, (time - 18) / 28))))" },
+        },
+    },
+    Bg = Background {
+        ID = "Bg",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -6, 1 },
+        Inputs = {
+            TopLeftRed = Input { Value = 0.11 },
+            TopLeftGreen = Input { Value = 0.051 },
+            TopLeftBlue = Input { Value = 0.031 },
+            MaskOpacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 24) / 28)))*(min(1, max(0, (time - 24) / 28))) - 2*(min(1, max(0, (time - 24) / 28)))*(min(1, max(0, (time - 24) / 28)))*(min(1, max(0, (time - 24) / 28))))" },
+            Width = Input { Value = 0.06, Expression = "((3*(min(1, max(0, (time - 24) / 28)))*(min(1, max(0, (time - 24) / 28))) - 2*(min(1, max(0, (time - 24) / 28)))*(min(1, max(0, (time - 24) / 28)))*(min(1, max(0, (time - 24) / 28)))) * 1.2) + 0.001" },
+            Height = Input { Value = 0.0018, Expression = "((3*(min(1, max(0, (time - 24) / 28)))*(min(1, max(0, (time - 24) / 28))) - 2*(min(1, max(0, (time - 24) / 28)))*(min(1, max(0, (time - 24) / 28)))*(min(1, max(0, (time - 24) / 28)))) * 1.2) + 0.001" },
+        },
+    },
+    Label = TextPlus {
+        ID = "Label",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -4, 1 },
+        Inputs = {
+            StyledText = Input { Value = "Enquiry engine", Expression = "" },
+            Size = Input { Value = 0.03 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Medium" },
+            Red1 = Input { Value = 0.984 },
+            Green1 = Input { Value = 0.953 },
+            Blue1 = Input { Value = 0.933 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.72 } },
+            MaskOpacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 30) / 28)))*(min(1, max(0, (time - 30) / 28))) - 2*(min(1, max(0, (time - 30) / 28)))*(min(1, max(0, (time - 30) / 28)))*(min(1, max(0, (time - 30) / 28))))" },
+            Width = Input { Value = 0.06, Expression = "((3*(min(1, max(0, (time - 30) / 28)))*(min(1, max(0, (time - 30) / 28))) - 2*(min(1, max(0, (time - 30) / 28)))*(min(1, max(0, (time - 30) / 28)))*(min(1, max(0, (time - 30) / 28)))) * 1.2) + 0.001" },
+            Height = Input { Value = 0.0018, Expression = "((3*(min(1, max(0, (time - 30) / 28)))*(min(1, max(0, (time - 30) / 28))) - 2*(min(1, max(0, (time - 30) / 28)))*(min(1, max(0, (time - 30) / 28)))*(min(1, max(0, (time - 30) / 28)))) * 1.2) + 0.001" },
+        },
+    },
+}

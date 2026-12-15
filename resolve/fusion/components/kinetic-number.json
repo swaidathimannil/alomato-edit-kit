@@ -1,0 +1,68 @@
+{
+  "id": "kinetic-number",
+  "name": "Kinetic Number",
+  "family": "typography",
+  "purpose": "One large number that counts up or lands hard. Use for proof, cost, time.",
+  "blurb": "A single red numeral owns the frame; the caption is deliberately tiny so the number is the story. Count-up is a scale-pop expression, not a tween.",
+  "motion": "Resolves from small and dim to full size with an expo-out landing; the number appears to arrive.",
+  "keyframes": false,
+  "inputs": {
+    "Num": {
+      "StyledText": "string — the number, formatted",
+      "Size": "number"
+    },
+    "Cap": {
+      "StyledText": "string — what the number means"
+    }
+  },
+  "tools": [
+    {
+      "name": "Num",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "0",
+        "Size": 0.26,
+        "Font": "Inter",
+        "Style": "Bold",
+        "Red1": 0.753,
+        "Green1": 0.125,
+        "Blue1": 0.157,
+        "Center": {
+          "1": 0.5,
+          "2": 0.44
+        },
+        "HorizontalJustification": 0
+      }
+    },
+    {
+      "name": "Cap",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "replies by 11:47PM",
+        "Size": 0.03,
+        "Font": "Inter",
+        "Style": "Regular",
+        "Red1": 0.486,
+        "Green1": 0.353,
+        "Blue1": 0.314,
+        "Center": {
+          "1": 0.5,
+          "2": 0.55
+        },
+        "HorizontalJustification": 0
+      }
+    },
+    {
+      "name": "Bg",
+      "tool": "Background",
+      "inputs": {
+        "TopLeftRed": 0.984,
+        "TopLeftGreen": 0.953,
+        "TopLeftBlue": 0.933
+      }
+    }
+  ],
+  "docs": "Set Num.StyledText to the *formatted* number ('60s', '0', '₹1.5L'). Never let the agent animate digits individually unless the change is the point.",
+  "version": 1,
+  "choreo": "count"
+}

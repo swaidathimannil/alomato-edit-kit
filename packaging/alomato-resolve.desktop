@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Alomato Resolve MCP Manager
+Comment=Install, configure and rotate credentials for the DaVinci Resolve MCP server
+Exec=@EXEC@ app
+Icon=@ICON@
+Terminal=false
+Categories=Development;AudioVideo;
+Keywords=DaVinci;Resolve;MCP;AI;Alomato;
+StartupNotify=true

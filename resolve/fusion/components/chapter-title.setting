@@ -1,0 +1,86 @@
+-- ===========================================================================
+-- Alomato component: Chapter Mark (chapter-title)
+-- A numbered chapter break — '01 / 03 The gap'.
+--
+-- GENERATED FILE — do not edit by hand.
+-- Source of truth: resolve/fusion/components/chapter-title.json
+-- Rebuild:        python3 resolve/lib/build_components.py
+--
+-- Motion: A hard edge travels left-to-right and reveals the type behind it (expo-out, 22 frames).
+-- ===========================================================================
+Inputs = {
+    Idx_StyledText = { Value = "01 / 03" },
+    Idx_Size = { Value = 0.026 },
+    Idx_Font = { Value = "Inter" },
+    Idx_Style = { Value = "Medium" },
+    Idx_Red1 = { Value = 0.91 },
+    Idx_Green1 = { Value = 0.65 },
+    Idx_Blue1 = { Value = 0.63 },
+    Idx_Center = { Value = { ["1"] = 0.5, ["2"] = 0.4 } },
+    Idx_HorizontalJustification = { Value = 0 },
+    Title_StyledText = { Value = "The gap" },
+    Title_Size = { Value = 0.11 },
+    Title_Font = { Value = "Inter" },
+    Title_Style = { Value = "Bold" },
+    Title_Red1 = { Value = 1 },
+    Title_Green1 = { Value = 0.953 },
+    Title_Blue1 = { Value = 0.933 },
+    Title_Center = { Value = { ["1"] = 0.5, ["2"] = 0.47 } },
+    Title_HorizontalJustification = { Value = 0 },
+    Bg_TopLeftRed = { Value = 0.11 },
+    Bg_TopLeftGreen = { Value = 0.051 },
+    Bg_TopLeftBlue = { Value = 0.031 },
+}
+
+Tools = ordered() {
+    Idx = TextPlus {
+        ID = "Idx",
+        NameSet = true,
+        Pos = { -6, 2 },
+        Inputs = {
+            StyledText = Input { Value = "01 / 03", Expression = "" },
+            Size = Input { Value = 0.026 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Medium" },
+            Red1 = Input { Value = 0.91 },
+            Green1 = Input { Value = 0.65 },
+            Blue1 = Input { Value = 0.63 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.4 } },
+            HorizontalJustification = Input { Value = 0 },
+            MaskOpacity = Input { Value = 1, Expression = "1" },
+            Width = Input { Value = 0.06, Expression = "max(0.001, (1 - (1 - min(1, max(0, (time - 0) / 22)))*(1 - min(1, max(0, (time - 0) / 22)))*(1 - min(1, max(0, (time - 0) / 22)))*(1 - min(1, max(0, (time - 0) / 22)))))" },
+        },
+    },
+    Title = TextPlus {
+        ID = "Title",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -4, 2 },
+        Inputs = {
+            StyledText = Input { Value = "The gap", Expression = "" },
+            Size = Input { Value = 0.11 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Bold" },
+            Red1 = Input { Value = 1 },
+            Green1 = Input { Value = 0.953 },
+            Blue1 = Input { Value = 0.933 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.47 } },
+            HorizontalJustification = Input { Value = 0 },
+            MaskOpacity = Input { Value = 1, Expression = "1" },
+            Width = Input { Value = 0.06, Expression = "max(0.001, (1 - (1 - min(1, max(0, (time - 6) / 22)))*(1 - min(1, max(0, (time - 6) / 22)))*(1 - min(1, max(0, (time - 6) / 22)))*(1 - min(1, max(0, (time - 6) / 22)))))" },
+        },
+    },
+    Bg = Background {
+        ID = "Bg",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -2, 2 },
+        Inputs = {
+            TopLeftRed = Input { Value = 0.11 },
+            TopLeftGreen = Input { Value = 0.051 },
+            TopLeftBlue = Input { Value = 0.031 },
+            MaskOpacity = Input { Value = 1, Expression = "1" },
+            Width = Input { Value = 0.06, Expression = "max(0.001, (1 - (1 - min(1, max(0, (time - 12) / 22)))*(1 - min(1, max(0, (time - 12) / 22)))*(1 - min(1, max(0, (time - 12) / 22)))*(1 - min(1, max(0, (time - 12) / 22)))))" },
+        },
+    },
+}

@@ -1,0 +1,54 @@
+{
+  "id": "quote-card",
+  "name": "Quote",
+  "family": "typography",
+  "purpose": "A held sentence with room around it. The breath between two dense ideas.",
+  "blurb": "Ink ground, cream type, one hairline rule. Deliberately the emptiest component in the library — it exists to give the ear a rest.",
+  "motion": "A radial mask opens first and light arrives before the subject; the subject fades in behind it.",
+  "keyframes": false,
+  "inputs": {
+    "Q": {
+      "StyledText": "string — the quote"
+    }
+  },
+  "tools": [
+    {
+      "name": "Q",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "“The project was decided in the eight minutes nobody was awake.”",
+        "Size": 0.052,
+        "Font": "Inter",
+        "Style": "Regular",
+        "Red1": 0.18,
+        "Green1": 0.051,
+        "Blue1": 0.031,
+        "Center": {
+          "1": 0.5,
+          "2": 0.46
+        },
+        "HorizontalJustification": 0
+      }
+    },
+    {
+      "name": "Rule",
+      "tool": "RectangleMask",
+      "inputs": {
+        "Width": 0.0015,
+        "Height": 0.0006
+      }
+    },
+    {
+      "name": "Bg",
+      "tool": "Background",
+      "inputs": {
+        "TopLeftRed": 0.11,
+        "TopLeftGreen": 0.051,
+        "TopLeftBlue": 0.031
+      }
+    }
+  ],
+  "docs": "Use after two dense scenes, never twice in a row. Set the ink background via the Background tool's colour inputs.",
+  "version": 1,
+  "choreo": "spotlight"
+}

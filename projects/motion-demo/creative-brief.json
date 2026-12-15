@@ -1,0 +1,90 @@
+{
+  "client": "Alomato",
+  "product": "enquiry and lead system for studios",
+  "audience": "studio owners who answer their own enquiries",
+  "audiencePsychology": {
+    "attentionTrigger": "it is 11:47 at night and a customer has messaged three studios at once",
+    "wrongBelief": "that the better portfolio wins the job"
+  },
+  "belief": "the work is lost in the hours nobody was awake, and it is invisible when it happens",
+  "objective": {
+    "emotional": "quiet unease at the size of what is not being seen",
+    "intellectual": "enquiry handling is a system problem, not an effort problem"
+  },
+  "insight": "The owner never experiences the loss. The client books elsewhere politely; the studio sees only silence, so the cost compounds without ever producing an invoice.",
+  "centralIdea": "The work is not lost to a better studio. It is lost to a room where the lights were off.",
+  "hook": "It is 11:47 at night, and a customer has just messaged three studios at once.",
+  "hookIdea": "the work is not lost to a better studio but to a room where the lights were off",
+  "tension": "craft versus availability \u2014 the same hands that make the work cannot answer at midnight",
+  "visualWorld": "A dark field with one warm light source; forms made of light that behave like material. No rooms, no props, no people \u2014 the world is the system itself.",
+  "artDirection": "Negative space as the subject. The frame is mostly empty and the emptiness is the argument; when it fills, the film is at its crisis.",
+  "cinematography": "No camera. The frame is the composition: a still point with one moving form, light always off-axis and uneven.",
+  "palette": "Ochre, clay grey, near-black, one red used once at the turn.",
+  "typography": "Type arrives as part of the structure \u2014 it is placed by the composition, never floated over it. No type over a moving form.",
+  "motionLanguage": "Everything settles; nothing slides. Forms travel, transform, and come to rest with weight. Overshoot is small and earned.",
+  "editingRhythm": "Hold \u2014 accelerate \u2014 then refuse to cut away at the moment the system resolves.",
+  "sound": "No background music. Cues only where something in the frame happens: a form closing, a threshold crossing, a UI committing.",
+  "references": [
+    {
+      "work": "Apple product films",
+      "principle": "one object, one continuous move, nothing else on screen until the object has finished making its point",
+      "notTaken": "the product hero reveal and the black stage"
+    },
+    {
+      "work": "Google product explainers",
+      "principle": "the UI is the argument, and every state change is legible without narration",
+      "notTaken": "the brand palette and the illustrated character style"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "empty-rooms",
+      "idea": "Empty studio rooms, each still lit, each holding the one enquiry that arrived while nobody was there.",
+      "scores": {
+        "originality": 4,
+        "effectiveness": 4,
+        "visualPotential": 3,
+        "audienceRelevance": 4,
+        "narrativeClarity": 4,
+        "motionPotential": 1,
+        "productRelevance": 2,
+        "platformFit": 4
+      },
+      "why_it_was_considered": "It states the insight directly and needs no explaining.",
+      "why_it_lost": "It is a photograph-led idea, so the argument sits still. A lit room says 'night'; it does not say 'the work was lost'. Scored 1 on motion potential by its own author."
+    },
+    {
+      "id": "thread",
+      "idea": "One thread of light runs from a phone to a desk and goes slack every hour nobody answers; when the system starts answering it stays taut.",
+      "scores": {
+        "originality": 4,
+        "effectiveness": 4,
+        "visualPotential": 5,
+        "audienceRelevance": 3,
+        "narrativeClarity": 3,
+        "motionPotential": 5,
+        "productRelevance": 3,
+        "platformFit": 4
+      },
+      "why_it_was_considered": "Pure motion, and slack-to-taut is one continuous transformation \u2014 an argument only moving design can make.",
+      "why_it_lost": "One held idea for the whole runtime, and 'a thread of light' is a well-worn motion metaphor. It would be elegant and slightly generic."
+    },
+    {
+      "id": "system-resolve",
+      "idea": "Enquiry elements arrive as fragments, collide and overlap until the frame saturates, then organise themselves into a working system \u2014 the same material, rearranged.",
+      "scores": {
+        "originality": 4,
+        "effectiveness": 5,
+        "visualPotential": 5,
+        "audienceRelevance": 4,
+        "narrativeClarity": 5,
+        "motionPotential": 5,
+        "productRelevance": 5,
+        "platformFit": 5
+      },
+      "why_it_was_considered": "The only concept where the product does the arguing: chaos and order are the same elements, so the transformation IS the claim.",
+      "why_it_won": "It needs no photograph, survives the no-people constraint without going abstract, and every beat after the first is caused by the beat before it rather than being a new example of the same point."
+    }
+  ],
+  "chosenConcept": "system-resolve"
+}

@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Alomato player chrome — styles for the preview page and the caption layer.
+   Not loaded in render captures (the bar is only injected in preview mode).
+   ========================================================================== */
+
+body { display: grid; place-items: center; min-height: 100vh; background: #E9DED7; overflow: hidden; }
+body:has(.alo-canvas) { background: #E9DED7; }
+
+.alo-frame {
+  position: relative;
+  transform-origin: center center;
+}
+#alo-stage { position: relative; overflow: hidden; background: var(--alo-bg); }
+
+/* ---- Scenes ------------------------------------------------------------ */
+.alo-scene { position: absolute; inset: 0; }
+/* No will-change here: it promotes every scene to its own compositor layer,
+   which thrashes GPU memory and slows capture dramatically on small hosts. */
+.alo-scene__inner { position: absolute; inset: 0; }
+
+/* ---- Preview bar ------------------------------------------------------- */
+.alo-preview-bar {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+  z-index: 500; display: flex; align-items: center; gap: 14px;
+  background: rgba(46, 13, 8, 0.92); color: #FBF3EE;
+  padding: 10px 16px; border-radius: 999px;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 13px;
+  box-shadow: 0 20px 50px -20px rgba(46, 13, 8, 0.6);
+  backdrop-filter: blur(10px);
+}
+.alo-preview-bar button {
+  background: #C02028; color: #fff; border: 0; border-radius: 999px;
+  padding: 7px 18px; font: inherit; font-weight: 700; cursor: pointer; min-width: 74px;
+}
+.alo-preview-bar input[type="range"] { width: min(38vw, 420px); accent-color: #C02028; }
+.alo-pb-time { font-variant-numeric: tabular-nums; opacity: 0.85; min-width: 130px; }
+
+/* ---- Burned-in captions ------------------------------------------------ */
+.alo-captions {
+  position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+  display: none; pointer-events: none; z-index: 30;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+body[data-captions="1"] .alo-captions { display: block; }
+
+.alo-captions__box {
+  position: absolute; left: 8%; right: 8%; bottom: 9%;
+  text-align: center;
+}
+.alo-captions__page { display: none; }
+.alo-captions__row { display: inline; }
+
+/* Default caption style is a *clean line*, not a row of pills: a bordered
+   box around every word competes with the composition and loses the film a
+   design register. Each word appears as it is spoken — that is the "word"
+   style. The pill look is opt-in via captions.style: "pill". */
+.alo-captions__w {
+  display: inline-block;
+  color: var(--alo-ink);
+  background: transparent;
+  border: 0;
+  border-radius: 14px;
+  padding: 0.10em 0.12em;
+  margin: 0 0.02em 0.16em;
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+  transition: none;
+}
+.alo-captions__w.is-on { opacity: 1; transform: none; }
+.alo-captions__w.is-current { color: var(--alo-red-deep); }
+
+/* opt-in pill style — only when a film really has nothing behind the words */
+.alo-captions.is-pill .alo-captions__w {
+  background: var(--alo-surface); border: 1px solid var(--alo-line);
+  padding: 0.10em 0.26em; margin: 0 0.09em 0.16em;
+}
+.alo-captions.is-pill .alo-captions__w.is-current { border-color: var(--alo-red-edge); }
+
+/* Legibility without a band. A full-width scrim or a pill behind every word is
+   the single most "auto-generated video" element there is: it turns the bottom
+   of every frame into a caption bar. A soft halo on the glyphs keeps the type
+   readable over any card and leaves the composition visible. */
+.alo-captions__w {
+  text-shadow:
+    0 0 14px rgba(251, 243, 238, 0.92),
+    0 0 4px rgba(251, 243, 238, 0.96);
+}
+/* On the ink cards the caption must invert, or it disappears.
+   Emphasis on ink is LUMINANCE, not hue: the first version highlighted the
+   spoken word in gold #A65D17, which on #2E0D08 ink is a 2:1 contrast ratio —
+   the word the viewer is supposed to hear was the one they could not read.
+   Cream at full strength against the same cream at 52% reads as emphasis and
+   keeps the palette honest. */
+body.alo-on-ink .alo-captions__w { color: rgba(251,243,238,0.52); }
+body.alo-on-ink .alo-captions__w.is-on { color: rgba(251,243,238,0.90); }
+body.alo-on-ink .alo-captions__w.is-current { color: #FBF3EE; }
+body.alo-on-ink .alo-captions__w {
+  text-shadow: 0 0 16px rgba(23, 6, 3, 0.9), 0 0 5px rgba(23, 6, 3, 0.95);
+}
+
+/* "block" caption style: a single opaque bar, current word in red */
+.alo-captions.is-block .alo-captions__w {
+  background: transparent; border: 0; box-shadow: none;
+  color: var(--alo-ink); opacity: 1; transform: none; font-size: 52px;
+}
+.alo-captions.is-block .alo-captions__w:not(.is-on) { color: var(--alo-muted); opacity: 0.55; }
+.alo-captions.is-block .alo-captions__w.is-current { color: var(--alo-red); }
+.alo-captions.is-block .alo-captions__box {
+  background: rgba(251, 243, 238, 0.90);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--alo-line);
+  border-radius: 22px;
+  padding: 18px 26px;
+  left: 6%; right: 6%;
+}
+
+body.fmt-vertical .alo-captions__box { left: 7%; right: 7%; bottom: 11%; }
+body.fmt-vertical .alo-captions__w { font-size: 44px; padding: 0.09em 0.22em; }
+body.fmt-vertical .alo-captions.is-block .alo-captions__w { font-size: 48px; }
+
+/* On ink scenes, fade the whole caption line down while the words change.
+   Without this the outgoing and incoming caption pages overlap on the same
+   baseline and read as double-printed text ("Asleep. asleep."). Only on ink:
+   on cream cards the two layers are near-identical and the overlap is
+   invisible; on ink they are cream-on-red and the collision is unmissable. */
+body.alo-on-ink .alo-captions__box { transition: opacity 120ms linear; }
+body.alo-on-ink .alo-captions__box.is-swapping { opacity: 0.12; }
+
+/* ---- Error surface ----------------------------------------------------- */
+body[data-error]::after {
+  content: attr(data-error);
+  position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+  background: #8E1218; color: #fff; padding: 10px 18px;
+  font: 600 13px/1.4 system-ui, sans-serif;
+}

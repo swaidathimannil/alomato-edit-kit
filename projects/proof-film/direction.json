@@ -1,0 +1,41 @@
+{
+  "$note": "Colour and brand only. Everything else about the picture is the video agent's to invent from the creative brief. Run: npm run direction -- proof-film --check",
+  "project": "proof-film",
+  "authored": "2026-12-10",
+  "colour": {
+    "$why": "Actual colours, chosen for this project's subject, audience and brand. Colours never dictate how objects are constructed.",
+    "background": "#FBF3EE",
+    "primary": "#2E0D08",
+    "secondary": "#7C5A50",
+    "accent": "#C02028",
+    "highlight": "#A65D17",
+    "shadow": "#928D8A",
+    "surface": "#FEFBF9",
+    "contrast": "high — warm paper against near-black ink; the film is read on a phone in daylight, so the reading contrast is carried by the ground/ink pair and never by the accent",
+    "relationships": "primary never sits on accent; accent is spent once, at the close; highlight is light, never type; secondary supports and never headlines; surface is a tint of the ground, not a new colour",
+    "brand": ["#FBF3EE", "#FFFFFF", "#2E0D08", "#7C5A50", "#C02028", "#8E1218", "#A65D17"],
+    "shifts": [
+      { "at": "close", "to": "#FEF6EF", "why": "when the system answers, the paper warms a degree and the accent is allowed in for the first time" }
+    ]
+  },
+  "brand": {
+    "logo": "the chamfered Alomato mark — belongs at the end of the film, never mid-frame as furniture",
+    "typography": {
+      "families": ["Plus Jakarta Sans", "Noto Sans Malayalam"],
+      "indicRule": "word or line animation only — never per character"
+    },
+    "boundaries": [
+      "no religious symbolism of any kind — the audience is Muslim",
+      "no people and no faces — the film never shows a person",
+      "no music — narration and event cues only",
+      "no blue or purple anywhere",
+      "the mark appears at the end, never as mid-frame furniture"
+    ]
+  },
+  "quality": "An exceptional result feels like a room you are actually sitting in at twenty-three forty-seven: every frame could be paused on and would stand as a designed image, the eight-hour gap is felt as distance rather than read as a number, and the moment of red lands exactly when the film stops describing the silence and starts answering it.",
+  "_briefEcho": {
+    "centralIdea": "the work is not lost to a better studio, it is lost to the eight hours nobody was awake",
+    "audience": "owners of small interior studios who answer their own WhatsApp enquiries at night",
+    "emotional": "the quiet dread of a message seen the next morning, too late"
+  }
+}

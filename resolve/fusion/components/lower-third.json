@@ -1,0 +1,67 @@
+{
+  "id": "lower-third",
+  "name": "Lower Third",
+  "family": "typography",
+  "purpose": "Name / role identification for a speaker or a source.",
+  "blurb": "A 3px red bar at the left, name, role. Sits in the safe area, never over a face.",
+  "motion": "Arrives 10% large and settles to size while opacity smoothsteps in — a held breath, not a slide.",
+  "keyframes": false,
+  "inputs": {
+    "Name": {
+      "StyledText": "string"
+    },
+    "Role": {
+      "StyledText": "string"
+    }
+  },
+  "tools": [
+    {
+      "name": "Name",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "Name",
+        "Size": 0.036,
+        "Font": "Inter",
+        "Style": "Semibold",
+        "Red1": 1,
+        "Green1": 0.953,
+        "Blue1": 0.933,
+        "Center": {
+          "1": 0.5,
+          "2": 0.78
+        },
+        "HorizontalJustification": 0
+      }
+    },
+    {
+      "name": "Role",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "Role, Studio",
+        "Size": 0.024,
+        "Font": "Inter",
+        "Style": "Regular",
+        "Red1": 0.984,
+        "Green1": 0.71,
+        "Blue1": 0.68,
+        "Center": {
+          "1": 0.5,
+          "2": 0.82
+        },
+        "HorizontalJustification": 0
+      }
+    },
+    {
+      "name": "Bar",
+      "tool": "Background",
+      "inputs": {
+        "TopLeftRed": 0.753,
+        "TopLeftGreen": 0.125,
+        "TopLeftBlue": 0.157
+      }
+    }
+  ],
+  "docs": "Keep role to ≤40 characters. Place in the lower third but above the caption band.",
+  "version": 1,
+  "choreo": "settle"
+}

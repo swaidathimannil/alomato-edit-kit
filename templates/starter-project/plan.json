@@ -1,0 +1,12 @@
+{
+  "project": "starter-project",
+  "title": "Starter",
+  "format": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 10,
+  "audio": null,
+  "captions": { "enabled": false, "style": "word", "maxWords": 5 },
+  "scenes": []
+}

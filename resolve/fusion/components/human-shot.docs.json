@@ -1,0 +1,38 @@
+{
+ "id": "human-shot",
+ "name": "Human Shot",
+ "family": "human",
+ "purpose": "A person in the frame, carried by real footage, with a lower third only when they need naming.",
+ "motion": "The shot pushes 4.5%; the name plate settles in 6 frames later on the shared stagger.",
+ "keyframes": false,
+ "tools": [
+  {
+   "name": "Footage",
+   "tool": "MediaIn"
+  },
+  {
+   "name": "Scrim",
+   "tool": "RectangleMask"
+  },
+  {
+   "name": "Name",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Role",
+   "tool": "TextPlus"
+  }
+ ],
+ "inputs": {
+  "Name": {
+   "type": "text",
+   "default": ""
+  },
+  "Role": {
+   "type": "text",
+   "default": ""
+  }
+ },
+ "docs": "DO NOT USE in Alomato films. This component depicts a person, and studio direction forbids any person on screen. It is retained for other projects only. For the same beat use the trace of a person: environment-shot on the room they left, cinematic-shot on the desk still lit, device-shot on the phone face-up.",
+ "setting": "human-shot.setting"
+}

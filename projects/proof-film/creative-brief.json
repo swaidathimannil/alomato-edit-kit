@@ -1,0 +1,25 @@
+{
+  "$note": "The MESSAGE this film argues — and nothing about how it looks. Fill this before writing scenes. Run: npm run creative -- proof-film --brief",
+  "client": "Alomato",
+  "product": "the enquiry and lead system for interior studios",
+  "audience": "owners of small interior studios who answer their own WhatsApp enquiries at night",
+  "belief": "the studio must answer every enquiry itself, at any hour, or the work goes elsewhere",
+  "objective": {
+    "emotional": "the quiet dread of a message seen the next morning, too late",
+    "intellectual": "response time is a system problem, not an effort problem"
+  },
+  "insight": "the owner never experiences the loss: the client books elsewhere politely and the studio sees only silence, so the cost compounds without ever producing an invoice",
+  "centralIdea": "the work is not lost to a better studio, it is lost to the eight hours nobody was awake",
+  "tension": "craft versus availability — the same hands that make the work cannot answer at midnight",
+  "sound": {
+    "voice": "one person who has seen this before, close and unhurried",
+    "pace": "measured, with air between the lines",
+    "room": "dry, intimate, no music — event cues only"
+  },
+  "audiencePsychology": {
+    "attentionTrigger": "twenty-three forty-seven: three studios are messaged in the same minute and only one phone lights up",
+    "wrongBelief": "that the better portfolio wins the job, when the faster reply usually does"
+  },
+  "hook": "Twenty-three forty-seven. Three studios get the same message — only one is awake to answer.",
+  "hookIdea": "the work is lost to the hours nobody was awake, not to a better studio"
+}

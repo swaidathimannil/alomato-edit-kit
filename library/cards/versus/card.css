@@ -1,0 +1,12 @@
+.alo-c-versus__safe { display: flex; flex-direction: column; justify-content: center; height: 100%; gap: 22px; }
+.alo-c-versus__stack { display: flex; flex-direction: column; gap: 10px; }
+.alo-c-versus__row { display: flex; flex-direction: column; gap: 12px; }
+.alo-c-versus__tag { font-size: var(--alo-t-label); font-weight: 700; letter-spacing: var(--alo-tracking-label);
+  text-transform: uppercase; color: var(--alo-muted); }
+.is-reality .alo-c-versus__tag { color: var(--alo-red-deep); }
+.alo-c-versus__text { font-size: var(--alo-t-h1); font-weight: 700; line-height: 1.08; letter-spacing: -.03em; max-width: 22ch; }
+body.fmt-vertical .alo-c-versus__text { max-width: 16ch; }
+.is-myth .alo-c-versus__text { color: var(--alo-muted); font-weight: 600; }
+.alo-c-versus__divider { height: 2px; background: var(--alo-line-strong); position: relative; margin: 10px 0; }
+.alo-c-versus__divider span { position: absolute; inset: 0; background: var(--alo-red); transform-origin: left; }
+.alo-c-versus__take { font-size: calc(var(--alo-t-body) * .92); font-weight: 600; color: var(--alo-gold); }

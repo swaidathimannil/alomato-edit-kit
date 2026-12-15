@@ -1,0 +1,103 @@
+-- ===========================================================================
+-- Alomato component: Studio Team (studio-team)
+-- A team implied at a table — for 'the people who do this work'.
+--
+-- GENERATED FILE — do not edit by hand.
+-- Source of truth: resolve/fusion/components/studio-team.json
+-- Rebuild:        python3 resolve/lib/build_components.py
+--
+-- Motion: Counter-directional parallax: layers move at different rates so depth is visible.
+-- ===========================================================================
+Inputs = {
+    Table_Width = { Value = 0.9 },
+    Table_Height = { Value = 0.18 },
+    Table_Soft Edge = { Value = 0.02 },
+    Table_Center = { Value = { ["1"] = 0.5, ["2"] = 0.72 } },
+    Figure1_Width = { Value = 0.1 },
+    Figure1_Height = { Value = 0.2 },
+    Figure1_Soft Edge = { Value = 0.01 },
+    Figure1_Center = { Value = { ["1"] = 0.3, ["2"] = 0.5 } },
+    Figure2_Width = { Value = 0.1 },
+    Figure2_Height = { Value = 0.2 },
+    Figure2_Soft Edge = { Value = 0.01 },
+    Figure2_Center = { Value = { ["1"] = 0.5, ["2"] = 0.48 } },
+    Figure3_Width = { Value = 0.1 },
+    Figure3_Height = { Value = 0.2 },
+    Figure3_Soft Edge = { Value = 0.01 },
+    Figure3_Center = { Value = { ["1"] = 0.7, ["2"] = 0.5 } },
+    Bg_TopLeftRed = { Value = 0.984 },
+    Bg_TopLeftGreen = { Value = 0.953 },
+    Bg_TopLeftBlue = { Value = 0.933 },
+    Bg_BottomLeftRed = { Value = 0.945 },
+    Bg_BottomLeftGreen = { Value = 0.906 },
+    Bg_BottomLeftBlue = { Value = 0.878 },
+}
+
+Tools = ordered() {
+    Table = RectangleMask {
+        ID = "Table",
+        NameSet = true,
+        Pos = { -6, 2 },
+        Inputs = {
+            Width = Input { Value = 0.9 },
+            Height = Input { Value = 0.18 },
+            Soft Edge = Input { Value = 0.02 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.72 } },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1.045 - (3*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24))) - 2*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))) * 0.045))" },
+        },
+    },
+    Figure1 = EllipseMask {
+        ID = "Figure1",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -4, 2 },
+        Inputs = {
+            Width = Input { Value = 0.1 },
+            Height = Input { Value = 0.2 },
+            Soft Edge = Input { Value = 0.01 },
+            Center = Input { Value = { ["1"] = 0.3, ["2"] = 0.5 } },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1.045 - (3*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24))) - 2*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))) * 0.045))" },
+        },
+    },
+    Figure2 = EllipseMask {
+        ID = "Figure2",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -2, 2 },
+        Inputs = {
+            Width = Input { Value = 0.1 },
+            Height = Input { Value = 0.2 },
+            Soft Edge = Input { Value = 0.01 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.48 } },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1.045 - (3*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24))) - 2*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))) * 0.045))" },
+        },
+    },
+    Figure3 = EllipseMask {
+        ID = "Figure3",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { 0, 2 },
+        Inputs = {
+            Width = Input { Value = 0.1 },
+            Height = Input { Value = 0.2 },
+            Soft Edge = Input { Value = 0.01 },
+            Center = Input { Value = { ["1"] = 0.7, ["2"] = 0.5 } },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1.045 - (3*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24))) - 2*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))) * 0.045))" },
+        },
+    },
+    Bg = Background {
+        ID = "Bg",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -6, 1 },
+        Inputs = {
+            TopLeftRed = Input { Value = 0.984 },
+            TopLeftGreen = Input { Value = 0.953 },
+            TopLeftBlue = Input { Value = 0.933 },
+            BottomLeftRed = Input { Value = 0.945 },
+            BottomLeftGreen = Input { Value = 0.906 },
+            BottomLeftBlue = Input { Value = 0.878 },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1.045 - (3*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24))) - 2*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))) * 0.045))" },
+        },
+    },
+}

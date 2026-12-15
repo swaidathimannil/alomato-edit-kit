@@ -1,0 +1,124 @@
+-- ===========================================================================
+-- Alomato component: Processing Flow (processing-flow)
+-- Three to five steps with a travelling highlight — cause and effect made legible.
+--
+-- GENERATED FILE — do not edit by hand.
+-- Source of truth: resolve/fusion/components/processing-flow.json
+-- Rebuild:        python3 resolve/lib/build_components.py
+--
+-- Motion: Structure is drawn: rules extend and connectors travel, each tool on the shared 6-frame stagger.
+-- ===========================================================================
+Inputs = {
+    Step1_StyledText = { Value = "Capture" },
+    Step1_Size = { Value = 0.034 },
+    Step1_Font = { Value = "Inter" },
+    Step1_Style = { Value = "Semibold" },
+    Step1_Red1 = { Value = 0.11 },
+    Step1_Green1 = { Value = 0.051 },
+    Step1_Blue1 = { Value = 0.031 },
+    Step1_Center = { Value = { ["1"] = 0.22, ["2"] = 0.4 } },
+    Step2_StyledText = { Value = "Qualify" },
+    Step2_Size = { Value = 0.034 },
+    Step2_Font = { Value = "Inter" },
+    Step2_Style = { Value = "Semibold" },
+    Step2_Red1 = { Value = 0.11 },
+    Step2_Green1 = { Value = 0.051 },
+    Step2_Blue1 = { Value = 0.031 },
+    Step2_Center = { Value = { ["1"] = 0.5, ["2"] = 0.4 } },
+    Step3_StyledText = { Value = "Book" },
+    Step3_Size = { Value = 0.034 },
+    Step3_Font = { Value = "Inter" },
+    Step3_Style = { Value = "Semibold" },
+    Step3_Red1 = { Value = 0.11 },
+    Step3_Green1 = { Value = 0.051 },
+    Step3_Blue1 = { Value = 0.031 },
+    Step3_Center = { Value = { ["1"] = 0.78, ["2"] = 0.4 } },
+    Track_TopLeftRed = { Value = 0.753 },
+    Track_TopLeftGreen = { Value = 0.125 },
+    Track_TopLeftBlue = { Value = 0.157 },
+    Bg_TopLeftRed = { Value = 0.984 },
+    Bg_TopLeftGreen = { Value = 0.953 },
+    Bg_TopLeftBlue = { Value = 0.933 },
+}
+
+Tools = ordered() {
+    Step1 = TextPlus {
+        ID = "Step1",
+        NameSet = true,
+        Pos = { -6, 2 },
+        Inputs = {
+            StyledText = Input { Value = "Capture", Expression = "" },
+            Size = Input { Value = 0.034 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Semibold" },
+            Red1 = Input { Value = 0.11 },
+            Green1 = Input { Value = 0.051 },
+            Blue1 = Input { Value = 0.031 },
+            Center = Input { Value = { ["1"] = 0.22, ["2"] = 0.4 } },
+            Width = Input { Value = 0.06, Expression = "max(0.001, (1 - (1 - min(1, max(0, (time - 0) / 20)))*(1 - min(1, max(0, (time - 0) / 20)))*(1 - min(1, max(0, (time - 0) / 20)))*(1 - min(1, max(0, (time - 0) / 20)))))" },
+            Opacity = Input { Value = 1, Expression = "1" },
+        },
+    },
+    Step2 = TextPlus {
+        ID = "Step2",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -4, 2 },
+        Inputs = {
+            StyledText = Input { Value = "Qualify", Expression = "" },
+            Size = Input { Value = 0.034 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Semibold" },
+            Red1 = Input { Value = 0.11 },
+            Green1 = Input { Value = 0.051 },
+            Blue1 = Input { Value = 0.031 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.4 } },
+            Width = Input { Value = 0.06, Expression = "max(0.001, (1 - (1 - min(1, max(0, (time - 6) / 20)))*(1 - min(1, max(0, (time - 6) / 20)))*(1 - min(1, max(0, (time - 6) / 20)))*(1 - min(1, max(0, (time - 6) / 20)))))" },
+            Opacity = Input { Value = 1, Expression = "1" },
+        },
+    },
+    Step3 = TextPlus {
+        ID = "Step3",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -2, 2 },
+        Inputs = {
+            StyledText = Input { Value = "Book", Expression = "" },
+            Size = Input { Value = 0.034 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Semibold" },
+            Red1 = Input { Value = 0.11 },
+            Green1 = Input { Value = 0.051 },
+            Blue1 = Input { Value = 0.031 },
+            Center = Input { Value = { ["1"] = 0.78, ["2"] = 0.4 } },
+            Width = Input { Value = 0.06, Expression = "max(0.001, (1 - (1 - min(1, max(0, (time - 12) / 20)))*(1 - min(1, max(0, (time - 12) / 20)))*(1 - min(1, max(0, (time - 12) / 20)))*(1 - min(1, max(0, (time - 12) / 20)))))" },
+            Opacity = Input { Value = 1, Expression = "1" },
+        },
+    },
+    Track = Background {
+        ID = "Track",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { 0, 2 },
+        Inputs = {
+            TopLeftRed = Input { Value = 0.753 },
+            TopLeftGreen = Input { Value = 0.125 },
+            TopLeftBlue = Input { Value = 0.157 },
+            Width = Input { Value = 0.06, Expression = "max(0.001, (1 - (1 - min(1, max(0, (time - 18) / 20)))*(1 - min(1, max(0, (time - 18) / 20)))*(1 - min(1, max(0, (time - 18) / 20)))*(1 - min(1, max(0, (time - 18) / 20)))))" },
+            BackgroundAlpha = Input { Value = 1, Expression = "1" },
+        },
+    },
+    Bg = Background {
+        ID = "Bg",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -6, 1 },
+        Inputs = {
+            TopLeftRed = Input { Value = 0.984 },
+            TopLeftGreen = Input { Value = 0.953 },
+            TopLeftBlue = Input { Value = 0.933 },
+            Width = Input { Value = 0.06, Expression = "max(0.001, (1 - (1 - min(1, max(0, (time - 24) / 20)))*(1 - min(1, max(0, (time - 24) / 20)))*(1 - min(1, max(0, (time - 24) / 20)))*(1 - min(1, max(0, (time - 24) / 20)))))" },
+            BackgroundAlpha = Input { Value = 1, Expression = "1" },
+        },
+    },
+}

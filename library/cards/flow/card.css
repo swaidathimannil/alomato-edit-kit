@@ -1,0 +1,114 @@
+/* A workflow graph. Wires are drawn SVG paths, nodes are real objects on a
+   grid — not four identical rounded rectangles in a row. */
+
+.alo-c-flow__safe { display: flex; flex-direction: column; justify-content: center; gap: clamp(24px, 3.4vh, 52px); }
+.alo-c-flow__head { display: flex; flex-direction: column; gap: 12px; }
+.alo-c-flow__title { max-width: 24ch; }
+
+.alo-c-flow__graph {
+  position: relative; display: grid; align-items: center; gap: clamp(14px, 2vw, 30px);
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  min-height: clamp(220px, 30vh, 340px);
+}
+.alo-c-flow--tb .alo-c-flow__graph {
+  grid-template-columns: 1fr; grid-template-rows: repeat(var(--cols), auto);
+  gap: clamp(14px, 1.8vh, 22px); min-height: 0;
+}
+.alo-c-flow--tb .alo-c-flow__node { min-height: 0; padding: 18px 22px; }
+.alo-c-flow--tb .alo-c-flow__stage { flex-direction: row; }
+.alo-c-flow--tb .alo-c-flow__num { top: 50%; left: -8px; transform: translateY(-50%); }
+.alo-c-flow__wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.alo-c-flow__wire { stroke: var(--alo-line-strong); stroke-width: 1.6; fill: none; }
+.alo-c-flow--tb .alo-c-flow__wires { display: none; }
+
+/* ---- Nodes ------------------------------------------------------------- */
+.alo-c-flow__node {
+  position: relative; background: var(--alo-surface); border-radius: var(--alo-radius-sm);
+  border: 1px solid var(--alo-line); box-shadow: var(--alo-shadow-soft);
+  padding: clamp(14px, 1.5vh, 22px) clamp(14px, 1.4vw, 22px);
+  display: flex; flex-direction: column; gap: 5px; min-height: 96px; justify-content: center;
+  overflow-wrap: anywhere;
+}
+.alo-c-flow__k {
+  font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--alo-muted);
+}
+.alo-c-flow__t { font-size: clamp(19px, 1.5vh, 26px); font-weight: 700; letter-spacing: -0.015em; line-height: 1.16; }
+.alo-c-flow__m { font-size: clamp(14px, 1.15vh, 19px); font-weight: 500; line-height: 1.4; color: var(--alo-muted); }
+
+.is-trigger .alo-c-flow__node, .alo-c-flow__node.is-trigger {
+  background: var(--alo-ink); border-color: transparent;
+}
+.alo-c-flow__node.is-trigger .alo-c-flow__t { color: var(--alo-bg); }
+.alo-c-flow__node.is-trigger .alo-c-flow__m { color: rgba(251,243,238,0.62); }
+.alo-c-flow__node.is-trigger .alo-c-flow__k { color: var(--alo-gold); }
+
+.alo-c-flow__node.is-result { background: var(--alo-surface); border-color: var(--alo-red-edge);
+  box-shadow: 0 0 0 3px var(--alo-red-wash), var(--alo-shadow-soft); }
+.alo-c-flow__node.is-result .alo-c-flow__t { color: var(--alo-red-deep); }
+
+/* Numbered stage marker sits ON the node's edge — a diagram convention, not a
+   bullet list. */
+.alo-c-flow__stage { position: relative; display: flex; }
+.alo-c-flow__num {
+  position: absolute; top: -12px; left: -10px; z-index: 2;
+  min-width: 34px; height: 34px; padding: 0 7px; border-radius: 17px;
+  background: var(--alo-bg); border: 1px solid var(--alo-line-strong);
+  display: grid; place-items: center;
+  font-size: 13px; font-weight: 800; letter-spacing: 0.02em; color: var(--alo-red-deep);
+  font-variant-numeric: tabular-nums;
+}
+.alo-c-flow__stage .alo-c-flow__node { flex: 1; }
+.alo-c-flow__stage.is-work .alo-c-flow__node { border-color: var(--alo-red-edge); }
+.alo-c-flow__pulse {
+  position: absolute; inset: -5px; border-radius: calc(var(--alo-radius-sm) + 5px);
+  border: 2px solid var(--alo-red); pointer-events: none; opacity: 0;
+}
+
+.alo-c-flow__note {
+  font-size: clamp(18px, 2vh, 26px); font-weight: 500; line-height: 1.45;
+  color: var(--alo-muted); max-width: 54ch; padding-top: 6px;
+  border-top: 1px solid var(--alo-line);
+}
+.alo-c-flow--surface { background: var(--alo-surface); }
+.alo-c-flow .alo-indic { line-height: 1.5; }
+
+/* In 9:16 the flow becomes a rail: nodes hang off a single vertical line, and
+   the number badges sit ON the line. A connector drawn down the middle of the
+   nodes crosses the words, which is exactly what a diagram must not do. */
+/* Explicit overrides, not inherited ones: the horizontal graph is a 5-column
+   grid, and leaving any of its track definitions in place is how a vertical
+   diagram ends up centred in column one. */
+.alo-c-flow--tb .alo-c-flow__graph {
+  display: flex; flex-direction: column; align-items: stretch;
+  grid-template-columns: none; grid-template-rows: none;
+  padding-left: 58px; position: relative;
+  gap: clamp(16px, 2vh, 26px); justify-content: center; flex: 1;
+}
+.alo-c-flow--tb .alo-c-flow__stage,
+.alo-c-flow--tb .alo-c-flow__node { width: 100%; }
+.alo-c-flow--tb .alo-c-flow__graph::before {
+  content: ""; position: absolute; left: 21px; top: 12%; bottom: 12%; width: 2px;
+  background: linear-gradient(to bottom, var(--alo-line-strong), var(--alo-red-edge) 70%, var(--alo-red));
+}
+.alo-c-flow--tb .alo-c-flow__stage { position: relative; display: block; }
+.alo-c-flow--tb .alo-c-flow__num {
+  top: 50%; left: -58px; transform: translateY(-50%);
+  background: var(--alo-bg); border-color: var(--alo-red-edge); z-index: 3;
+}
+.alo-c-flow--tb .alo-c-flow__node.is-result { position: relative; }
+.alo-c-flow--tb .alo-c-flow__node.is-result::before {
+  content: ""; position: absolute; left: -37px; top: 50%; width: 37px; height: 2px;
+  background: var(--alo-line-strong);
+}
+.alo-c-flow--tb .alo-c-flow__stage::after {
+  content: ""; position: absolute; left: -37px; top: 50%; width: 37px; height: 2px;
+  background: var(--alo-line-strong);
+}
+.alo-c-flow--tb .alo-c-flow__node { min-height: clamp(96px, 11vh, 150px); padding: 22px 26px; }
+.alo-c-flow--tb .alo-c-flow__t { font-size: clamp(26px, 3vh, 40px); }
+.alo-c-flow--tb .alo-c-flow__m { font-size: clamp(18px, 2vh, 25px); }
+.alo-c-flow--tb .alo-c-flow__k { font-size: 15px; }
+.alo-c-flow--tb .alo-c-flow__note { font-size: clamp(20px, 2.3vh, 29px); max-width: 40ch; padding-left: 58px;
+  border-top: 0; }
+.alo-c-flow--tb .alo-c-flow__safe { gap: clamp(26px, 3.6vh, 56px); }

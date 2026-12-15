@@ -1,0 +1,102 @@
+-- ===========================================================================
+-- Alomato component: Kinetic Headline (kinetic-headline)
+-- A headline that arrives by word and settles — the backbone of every spoken idea.
+--
+-- GENERATED FILE — do not edit by hand.
+-- Source of truth: resolve/fusion/components/kinetic-headline.json
+-- Rebuild:        python3 resolve/lib/build_components.py
+--
+-- Motion: Arrives 10% large and settles to size while opacity smoothsteps in — a held breath, not a slide.
+-- ===========================================================================
+Inputs = {
+    Text1_StyledText = { Value = "Headline" },
+    Text1_Size = { Value = 0.088 },
+    Text1_Font = { Value = "Inter" },
+    Text1_Style = { Value = "Semibold" },
+    Text1_Red1 = { Value = 0.18 },
+    Text1_Green1 = { Value = 0.051 },
+    Text1_Blue1 = { Value = 0.031 },
+    Text1_Center = { Value = { ["1"] = 0.5, ["2"] = 0.42 } },
+    Text1_HorizontalJustification = { Value = 0 },
+    Text2_StyledText = { Value = "The line underneath it, quieter." },
+    Text2_Size = { Value = 0.032 },
+    Text2_Font = { Value = "Inter" },
+    Text2_Style = { Value = "Regular" },
+    Text2_Red1 = { Value = 0.18 },
+    Text2_Green1 = { Value = 0.051 },
+    Text2_Blue1 = { Value = 0.031 },
+    Text2_Center = { Value = { ["1"] = 0.5, ["2"] = 0.53 } },
+    Text2_HorizontalJustification = { Value = 0 },
+    Bg_TopLeftRed = { Value = 0.984 },
+    Bg_TopLeftGreen = { Value = 0.953 },
+    Bg_TopLeftBlue = { Value = 0.933 },
+    Bg_TopRightRed = { Value = 0.984 },
+    Bg_TopRightGreen = { Value = 0.953 },
+    Bg_TopRightBlue = { Value = 0.933 },
+    Bg_BottomLeftRed = { Value = 0.945 },
+    Bg_BottomLeftGreen = { Value = 0.906 },
+    Bg_BottomLeftBlue = { Value = 0.878 },
+    Bg_BottomRightRed = { Value = 0.945 },
+    Bg_BottomRightGreen = { Value = 0.906 },
+    Bg_BottomRightBlue = { Value = 0.878 },
+}
+
+Tools = ordered() {
+    Text1 = TextPlus {
+        ID = "Text1",
+        NameSet = true,
+        Pos = { -6, 2 },
+        Inputs = {
+            StyledText = Input { Value = "Headline", Expression = "" },
+            Size = Input { Value = 0.088 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Semibold" },
+            Red1 = Input { Value = 0.18 },
+            Green1 = Input { Value = 0.051 },
+            Blue1 = Input { Value = 0.031 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.42 } },
+            HorizontalJustification = Input { Value = 0 },
+            Opacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 0) / 10)))*(min(1, max(0, (time - 0) / 10))) - 2*(min(1, max(0, (time - 0) / 10)))*(min(1, max(0, (time - 0) / 10)))*(min(1, max(0, (time - 0) / 10))))" },
+        },
+    },
+    Text2 = TextPlus {
+        ID = "Text2",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -4, 2 },
+        Inputs = {
+            StyledText = Input { Value = "The line underneath it, quieter.", Expression = "" },
+            Size = Input { Value = 0.032 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Regular" },
+            Red1 = Input { Value = 0.18 },
+            Green1 = Input { Value = 0.051 },
+            Blue1 = Input { Value = 0.031 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.53 } },
+            HorizontalJustification = Input { Value = 0 },
+            Opacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 6) / 10)))*(min(1, max(0, (time - 6) / 10))) - 2*(min(1, max(0, (time - 6) / 10)))*(min(1, max(0, (time - 6) / 10)))*(min(1, max(0, (time - 6) / 10))))" },
+        },
+    },
+    Bg = Background {
+        ID = "Bg",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -2, 2 },
+        Inputs = {
+            TopLeftRed = Input { Value = 0.984 },
+            TopLeftGreen = Input { Value = 0.953 },
+            TopLeftBlue = Input { Value = 0.933 },
+            TopRightRed = Input { Value = 0.984 },
+            TopRightGreen = Input { Value = 0.953 },
+            TopRightBlue = Input { Value = 0.933 },
+            BottomLeftRed = Input { Value = 0.945 },
+            BottomLeftGreen = Input { Value = 0.906 },
+            BottomLeftBlue = Input { Value = 0.878 },
+            BottomRightRed = Input { Value = 0.945 },
+            BottomRightGreen = Input { Value = 0.906 },
+            BottomRightBlue = Input { Value = 0.878 },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1 + (1 - (3*(min(1, max(0, (time - 12) / 16)))*(min(1, max(0, (time - 12) / 16))) - 2*(min(1, max(0, (time - 12) / 16)))*(min(1, max(0, (time - 12) / 16)))*(min(1, max(0, (time - 12) / 16))))) * 0.10))" },
+            BackgroundAlpha = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 12) / 10)))*(min(1, max(0, (time - 12) / 10))) - 2*(min(1, max(0, (time - 12) / 10)))*(min(1, max(0, (time - 12) / 10)))*(min(1, max(0, (time - 12) / 10))))" },
+        },
+    },
+}

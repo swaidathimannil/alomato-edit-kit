@@ -1,0 +1,107 @@
+-- ===========================================================================
+-- Alomato component: Stat Pair (stat-pair)
+-- Two numbers side by side, one of them the point.
+--
+-- GENERATED FILE — do not edit by hand.
+-- Source of truth: resolve/fusion/components/stat-pair.json
+-- Rebuild:        python3 resolve/lib/build_components.py
+--
+-- Motion: Resolves from small and dim to full size with an expo-out landing; the number appears to arrive.
+-- ===========================================================================
+Inputs = {
+    A_StyledText = { Value = "13s" },
+    A_Size = { Value = 0.13 },
+    A_Font = { Value = "Inter" },
+    A_Style = { Value = "Bold" },
+    A_Red1 = { Value = 0.11 },
+    A_Green1 = { Value = 0.051 },
+    A_Blue1 = { Value = 0.031 },
+    A_Center = { Value = { ["1"] = 0.32, ["2"] = 0.42 } },
+    A_HorizontalJustification = { Value = 0 },
+    B_StyledText = { Value = "8h" },
+    B_Size = { Value = 0.13 },
+    B_Font = { Value = "Inter" },
+    B_Style = { Value = "Bold" },
+    B_Red1 = { Value = 0.753 },
+    B_Green1 = { Value = 0.125 },
+    B_Blue1 = { Value = 0.157 },
+    B_Center = { Value = { ["1"] = 0.68, ["2"] = 0.42 } },
+    B_HorizontalJustification = { Value = 0 },
+    Rule_Width = { Value = 0.0012 },
+    Rule_Height = { Value = 0.002 },
+    Cap_StyledText = { Value = "First reply vs. first reply while everyone else slept" },
+    Cap_Size = { Value = 0.026 },
+    Cap_Font = { Value = "Inter" },
+    Cap_Style = { Value = "Regular" },
+    Cap_Red1 = { Value = 0.486 },
+    Cap_Green1 = { Value = 0.353 },
+    Cap_Blue1 = { Value = 0.314 },
+    Cap_Center = { Value = { ["1"] = 0.5, ["2"] = 0.58 } },
+}
+
+Tools = ordered() {
+    A = TextPlus {
+        ID = "A",
+        NameSet = true,
+        Pos = { -6, 2 },
+        Inputs = {
+            StyledText = Input { Value = "13s", Expression = "" },
+            Size = Input { Value = 0.13 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Bold" },
+            Red1 = Input { Value = 0.11 },
+            Green1 = Input { Value = 0.051 },
+            Blue1 = Input { Value = 0.031 },
+            Center = Input { Value = { ["1"] = 0.32, ["2"] = 0.42 } },
+            HorizontalJustification = Input { Value = 0 },
+            Opacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 0) / 8)))*(min(1, max(0, (time - 0) / 8))) - 2*(min(1, max(0, (time - 0) / 8)))*(min(1, max(0, (time - 0) / 8)))*(min(1, max(0, (time - 0) / 8))))" },
+        },
+    },
+    B = TextPlus {
+        ID = "B",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -4, 2 },
+        Inputs = {
+            StyledText = Input { Value = "8h", Expression = "" },
+            Size = Input { Value = 0.13 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Bold" },
+            Red1 = Input { Value = 0.753 },
+            Green1 = Input { Value = 0.125 },
+            Blue1 = Input { Value = 0.157 },
+            Center = Input { Value = { ["1"] = 0.68, ["2"] = 0.42 } },
+            HorizontalJustification = Input { Value = 0 },
+            Opacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 6) / 8)))*(min(1, max(0, (time - 6) / 8))) - 2*(min(1, max(0, (time - 6) / 8)))*(min(1, max(0, (time - 6) / 8)))*(min(1, max(0, (time - 6) / 8))))" },
+        },
+    },
+    Rule = RectangleMask {
+        ID = "Rule",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -2, 2 },
+        Inputs = {
+            Width = Input { Value = 0.0012 },
+            Height = Input { Value = 0.002 },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (0.62 + (1 - (1 - min(1, max(0, (time - 12) / 16)))*(1 - min(1, max(0, (time - 12) / 16)))*(1 - min(1, max(0, (time - 12) / 16)))*(1 - min(1, max(0, (time - 12) / 16)))) * 0.38))" },
+            MaskOpacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 12) / 8)))*(min(1, max(0, (time - 12) / 8))) - 2*(min(1, max(0, (time - 12) / 8)))*(min(1, max(0, (time - 12) / 8)))*(min(1, max(0, (time - 12) / 8))))" },
+        },
+    },
+    Cap = TextPlus {
+        ID = "Cap",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { 0, 2 },
+        Inputs = {
+            StyledText = Input { Value = "First reply vs. first reply while everyone else slept", Expression = "" },
+            Size = Input { Value = 0.026 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Regular" },
+            Red1 = Input { Value = 0.486 },
+            Green1 = Input { Value = 0.353 },
+            Blue1 = Input { Value = 0.314 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.58 } },
+            Opacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 18) / 8)))*(min(1, max(0, (time - 18) / 8))) - 2*(min(1, max(0, (time - 18) / 8)))*(min(1, max(0, (time - 18) / 8)))*(min(1, max(0, (time - 18) / 8))))" },
+        },
+    },
+}

@@ -1,0 +1,43 @@
+{
+  "project": "proof-film",
+  "note": "One entry per scene: why this picture serves that beat. The audit refuses a film where this is empty.",
+  "scenes": [
+    {
+      "id": "open",
+      "at": 0,
+      "source": "scenes/open.js",
+      "says": "Three studios get the same message; only one screen is lit.",
+      "audience_should": "Recognise their own desk at that hour before any claim is made.",
+      "idea": "One phone glowing on a dark desk \u2014 the whole hook as a single still that happens to breathe.",
+      "why_this_treatment": "The film's argument starts with absence: nobody in the room, somebody on the other end. A lit screen in the dark is the most literal picture of being the only one awake."
+    },
+    {
+      "id": "gap",
+      "at": 4.0,
+      "source": "scenes/gap.js",
+      "says": "The enquiry lands; the answer arrives an era later.",
+      "audience_should": "Feel the eight hours as distance their eye has to cross.",
+      "idea": "A rail drawn in real time: the enquiry dot on the left, the answer hollow on the right until it finally fills.",
+      "why_this_treatment": "A number says eight hours; a line that takes the whole scene to cross says what eight hours costs. The gap is the central idea, so it gets the central scene."
+    },
+    {
+      "id": "cost",
+      "at": 8.0,
+      "source": "scenes/cost.js",
+      "says": "Three polite messages, answered by silence, one going cold.",
+      "audience_should": "Watch their own thread cool down on screen and feel the compounding.",
+      "idea": "A message thread where two bubbles tick 'seen' and fade, and the third never gets its tick at all.",
+      "why_this_treatment": "The insight is that the loss is invisible \u2014 silence looks like nothing. Showing a seen-receipt that never arrives makes nothing visible without illustrating the narration."
+    },
+    {
+      "id": "close",
+      "at": 12.0,
+      "source": "scenes/close.js",
+      "says": "The system answered while the studio slept; the light comes on.",
+      "audience_should": "Relief, then the single obvious next step.",
+      "idea": "A warm beam crosses the dark room, the lamp warms after it passes, and the mark lands at the end \u2014 once.",
+      "why_this_treatment": "The reply arrives as pure typography on a gold rule \u2014 no card, no container: the film shows an answer sent at 7:12 AM, then states the rule, then the lamp and the address. Show the job, then say it.",
+      "picture": "dark room, warm beam sweeping, reply line rising top-left as type on a gold rule, lamp, headline, address, mark"
+    }
+  ]
+}

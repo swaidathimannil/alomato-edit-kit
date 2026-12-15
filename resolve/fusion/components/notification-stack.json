@@ -1,0 +1,127 @@
+{
+  "id": "notification-stack",
+  "name": "Notification Stack",
+  "family": "interface",
+  "purpose": "Three notifications arriving in sequence — information overload, made countable.",
+  "blurb": "Stacked cards on an ink ground, each a real timestamp. The times do the storytelling — three enquiries the studio never saw.",
+  "motion": "Arrives 10% large and settles to size while opacity smoothsteps in — a held breath, not a slide.",
+  "keyframes": false,
+  "inputs": {
+    "T1": {
+      "StyledText": "string"
+    },
+    "T2": {
+      "StyledText": "string"
+    },
+    "T3": {
+      "StyledText": "string"
+    }
+  },
+  "tools": [
+    {
+      "name": "N1",
+      "tool": "RectangleMask",
+      "inputs": {
+        "Width": 0.7,
+        "Height": 0.1,
+        "Soft Edge": 0.01,
+        "Center": {
+          "1": 0.5,
+          "2": 0.3
+        }
+      }
+    },
+    {
+      "name": "N2",
+      "tool": "RectangleMask",
+      "inputs": {
+        "Width": 0.7,
+        "Height": 0.1,
+        "Soft Edge": 0.01,
+        "Center": {
+          "1": 0.5,
+          "2": 0.44
+        }
+      }
+    },
+    {
+      "name": "N3",
+      "tool": "RectangleMask",
+      "inputs": {
+        "Width": 0.7,
+        "Height": 0.1,
+        "Soft Edge": 0.01,
+        "Center": {
+          "1": 0.5,
+          "2": 0.58
+        }
+      }
+    },
+    {
+      "name": "T1",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "New enquiry · 11:47PM",
+        "Size": 0.024,
+        "Font": "Inter",
+        "Style": "Medium",
+        "Red1": 0.11,
+        "Green1": 0.051,
+        "Blue1": 0.031,
+        "Center": {
+          "1": 0.42,
+          "2": 0.3
+        },
+        "HorizontalJustification": 0
+      }
+    },
+    {
+      "name": "T2",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "New enquiry · 11:52PM",
+        "Size": 0.024,
+        "Font": "Inter",
+        "Style": "Medium",
+        "Red1": 0.11,
+        "Green1": 0.051,
+        "Blue1": 0.031,
+        "Center": {
+          "1": 0.42,
+          "2": 0.44
+        },
+        "HorizontalJustification": 0
+      }
+    },
+    {
+      "name": "T3",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "New enquiry · 12:04AM",
+        "Size": 0.024,
+        "Font": "Inter",
+        "Style": "Medium",
+        "Red1": 0.11,
+        "Green1": 0.051,
+        "Blue1": 0.031,
+        "Center": {
+          "1": 0.42,
+          "2": 0.58
+        },
+        "HorizontalJustification": 0
+      }
+    },
+    {
+      "name": "Bg",
+      "tool": "Background",
+      "inputs": {
+        "TopLeftRed": 0.11,
+        "TopLeftGreen": 0.051,
+        "TopLeftBlue": 0.031
+      }
+    }
+  ],
+  "docs": "Times must match the script. This component exists to make an abstract claim 'nobody replied' into something countable.",
+  "version": 1,
+  "choreo": "settle"
+}

@@ -1,0 +1,13 @@
+.alo-c-quote__safe { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 22px; height: 100%; }
+.alo-c-quote__glow { position: absolute; inset: 0;
+  background: radial-gradient(60% 50% at 82% 18%, rgba(192,32,40,.10), transparent 68%); }
+.alo-c-quote__glyph { font-family: Georgia, "Times New Roman", serif; font-size: 260px; line-height: 0.6;
+  color: var(--alo-red); opacity: 0.18; height: 110px; margin-bottom: -10px; }
+.alo-c-quote__text { font-size: var(--alo-t-h1); font-weight: 700; line-height: 1.12; letter-spacing: -0.03em;
+  margin: 0; max-width: 24ch; }
+.alo-c-quote__text.is-xl { font-size: var(--alo-t-display); max-width: 20ch; }
+body.fmt-vertical .alo-c-quote__text { max-width: 18ch; }
+.alo-c-quote__attr { display: flex; align-items: center; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
+.alo-c-quote__rule { width: 56px; height: 3px; background: var(--alo-grad-red); border-radius: 2px; }
+.alo-c-quote__name { font-size: calc(var(--alo-t-body) * 0.9); font-weight: 800; letter-spacing: -0.01em; }
+.alo-c-quote__role { font-size: calc(var(--alo-t-body) * 0.8); color: var(--alo-muted); }

@@ -1,0 +1,328 @@
+/* ==========================================================================
+   library/motion/motion.css — the shared surface every motion card sits on.
+
+   Nothing here is decorative. Each rule exists because the motion system needs
+   it to behave: the layer stack for the three-layer rule, the will-change hints
+   that keep a 1080p capture from juddering, and the grain that stops a flat
+   field reading as a render.
+   ========================================================================== */
+
+.alo-mo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ---- The three layers ---------------------------------------------------
+   Background, content, atmosphere. Stacked by construction so a card cannot
+   accidentally ship a scene with only one layer in it. */
+.alo-mo-bg        { position: absolute; inset: 0; z-index: 0; }
+.alo-mo-content   { position: absolute; inset: 0; z-index: 2; }
+.alo-mo-atmosphere { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+
+/* ---- Canvas ------------------------------------------------------------- */
+.alo-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ---- Field -------------------------------------------------------------
+   The warm ground. A very slow radial drift stops the background from being a
+   dead flat colour, which is the thing that most often reads as "template". */
+.alo-mo-field {
+  position: absolute; inset: -10%;
+  /* THE LIGHT COMES FROM THE STYLE.
+     This used to be a hardcoded radial in the upper-left plus a second radial
+     in the lower-right — the same corner-glow in every scene of every film,
+     which is the exact shape the brief calls the generic AI background. A
+     light with no source, no direction and no reason is decoration.
+
+     Now: if a style is active, --alo-light carries a scheme and a direction
+     the manifest chose (raking / window / bounce / pool / wash, from one of
+     five named directions). If no style is set, the fallback is the brand
+     ground alone — flat, honest, and never a fake glow. */
+  /* The tone's ground, with the style's light kept beside it. When no style
+     is active --alo-light is unset and this falls back to the tone ground. */
+  background: var(--alo-mo-field-light, var(--alo-light, var(--alo-mo-ground, var(--alo-bg))));
+  background-color: var(--alo-mo-ground, var(--alo-bg));
+}
+.alo-mo-field--deep {
+  background:
+    radial-gradient(62% 58% at 24% 26%, rgba(192,32,40,.16) 0%, rgba(192,32,40,0) 64%),
+    radial-gradient(50% 48% at 80% 78%, rgba(166,93,23,.14) 0%, rgba(166,93,23,0) 66%),
+    #1B0A07;
+}
+.alo-mo-field--ink {
+  background:
+    radial-gradient(58% 52% at 30% 28%, rgba(124,90,80,.28) 0%, rgba(124,90,80,0) 64%),
+    var(--alo-ink);
+}
+
+/* ---- Grid --------------------------------------------------------------
+   A drafting grid, revealed by the film rather than present from frame one.
+   The scale is deliberately coarse: a fine grid reads as graph paper, a coarse
+   one reads as a plan. */
+.alo-mo-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(to right, var(--alo-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--alo-line) 1px, transparent 1px);
+  background-size: var(--alo-grid, 120px) var(--alo-grid, 120px);
+  mask-image: radial-gradient(72% 68% at 50% 48%, #000 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(72% 68% at 50% 48%, #000 30%, transparent 78%);
+}
+
+/* ---- Atmosphere -------------------------------------------------------- */
+/* Grain. Not a filter effect for its own sake: a flat vector field at 1080p
+   bands visibly on compression, and a light grain both hides that and makes the
+   surface feel like material. */
+.alo-mo-grain {
+  position: absolute; inset: 0; opacity: .055; mix-blend-mode: multiply;
+  background-image: var(--alo-grain-url, none);
+  background-size: 220px 220px;
+}
+.alo-mo-grain--light { mix-blend-mode: screen; opacity: .07; }
+
+/* A soft light sweep. Used once, after a composition settles, to make the
+   surface feel like a lit object rather than a drawing. */
+.alo-mo-sweep {
+  position: absolute; inset: -30%;
+  /* A sweep is *light on a surface*, not a white bar crossing the frame. Wide
+     feather, low peak, and a slight colour fringe so it reads as refraction.
+     0.55 alpha at 12% of the frame's width is a glare; 0.10 over 40% is light. */
+  background: linear-gradient(102deg,
+    transparent 22%, rgba(255,246,238,.05) 36%, rgba(255,248,242,.10) 50%,
+    rgba(232,150,110,.06) 60%, transparent 78%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- Tone ink ----------------------------------------------------------
+   The motion cards sit on their own field, which is dark by default (in the
+   brand, a dark field carries light type). These two tokens are the ONLY
+   colours type may use on that field, and they follow the tone class on the
+   card root. Before this, cards wrote `color: var(--alo-bg)` — a light colour
+   that happened to be right on a dark field and wrong on a light one, and it
+   was the reason a light-tone scene rendered near-invisible grey type. */
+:root {
+  --alo-mo-ink: #FBF3EE;        /* type on the card's own field */
+  --alo-mo-ink-soft: rgba(251,243,238,.62);
+  --alo-mo-ink-faint: rgba(251,243,238,.32);
+  --alo-mo-kick: rgba(251,243,238,.55);
+  --alo-mo-ground: #150705;
+}
+/* A card declares its tone, and the tone OWNS the ground.
+   A style supplies the LIGHT (scheme + direction) that is painted on that
+   ground — it does not decide whether a scene is a night scene or a paper one.
+   That separation is what stops a light style turning a tone="dark" opening
+   into light type on a light field, which is exactly how the read became
+   impossible in the first test render. */
+.alo-mo[data-tone="dark"],
+.alo-mo[data-tone="ink"] {
+  --alo-mo-field-light: var(--alo-light-dark);
+  --alo-mo-ground: #150705;
+  --alo-mo-ink: #FBF3EE;
+  --alo-mo-ink-soft: rgba(251,243,238,.62);
+  --alo-mo-ink-faint: rgba(251,243,238,.32);
+  --alo-mo-kick: rgba(251,243,238,.55);
+}
+.alo-mo[data-tone="light"] {
+  --alo-mo-field-light: var(--alo-light-light, var(--alo-bg));
+  --alo-mo-ink: #2E0D08;
+  --alo-mo-ink-soft: rgba(46,13,8,.62);
+  --alo-mo-ink-faint: rgba(46,13,8,.32);
+  --alo-mo-kick: rgba(46,13,8,.58);
+  --alo-mo-ground: #FBF3EE;
+}
+
+/* ---- Content primitives ------------------------------------------------ */
+/* The seed: the one shape the brand is allowed to reuse. */
+.alo-mo-seed { fill: var(--alo-red); }
+.alo-mo-seed--deep { fill: var(--alo-red-deep); }
+.alo-mo-seed--gold { fill: var(--alo-gold); }
+.alo-mo-seed--ink  { fill: var(--alo-ink); }
+.alo-mo-seed--light { fill: var(--alo-surface); }
+
+/* ---- Type inside a motion composition ---------------------------------
+   Kinetic type here is part of the composition, not an overlay on it. It sits
+   on the grid, shares the perspective, and is masked by the same forms. */
+.alo-mo-type {
+  /* In flow by default. Cards that place a single word on the canvas opt in
+     with --overlay; a type *block* inside a copy stack must never be absolute,
+     or the stack collapses to zero height and the text runs off-frame. */
+  position: relative;
+  color: var(--alo-ink);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  margin: 0;
+  /* Headlines break by sense, not by whatever fits: `balance` stops a single
+     word being orphaned on the last line ("...which corner you / cut."), which
+     reads as a widow and makes the block look like it overflowed. `pretty`
+     is the fallback for engines without balance. */
+  text-wrap: balance;
+}
+.alo-mo-type--display { font-size: var(--alo-t-display); }
+.alo-mo-type--h1 { font-size: var(--alo-t-h1); }
+.alo-mo-type--h2 { font-size: var(--alo-t-h2); }
+.alo-mo-type--body { font-size: var(--alo-t-body); font-weight: 500; letter-spacing: 0; line-height: 1.4; }
+.alo-mo-type--label {
+  font-size: var(--alo-t-label); font-weight: 700;
+  letter-spacing: var(--alo-tracking-label); text-transform: uppercase;
+  color: var(--alo-muted);
+}
+.alo-mo-type--overlay { position: absolute; }
+.alo-mo-type--light { color: var(--alo-bg); }
+.alo-mo-type--red { color: var(--alo-red); }
+
+/* Word-level spans. Never letter-level for Indic scripts — see
+   motion-language.js SCRIPT_RULES. */
+.alo-mo-word { display: inline-block; will-change: transform, opacity, filter; }
+
+/* ---- Depth ------------------------------------------------------------
+   A 2.5D stage. Children placed with `--z` get translated and scaled to read
+   as different distances from the camera; the card then travels the camera
+   through them. This is how a flat vector composition gets dimensional
+   without a 3D renderer. */
+.alo-mo-stage {
+  position: absolute; inset: 0;
+  perspective: 1400px;
+  perspective-origin: 50% 46%;
+  transform-style: preserve-3d;
+}
+.alo-mo-plane {
+  position: absolute;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* ---- Interface chrome -------------------------------------------------
+   UI built from the primitives: a card is a lens, a chip is a card, a window is
+   a wide lens. The chrome is drawn, not screenshotted. */
+.alo-mo-ui {
+  position: absolute;
+  background: var(--alo-surface);
+  border: 1px solid var(--alo-line);
+  border-radius: var(--alo-radius);
+  box-shadow: var(--alo-shadow);
+  overflow: hidden;
+}
+.alo-mo-ui__bar { height: 34px; background: linear-gradient(180deg, #fff, var(--alo-bg)); border-bottom: 1px solid var(--alo-line); display: flex; align-items: center; gap: 7px; padding: 0 14px; }
+.alo-mo-ui__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--alo-line-strong); }
+.alo-mo-ui__row { height: 12px; border-radius: 6px; background: var(--alo-line); }
+.alo-mo-ui__row--strong { background: var(--alo-red-wash); }
+
+/* ---- Connection / network --------------------------------------------- */
+.alo-mo-conn { stroke: var(--alo-red-edge); stroke-width: 2; fill: none; }
+.alo-mo-node { fill: var(--alo-red); }
+
+/* ---- Reduced motion ---------------------------------------------------
+   The gallery and preview pages can be visited by a person; captures never
+   are. Honour the preference outside render mode. */
+@media (prefers-reduced-motion: reduce) {
+  body:not([data-render="1"]) .alo-mo-ambient { animation: none !important; }
+}
+
+/* ==========================================================================
+   RESPONSIVE COMPOSITION — one design language, three formats
+   ==========================================================================
+   A motion card is authored once and composed for its frame. The failure to
+   avoid is a landscape composition cropped to vertical: the type runs off the
+   bottom and the subject sits in the safe band. So each format changes the
+   *composition rule*, not the scale:
+
+     16:9  type low-left, subject right — the film's default
+      9:16  type low, subject ABOVE it — the stack is vertical, so the
+            composition is too; safe margins grow because thumbs cover the edges
+      1:1   type bottom, subject centred above, generous air — no edge is
+            "safe" on a feed, so the composition is centred and calm
+
+   These rules belong here rather than in each card because every motion card
+   inherits them, and a card that has to restate them will get them wrong.
+   ------------------------------------------------------------------------ */
+
+/* --- vertical: the stack turns over ------------------------------------- */
+/* A vertical frame is not a wide frame with the sides trimmed.
+   NOTE ON UNITS: the band heights below are percentages of the SAFE BOX, not of
+   the frame (`--alo-safe-h`). A percentage of the frame looks right on 9:16 and
+   overruns on 1:1, where the safe box is only 60% of the height. That overrun
+   is what put the type on top of the artwork in the first square test. The stack is
+   taller than it is wide, so the composition follows: artwork occupies the
+   upper field, the words sit in the lower third, and neither is allowed to
+   reach into the other. The artwork canvas is *shrunk to its own band* rather
+   than left full-bleed — a full-height canvas makes every form scale to the
+   frame's height and swallow the type. */
+
+body.fmt-vertical .alo-c-open__canvas,
+body.fmt-vertical .alo-c-fld__canvas,
+body.fmt-vertical .alo-c-mor__canvas {
+  inset: var(--alo-safe-y) var(--alo-safe-x) auto var(--alo-safe-x);
+  height: calc(var(--alo-safe-h) * 0.55);
+}
+
+body.fmt-vertical .alo-c-open__copy,
+body.fmt-vertical .alo-c-kin__stack,
+body.fmt-vertical .alo-c-fld__copy,
+body.fmt-vertical .alo-c-mor__copy {
+  position: absolute;
+  left: var(--alo-safe-x);
+  right: var(--alo-safe-x);
+  width: auto;
+  top: auto;
+  bottom: calc(var(--alo-safe-y) + var(--alo-caption-band, 0px));
+  z-index: 5;
+}
+
+/* The words are smaller than they would be on a wide frame, and they are set
+   in a narrow measure — a 936px line of display type is not a composition. */
+body.fmt-vertical .alo-c-open__head,
+body.fmt-vertical .alo-c-kin__line { font-size: min(var(--alo-t-display), 10.2vw); max-width: 13ch; }
+body.fmt-vertical .alo-c-open__sub,
+body.fmt-vertical .alo-c-mor__copy p { font-size: min(calc(var(--alo-t-body) * 1.15), 4.4vw); max-width: 26ch; }
+body.fmt-vertical .alo-c-fld__head,
+body.fmt-vertical .alo-c-mor__head { font-size: min(var(--alo-t-display), 7.4vw); max-width: 16ch; }
+
+/* The UI plane already knows it is a plane: keep it in the upper band. */
+body.fmt-vertical .alo-c-uib__canvas {
+  inset: var(--alo-safe-y) var(--alo-safe-x) auto var(--alo-safe-x);
+  height: calc(var(--alo-safe-h) * 0.53);
+}
+body.fmt-vertical .alo-c-uib__copy {
+  position: absolute;
+  left: var(--alo-safe-x); right: var(--alo-safe-x);
+  top: auto; bottom: calc(var(--alo-safe-y) + var(--alo-caption-band, 0px));
+  z-index: 5;
+}
+body.fmt-vertical .alo-c-uib__head { font-size: min(var(--alo-t-display), 7.2vw); max-width: 15ch; }
+
+/* --- square: centred and calm ------------------------------------------ */
+/* Nothing is "the safe edge" on a feed, so the composition goes central and
+   symmetrical, with more air than a wide frame would take. */
+body.fmt-square .alo-c-open__canvas,
+body.fmt-square .alo-c-fld__canvas,
+body.fmt-square .alo-c-mor__canvas {
+  inset: var(--alo-safe-y) var(--alo-safe-x) auto var(--alo-safe-x);
+  height: calc(var(--alo-safe-h) * 0.42);
+}
+body.fmt-square .alo-c-uib__canvas {
+  inset: var(--alo-safe-y) var(--alo-safe-x) auto var(--alo-safe-x);
+  height: calc(var(--alo-safe-h) * 0.55);
+}
+
+body.fmt-square .alo-c-open__copy,
+body.fmt-square .alo-c-kin__stack,
+body.fmt-square .alo-c-uib__copy,
+body.fmt-square .alo-c-fld__copy,
+body.fmt-square .alo-c-mor__copy {
+  position: absolute;
+  left: var(--alo-safe-x);
+  right: var(--alo-safe-x);
+  width: auto;
+  top: auto;
+  text-align: center;
+  align-items: center;
+  bottom: calc(var(--alo-safe-y) + var(--alo-caption-band, 0px));
+  z-index: 5;
+}
+body.fmt-square .alo-c-open__head,
+body.fmt-square .alo-c-kin__line { font-size: min(var(--alo-t-display), 8.4vw); max-width: 15ch; text-align: center; }
+body.fmt-square .alo-c-kin__roles { align-items: center; justify-content: center; }
+body.fmt-square .alo-c-open__sub { font-size: min(calc(var(--alo-t-body) * 1.05), 3.4vw); max-width: 30ch; }

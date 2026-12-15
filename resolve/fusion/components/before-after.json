@@ -1,0 +1,129 @@
+{
+  "id": "before-after",
+  "name": "Before / After",
+  "family": "data",
+  "purpose": "A split frame: the state now, and the state after.",
+  "blurb": "A true split with an ink right side. The seam is a hairline, not a graphic — the contrast should do the work.",
+  "motion": "A hard edge travels left-to-right and reveals the type behind it (expo-out, 22 frames).",
+  "keyframes": false,
+  "inputs": {
+    "BeforeT": {
+      "StyledText": "string"
+    },
+    "AfterT": {
+      "StyledText": "string"
+    }
+  },
+  "tools": [
+    {
+      "name": "LeftBg",
+      "tool": "RectangleMask",
+      "inputs": {
+        "Width": 0.5,
+        "Height": 1.0,
+        "Soft Edge": 0.0,
+        "Center": {
+          "1": 0.25,
+          "2": 0.5
+        }
+      }
+    },
+    {
+      "name": "RightBg",
+      "tool": "RectangleMask",
+      "inputs": {
+        "Width": 0.5,
+        "Height": 1.0,
+        "Soft Edge": 0.0,
+        "Center": {
+          "1": 0.75,
+          "2": 0.5
+        }
+      }
+    },
+    {
+      "name": "BeforeL",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "BEFORE",
+        "Size": 0.022,
+        "Font": "Inter",
+        "Style": "Medium",
+        "Red1": 0.486,
+        "Green1": 0.353,
+        "Blue1": 0.314,
+        "Center": {
+          "1": 0.25,
+          "2": 0.2
+        }
+      }
+    },
+    {
+      "name": "AfterL",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "AFTER",
+        "Size": 0.022,
+        "Font": "Inter",
+        "Style": "Medium",
+        "Red1": 0.984,
+        "Green1": 0.71,
+        "Blue1": 0.68,
+        "Center": {
+          "1": 0.75,
+          "2": 0.2
+        }
+      }
+    },
+    {
+      "name": "BeforeT",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "Three enquiries,\\nno reply",
+        "Size": 0.04,
+        "Font": "Inter",
+        "Style": "Semibold",
+        "Red1": 0.486,
+        "Green1": 0.353,
+        "Blue1": 0.314,
+        "Center": {
+          "1": 0.25,
+          "2": 0.5
+        }
+      }
+    },
+    {
+      "name": "AfterT",
+      "tool": "TextPlus",
+      "inputs": {
+        "StyledText": "Three enquiries,\\nanswered",
+        "Size": 0.04,
+        "Font": "Inter",
+        "Style": "Semibold",
+        "Red1": 1,
+        "Green1": 0.953,
+        "Blue1": 0.933,
+        "Center": {
+          "1": 0.75,
+          "2": 0.5
+        }
+      }
+    },
+    {
+      "name": "Seam",
+      "tool": "RectangleMask",
+      "inputs": {
+        "Width": 0.0015,
+        "Height": 1.0,
+        "Soft Edge": 0.001,
+        "Center": {
+          "1": 0.5,
+          "2": 0.5
+        }
+      }
+    }
+  ],
+  "docs": "Use the same syntax on both sides so the difference is content, not formatting.",
+  "version": 1,
+  "choreo": "mask-wipe"
+}

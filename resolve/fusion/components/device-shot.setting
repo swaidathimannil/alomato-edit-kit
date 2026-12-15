@@ -1,0 +1,143 @@
+-- ===========================================================================
+-- Alomato component: Device Shot (device-shot)
+-- A phone or laptop held over a real shot, showing the interface the story is about.
+--
+-- GENERATED FILE — do not edit by hand.
+-- Source of truth: resolve/fusion/components/device-shot.json
+-- Rebuild:        python3 resolve/lib/build_components.py
+--
+-- Motion: The device settles 10% down to size over 16 frames while the ground shot holds steady.
+-- ===========================================================================
+Inputs = {
+    Footage_Source = { Value = "" },
+    Footage_Opacity = { Value = 1 },
+    Panel_Soft Edge = { Value = 0.02 },
+    Panel_Width = { Value = 0.62 },
+    Panel_Height = { Value = 0.46 },
+    Panel_Center = { Value = { ["1"] = 0.5, ["2"] = 0.5 } },
+    Title_StyledText = { Value = "" },
+    Title_Size = { Value = 0.026 },
+    Title_Font = { Value = "Inter" },
+    Title_Style = { Value = "Semibold" },
+    Title_Red1 = { Value = 0.18 },
+    Title_Green1 = { Value = 0.05 },
+    Title_Blue1 = { Value = 0.03 },
+    Title_Center = { Value = { ["1"] = 0.5, ["2"] = 0.36 } },
+    Title_HorizontalJustification = { Value = 0 },
+    Line1_StyledText = { Value = "" },
+    Line1_Size = { Value = 0.021 },
+    Line1_Font = { Value = "Inter" },
+    Line1_Style = { Value = "Regular" },
+    Line1_Red1 = { Value = 0.18 },
+    Line1_Green1 = { Value = 0.05 },
+    Line1_Blue1 = { Value = 0.03 },
+    Line1_Center = { Value = { ["1"] = 0.5, ["2"] = 0.47 } },
+    Line1_HorizontalJustification = { Value = 0 },
+    Line2_StyledText = { Value = "" },
+    Line2_Size = { Value = 0.021 },
+    Line2_Font = { Value = "Inter" },
+    Line2_Style = { Value = "Regular" },
+    Line2_Red1 = { Value = 0.18 },
+    Line2_Green1 = { Value = 0.05 },
+    Line2_Blue1 = { Value = 0.03 },
+    Line2_Center = { Value = { ["1"] = 0.5, ["2"] = 0.53 } },
+    Line2_HorizontalJustification = { Value = 0 },
+    Bg_BackgroundAlpha = { Value = 1 },
+    Bg_TopLeftRed = { Value = 0.98 },
+    Bg_TopLeftGreen = { Value = 0.95 },
+    Bg_TopLeftBlue = { Value = 0.93 },
+}
+
+Tools = ordered() {
+    Footage = MediaIn {
+        ID = "Footage",
+        NameSet = true,
+        Pos = { -6, 2 },
+        Inputs = {
+            Source = Input { Value = "" },
+            Opacity = Input { Value = 1 },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1 + (1 - (3*(min(1, max(0, (time - 0) / 16)))*(min(1, max(0, (time - 0) / 16))) - 2*(min(1, max(0, (time - 0) / 16)))*(min(1, max(0, (time - 0) / 16)))*(min(1, max(0, (time - 0) / 16))))) * 0.10))" },
+        },
+    },
+    Panel = RectangleMask {
+        ID = "Panel",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -4, 2 },
+        Inputs = {
+            Soft Edge = Input { Value = 0.02 },
+            Width = Input { Value = 0.62 },
+            Height = Input { Value = 0.46 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.5 } },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1 + (1 - (3*(min(1, max(0, (time - 6) / 16)))*(min(1, max(0, (time - 6) / 16))) - 2*(min(1, max(0, (time - 6) / 16)))*(min(1, max(0, (time - 6) / 16)))*(min(1, max(0, (time - 6) / 16))))) * 0.10))" },
+            MaskOpacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 6) / 10)))*(min(1, max(0, (time - 6) / 10))) - 2*(min(1, max(0, (time - 6) / 10)))*(min(1, max(0, (time - 6) / 10)))*(min(1, max(0, (time - 6) / 10))))" },
+        },
+    },
+    Title = TextPlus {
+        ID = "Title",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -2, 2 },
+        Inputs = {
+            StyledText = Input { Value = "", Expression = "" },
+            Size = Input { Value = 0.026 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Semibold" },
+            Red1 = Input { Value = 0.18 },
+            Green1 = Input { Value = 0.05 },
+            Blue1 = Input { Value = 0.03 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.36 } },
+            HorizontalJustification = Input { Value = 0 },
+            Opacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 12) / 10)))*(min(1, max(0, (time - 12) / 10))) - 2*(min(1, max(0, (time - 12) / 10)))*(min(1, max(0, (time - 12) / 10)))*(min(1, max(0, (time - 12) / 10))))" },
+        },
+    },
+    Line1 = TextPlus {
+        ID = "Line1",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { 0, 2 },
+        Inputs = {
+            StyledText = Input { Value = "", Expression = "" },
+            Size = Input { Value = 0.021 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Regular" },
+            Red1 = Input { Value = 0.18 },
+            Green1 = Input { Value = 0.05 },
+            Blue1 = Input { Value = 0.03 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.47 } },
+            HorizontalJustification = Input { Value = 0 },
+            Opacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 18) / 10)))*(min(1, max(0, (time - 18) / 10))) - 2*(min(1, max(0, (time - 18) / 10)))*(min(1, max(0, (time - 18) / 10)))*(min(1, max(0, (time - 18) / 10))))" },
+        },
+    },
+    Line2 = TextPlus {
+        ID = "Line2",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -6, 1 },
+        Inputs = {
+            StyledText = Input { Value = "", Expression = "" },
+            Size = Input { Value = 0.021 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Regular" },
+            Red1 = Input { Value = 0.18 },
+            Green1 = Input { Value = 0.05 },
+            Blue1 = Input { Value = 0.03 },
+            Center = Input { Value = { ["1"] = 0.5, ["2"] = 0.53 } },
+            HorizontalJustification = Input { Value = 0 },
+            Opacity = Input { Value = 1, Expression = "(3*(min(1, max(0, (time - 24) / 10)))*(min(1, max(0, (time - 24) / 10))) - 2*(min(1, max(0, (time - 24) / 10)))*(min(1, max(0, (time - 24) / 10)))*(min(1, max(0, (time - 24) / 10))))" },
+        },
+    },
+    Bg = Background {
+        ID = "Bg",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -4, 1 },
+        Inputs = {
+            BackgroundAlpha = Input { Value = 1 },
+            TopLeftRed = Input { Value = 0.98 },
+            TopLeftGreen = Input { Value = 0.95 },
+            TopLeftBlue = Input { Value = 0.93 },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1 + (1 - (3*(min(1, max(0, (time - 30) / 16)))*(min(1, max(0, (time - 30) / 16))) - 2*(min(1, max(0, (time - 30) / 16)))*(min(1, max(0, (time - 30) / 16)))*(min(1, max(0, (time - 30) / 16))))) * 0.10))" },
+        },
+    },
+}

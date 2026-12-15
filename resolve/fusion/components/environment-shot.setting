@@ -1,0 +1,70 @@
+-- ===========================================================================
+-- Alomato component: Environment Shot (environment-shot)
+-- The room, the street, the studio — a wide that tells the viewer where they are.
+--
+-- GENERATED FILE — do not edit by hand.
+-- Source of truth: resolve/fusion/components/environment-shot.json
+-- Rebuild:        python3 resolve/lib/build_components.py
+--
+-- Motion: A 4.5% pull-back across the shot, so the space opens up rather than being stared at.
+-- ===========================================================================
+Inputs = {
+    Footage_Source = { Value = "" },
+    Footage_Opacity = { Value = 1 },
+    Rule_Soft Edge = { Value = 0.0 },
+    Rule_Width = { Value = 0.06 },
+    Rule_Height = { Value = 0.0018 },
+    Rule_Center = { Value = { ["1"] = 0.1, ["2"] = 0.88 } },
+    Place_StyledText = { Value = "" },
+    Place_Size = { Value = 0.02 },
+    Place_Font = { Value = "Inter" },
+    Place_Style = { Value = "Medium" },
+    Place_Red1 = { Value = 0.98 },
+    Place_Green1 = { Value = 0.94 },
+    Place_Blue1 = { Value = 0.9 },
+    Place_Center = { Value = { ["1"] = 0.17, ["2"] = 0.88 } },
+    Place_HorizontalJustification = { Value = -1 },
+}
+
+Tools = ordered() {
+    Footage = MediaIn {
+        ID = "Footage",
+        NameSet = true,
+        Pos = { -6, 2 },
+        Inputs = {
+            Source = Input { Value = "" },
+            Opacity = Input { Value = 1 },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1.045 - (3*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24))) - 2*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))) * 0.045))" },
+        },
+    },
+    Rule = RectangleMask {
+        ID = "Rule",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -4, 2 },
+        Inputs = {
+            Soft Edge = Input { Value = 0.0 },
+            Width = Input { Value = 0.06 },
+            Height = Input { Value = 0.0018 },
+            Center = Input { Value = { ["1"] = 0.1, ["2"] = 0.88 } },
+            Size = Input { Value = 0.0880, Expression = "(0.0880 * (1.045 - (3*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24))) - 2*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))*(min(1, max(0, time / 24)))) * 0.045))" },
+        },
+    },
+    Place = TextPlus {
+        ID = "Place",
+        NameSet = true,
+        PassThrough = false,
+        Pos = { -2, 2 },
+        Inputs = {
+            StyledText = Input { Value = "", Expression = "" },
+            Size = Input { Value = 0.02 },
+            Font = Input { Value = "Inter" },
+            Style = Input { Value = "Medium" },
+            Red1 = Input { Value = 0.98 },
+            Green1 = Input { Value = 0.94 },
+            Blue1 = Input { Value = 0.9 },
+            Center = Input { Value = { ["1"] = 0.17, ["2"] = 0.88 } },
+            HorizontalJustification = Input { Value = -1 },
+        },
+    },
+}

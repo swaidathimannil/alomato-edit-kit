@@ -1,0 +1,49 @@
+/* An editorial ledger. Rows run the full measure with a rule between them —
+   the opposite composition to a stack of floating cards. */
+
+.alo-c-artlist__safe { display: flex; flex-direction: column; justify-content: center; gap: clamp(20px, 3vh, 44px); }
+.alo-c-artlist__head { display: flex; flex-direction: column; gap: 10px; }
+.alo-c-artlist__title { max-width: 22ch; }
+.alo-c-artlist__title.alo-indic { line-height: 1.32; }
+
+.alo-c-artlist__rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.alo-c-artlist__row {
+  display: grid; grid-template-columns: 76px 1fr auto; align-items: baseline; gap: 20px;
+  padding: clamp(12px, 1.6vh, 22px) 0;
+  border-top: 1px solid var(--alo-line);
+}
+.alo-c-artlist__row:last-child { border-bottom: 1px solid var(--alo-line); }
+
+.alo-c-artlist__mk {
+  font-size: clamp(15px, 1.7vh, 21px); font-weight: 800; letter-spacing: 0.06em;
+  color: var(--alo-red); font-variant-numeric: tabular-nums; padding-top: 0.35em;
+}
+.alo-c-artlist__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.alo-c-artlist__t {
+  font-size: clamp(26px, 3.2vh, 44px); font-weight: 700; letter-spacing: -0.022em; line-height: 1.16;
+  display: inline-block;
+}
+.alo-c-artlist__m {
+  font-size: clamp(16px, 1.8vh, 23px); font-weight: 500; line-height: 1.42; color: var(--alo-muted);
+  max-width: 58ch;
+}
+.alo-c-artlist__tag {
+  font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--alo-gold); white-space: nowrap;
+}
+.alo-c-artlist__foot {
+  font-size: clamp(18px, 2.1vh, 27px); font-weight: 600; line-height: 1.4;
+  color: var(--alo-muted); max-width: 52ch;
+}
+
+.alo-c-artlist--ink { background: var(--alo-ink); color: var(--alo-bg); }
+.alo-c-artlist--ink .alo-c-artlist__title { color: var(--alo-bg); }
+.alo-c-artlist--ink .alo-c-artlist__row { border-color: rgba(251,243,238,0.14); }
+.alo-c-artlist--ink .alo-c-artlist__t { color: var(--alo-bg); }
+.alo-c-artlist--ink .alo-c-artlist__m,
+.alo-c-artlist--ink .alo-c-artlist__foot { color: rgba(251,243,238,0.66); }
+.alo-c-artlist--ink .alo-eyebrow { color: var(--alo-gold); }
+.alo-c-artlist--ink .alo-eyebrow::before { background: var(--alo-gold); }
+.alo-c-artlist--ink .alo-c-artlist__mk { color: var(--alo-gold); }
+.alo-c-artlist--ink .alo-grain { mix-blend-mode: screen; opacity: 0.1; }
+.alo-c-artlist__safe.alo-indic .alo-c-artlist__t { line-height: 1.44; }

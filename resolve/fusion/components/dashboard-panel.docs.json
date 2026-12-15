@@ -1,0 +1,54 @@
+{
+ "id": "dashboard-panel",
+ "name": "Dashboard Panel",
+ "family": "interface",
+ "purpose": "A believable analytics panel: header, three KPIs, a sparkline.",
+ "motion": "A continuous 4% push for the whole shot, easing across the full duration — the frame is never static.",
+ "keyframes": false,
+ "tools": [
+  {
+   "name": "Card",
+   "tool": "RectangleMask"
+  },
+  {
+   "name": "Head",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Kpi1",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Kpi2",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Kpi3",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Spark",
+   "tool": "RectangleMask"
+  },
+  {
+   "name": "Bg",
+   "tool": "Background"
+  }
+ ],
+ "inputs": {
+  "Head": {
+   "StyledText": "string"
+  },
+  "Kpi1": {
+   "StyledText": "string"
+  },
+  "Kpi2": {
+   "StyledText": "string"
+  },
+  "Kpi3": {
+   "StyledText": "string"
+  }
+ },
+ "docs": "This is ILLUSTRATIVE interface art, not a screenshot of deployed Alomato software. Never label it 'live' or show a fake customer name. Numbers must be either real and sourced, or clearly illustrative.",
+ "setting": "dashboard-panel.setting"
+}

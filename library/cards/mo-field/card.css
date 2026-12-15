@@ -1,0 +1,25 @@
+/* mo-field — a network that thinks. */
+
+.alo-c-fld { background: transparent; }
+.alo-c-fld__field {
+  position: absolute; inset: -10%;
+  background: var(--alo-mo-field-light, #150705);
+  will-change: transform;
+}
+.alo-c-fld__canvas { position: absolute; inset: 0; }
+
+.alo-c-fld__copy {
+}
+.alo-c-fld__kick { color: rgba(251,243,238,.5); margin-bottom: 14px; }
+.alo-c-fld__head {
+  color: var(--alo-mo-ink);
+  font-size: min(calc(var(--alo-t-h1) * .82), 2.6vw);
+  line-height: 1.05;
+}
+.alo-c-fld__sweep { mix-blend-mode: screen; opacity: 0; }
+
+.alo-c-fld--light .alo-c-fld__field {
+  background: var(--alo-mo-field-light, var(--alo-light-light, var(--alo-bg)));
+}
+.alo-c-fld--light .alo-c-fld__head { color: var(--alo-mo-ink); }
+.alo-c-fld--light .alo-c-fld__kick { color: var(--alo-mo-kick); }

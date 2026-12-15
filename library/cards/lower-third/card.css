@@ -1,0 +1,16 @@
+.alo-c-lt { padding: 0 !important; }
+.alo-c-lt__anchor { position: absolute; left: var(--alo-safe-x); bottom: var(--alo-safe-y); }
+.alo-c-lt__bar { display: flex; flex-direction: column; gap: 6px; padding: 24px 34px 24px 30px;
+  background: rgba(251,243,238,.94); backdrop-filter: blur(10px);
+  border: 1px solid var(--alo-line); border-left: 6px solid var(--alo-red);
+  border-radius: 4px 20px 20px 4px; box-shadow: var(--alo-shadow);
+  max-width: min(880px, 72vw); }
+.alo-c-lt__chip + .alo-c-lt__name { margin-top: 2px; }
+.alo-c-lt__chip { align-self: flex-start; font-size: 18px; font-weight: 800; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--alo-red-deep); }
+.alo-c-lt__name { font-size: 52px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+.alo-c-lt__role { font-size: 24px; font-weight: 600; color: var(--alo-muted); line-height: 1.25; }
+.alo-c-lt__note { font-size: 40px; font-weight: 700; letter-spacing: -.02em; line-height: 1.18; }
+body.fmt-vertical .alo-c-lt__bar { max-width: calc(100vw - 2 * var(--alo-safe-x)); }
+body.fmt-vertical .alo-c-lt__name { font-size: 44px; }
+body.fmt-vertical .alo-c-lt__note { font-size: 32px; }

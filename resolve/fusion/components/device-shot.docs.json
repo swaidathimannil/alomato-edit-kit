@@ -1,0 +1,50 @@
+{
+ "id": "device-shot",
+ "name": "Device Shot",
+ "family": "interface",
+ "purpose": "A phone or laptop held over a real shot, showing the interface the story is about.",
+ "motion": "The device settles 10% down to size over 16 frames while the ground shot holds steady.",
+ "keyframes": false,
+ "tools": [
+  {
+   "name": "Footage",
+   "tool": "MediaIn"
+  },
+  {
+   "name": "Panel",
+   "tool": "RectangleMask"
+  },
+  {
+   "name": "Title",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Line1",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Line2",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Bg",
+   "tool": "Background"
+  }
+ ],
+ "inputs": {
+  "Title": {
+   "type": "text",
+   "default": ""
+  },
+  "Line1": {
+   "type": "text",
+   "default": ""
+  },
+  "Line2": {
+   "type": "text",
+   "default": ""
+  }
+ },
+ "docs": "Apply over footage of a scene (media required); the device panel is drawn on top. Bind `Title`, `Line1`, `Line2` to the message thread or interface state the beat is about — three short lines, not a paragraph. This is how interface proof stays inside the world of the film instead of becoming a dashboard slide.",
+ "setting": "device-shot.setting"
+}

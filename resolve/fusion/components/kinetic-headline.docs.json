@@ -1,0 +1,34 @@
+{
+ "id": "kinetic-headline",
+ "name": "Kinetic Headline",
+ "family": "typography",
+ "purpose": "A headline that arrives by word and settles — the backbone of every spoken idea.",
+ "motion": "Arrives 10% large and settles to size while opacity smoothsteps in — a held breath, not a slide.",
+ "keyframes": false,
+ "tools": [
+  {
+   "name": "Text1",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Text2",
+   "tool": "TextPlus"
+  },
+  {
+   "name": "Bg",
+   "tool": "Background"
+  }
+ ],
+ "inputs": {
+  "Text1": {
+   "StyledText": "string — the headline",
+   "Size": "number 0.02–0.2",
+   "Font": "font family name (supply a Malayalam-capable family for ml)"
+  },
+  "Text2": {
+   "StyledText": "string — the sub-line"
+  }
+ },
+ "docs": "Apply to a colour-mat clip the length of the scene. Set Text1.StyledText to the\nheadline and Text2.StyledText to the sub-line. For Malayalam, set Text1.Font to\n\"Noto Sans Malayalam\" and keep the headline to 1–2 lines — word-level motion only.",
+ "setting": "kinetic-headline.setting"
+}

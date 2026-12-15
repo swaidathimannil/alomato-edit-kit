@@ -1,0 +1,201 @@
+/* ==========================================================================
+   library/motion/composition.css — where the copy block goes.
+
+   THE PROBLEM THIS SOLVES
+   -----------------------
+   Five motion cards declared five different composition families
+   (radial, horizontal, field, orbit, planar) and then all placed their copy at
+   the same anchor:
+
+       left: var(--alo-safe-x); bottom: var(--alo-safe-y + 16px);
+
+   Rendered frames proved it: five scenes, one layout, the family was a label.
+   A composition is not a label. It is a position, a band, and a reading
+   direction.
+
+   So each motion card's copy block opts into this shared system by carrying
+   the class `.alo-mo-copy`. The composition is set once per scene (from the
+   plan's `composition`, or the style's default, or a job-based choice) and
+   this file positions the block accordingly. A scene is then genuinely
+   composed by its declared composition, not by a coincidence of CSS.
+
+   Card scoping: cards still own their internal styles. This file only sets
+   the position and width of `.alo-mo-copy` inside `.alo-mo` roots.
+   ========================================================================== */
+
+.alo-mo .alo-mo-copy {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- lower-third -------------------------------------------------------
+   A single mass anchored low, the upper frame left to the field. */
+.alo-mo[data-comp="lower-third"] .alo-mo-copy {
+  left: var(--alo-safe-x);
+  bottom: calc(var(--alo-safe-y) + var(--alo-mo-copy-lift, 0px));
+  width: min(46ch, 40%);
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* ---- left-column -------------------------------------------------------
+   One narrow column of type, everything else in the field. The most general
+   composition: leaves the right side open for an object, a diagram or a light. */
+.alo-mo[data-comp="left-column"] .alo-mo-copy {
+  left: var(--alo-safe-x);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(34ch, 34%);
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* ---- right-column -------------------------------------------------------
+   The mirror, to turn the film around. Never twice in a row. */
+.alo-mo[data-comp="right-column"] .alo-mo-copy {
+  right: var(--alo-safe-x);
+  left: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(34ch, 34%);
+  align-items: flex-end;
+  text-align: right;
+}
+
+/* ---- top-band ----------------------------------------------------------
+   The type sits high, the frame opens beneath it. */
+.alo-mo[data-comp="top-band"] .alo-mo-copy {
+  left: var(--alo-safe-x);
+  top: var(--alo-safe-y);
+  bottom: auto;
+  width: min(52ch, 46%);
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* ---- split-diagonal ----------------------------------------------------
+   A diagonal division — claim above-left, evidence below-right. */
+.alo-mo[data-comp="split-diagonal"] .alo-mo-copy {
+  left: var(--alo-safe-x);
+  bottom: calc(var(--alo-safe-y) + 24px);
+  width: min(40ch, 38%);
+  align-items: flex-start;
+  text-align: left;
+  /* the diagonal is carried by the card's own canvas; the copy sits in the
+     lower-left vertex of it rather than on a centre line */
+  margin-left: 0;
+}
+
+/* ---- off-centre-focal --------------------------------------------------
+   Type sits low-left of the subject, well off the optical centre. */
+.alo-mo[data-comp="off-centre-focal"] .alo-mo-copy {
+  left: var(--alo-safe-x);
+  bottom: calc(var(--alo-safe-y) + 8px);
+  width: min(32ch, 30%);
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* ---- frame-in-frame ---------------------------------------------------
+   A smaller frame inside the frame carries the content; the copy sits
+   beneath it rather than beside it. */
+.alo-mo[data-comp="frame-in-frame"] .alo-mo-copy {
+  left: 50%;
+  bottom: calc(var(--alo-safe-y) + 8px);
+  transform: translateX(-50%);
+  width: min(44ch, 54%);
+  align-items: center;
+  text-align: center;
+}
+
+/* ---- full-bleed -------------------------------------------------------
+   One form at frame scale. The copy is a label, not a block. */
+.alo-mo[data-comp="full-bleed"] .alo-mo-copy {
+  left: var(--alo-safe-x);
+  bottom: calc(var(--alo-safe-y) + 8px);
+  width: min(30ch, 34%);
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* ---- radial -----------------------------------------------------------
+   Elements arranged around a centre of gravity. The copy sits BESIDE the ring
+   and low — never exactly on the centreline under it. A caption centred under
+   a centred diagram is the two-column-left / one-column-right reflex: the
+   frame becomes symmetric and the eye has nowhere to go but down. Offsetting
+   it lets the ring own the upper-right and the words own the lower-left, which
+   is a composition rather than a stack. */
+.alo-mo[data-comp="radial"] .alo-mo-copy {
+  left: var(--alo-safe-x);
+  bottom: calc(var(--alo-safe-y) + 8px);
+  width: min(34ch, 40%);
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* ---- field ------------------------------------------------------------
+   A field of many elements; copy sits in the lower band, centred on the
+   field's mass rather than the frame's. */
+.alo-mo[data-comp="field"] .alo-mo-copy {
+  left: 50%;
+  bottom: calc(var(--alo-safe-y) + 8px);
+  transform: translateX(-50%);
+  width: min(42ch, 52%);
+  align-items: center;
+  text-align: center;
+}
+
+/* ---- planar ----------------------------------------------------------
+   A plane tilted in space, read on one side of the frame; the copy sits
+   BESIDE it, in the other half — not under it. This used to anchor the copy
+   bottom-right, which is exactly where a planar card mounts its panel: the
+   ui-build copy rendered behind the panel and clipped. A composition must
+   keep its two masses apart. */
+.alo-mo[data-comp="planar"] .alo-mo-copy {
+  left: var(--alo-safe-x);
+  right: auto;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+  width: min(32ch, 34%);
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* ---- stacked-rows ------------------------------------------------------
+   Rows stacked down the frame; the copy is the lead row. */
+.alo-mo[data-comp="stacked-rows"] .alo-mo-copy {
+  left: var(--alo-safe-x);
+  top: var(--alo-safe-y);
+  bottom: auto;
+  width: min(44ch, 44%);
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* ---- vertical format overrides ---------------------------------------
+   A 9:16 frame is narrow: a 34% column becomes a 6-character stripe. The
+   compositions that are lateral in 16:9 become banded top/bottom in 9:16,
+   because that is the only way the same composition stays a composition. */
+body.fmt-vertical .alo-mo[data-comp="left-column"] .alo-mo-copy,
+body.fmt-vertical .alo-mo[data-comp="right-column"] .alo-mo-copy {
+  left: var(--alo-safe-x);
+  right: var(--alo-safe-x);
+  top: auto;
+  bottom: calc(var(--alo-safe-y) + 16px);
+  transform: none;
+  width: auto;
+  align-items: flex-start;
+  text-align: left;
+}
+body.fmt-vertical .alo-mo[data-comp="top-band"] .alo-mo-copy,
+body.fmt-vertical .alo-mo[data-comp="stacked-rows"] .alo-mo-copy {
+  left: var(--alo-safe-x);
+  width: auto;
+}
+body.fmt-vertical .alo-mo[data-comp="full-bleed"] .alo-mo-copy,
+body.fmt-vertical .alo-mo[data-comp="off-centre-focal"] .alo-mo-copy {
+  width: auto;
+}

@@ -1,0 +1,90 @@
+/* A phone thread. Deliberately NOT a dashboard: warm phosphor-dark screen,
+   real bubble geometry, timestamps inside the thread. A marketing film that
+   claims a system replies has to show the reply, and it has to look like the
+   thing the customer holds. */
+
+.alo-c-chat__safe {
+  display: flex; align-items: center; justify-content: space-between; gap: 56px;
+}
+body.fmt-vertical .alo-c-chat__safe { flex-direction: column; justify-content: flex-end; gap: 26px; padding-bottom: calc(var(--alo-safe-y) + var(--alo-caption-band, 0px) + 30px); }
+
+.alo-c-chat__copy { display: flex; flex-direction: column; gap: 14px; max-width: 42%; }
+body.fmt-vertical .alo-c-chat__copy { max-width: 100%; order: 2; }
+.alo-c-chat__copy .alo-body { max-width: 30ch; }
+.alo-c-chat__footer {
+  margin-top: 8px; font-size: clamp(22px, 2.4vh, 32px); font-weight: 700;
+  letter-spacing: -0.01em; color: var(--alo-red-deep);
+}
+
+/* ---- Phone ------------------------------------------------------------- */
+.alo-c-chat__phone {
+  position: relative; width: clamp(340px, 40vh, 520px); aspect-ratio: 9 / 18.4;
+  border-radius: 44px; background: #170503; padding: 10px;
+  box-shadow: var(--alo-shadow-lift); flex: none; overflow: hidden;
+  transform: rotate(1.6deg);
+}
+body.fmt-vertical .alo-c-chat__phone { width: 430px; aspect-ratio: 9 / 15.2; transform: rotate(0.8deg); }
+
+.alo-c-chat__bar {
+  display: flex; align-items: center; gap: 12px; padding: 26px 18px 14px;
+  background: #241009; border-radius: 34px 34px 0 0;
+}
+.alo-c-chat__back { width: 10px; height: 10px; border-left: 2px solid rgba(251,243,238,0.6);
+  border-bottom: 2px solid rgba(251,243,238,0.6); transform: rotate(45deg); flex: none; }
+.alo-c-chat__avatar {
+  width: 38px; height: 38px; border-radius: 50%; flex: none;
+  background: var(--alo-grad-red); color: #FBF3EE;
+  display: grid; place-items: center; font-weight: 800; font-size: 18px;
+}
+.alo-c-chat__who { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; flex: 1; }
+.alo-c-chat__who b { font-size: 17px; font-weight: 700; color: rgba(251,243,238,0.95); }
+.alo-c-chat__who i { font-style: normal; font-size: 13px; color: rgba(251,243,238,0.45); }
+.alo-c-chat__app { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(251,243,238,0.34); }
+
+.alo-c-chat__thread {
+  display: flex; flex-direction: column; gap: 10px; padding: 16px 14px 12px;
+  background: #1c0805; flex: 1; overflow: hidden;
+}
+
+/* Bubbles */
+.alo-c-chat__msg { display: flex; flex-direction: column; gap: 4px; max-width: 86%; }
+.alo-c-chat__msg--them { align-self: flex-start; }
+.alo-c-chat__msg--us { align-self: flex-end; align-items: flex-end; }
+.alo-c-chat__bubble {
+  padding: 11px 13px 8px; border-radius: 16px; position: relative;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.alo-c-chat__msg--them .alo-c-chat__bubble { background: rgba(251,243,238,0.09); border-bottom-left-radius: 5px; }
+.alo-c-chat__msg--us .alo-c-chat__bubble { background: #3f1b12; border: 1px solid rgba(192,32,40,0.35);
+  border-bottom-right-radius: 5px; }
+.alo-c-chat__msg.is-pending .alo-c-chat__bubble { border: 1px dashed rgba(192,32,40,0.5); background: rgba(192,32,40,0.09); }
+.alo-c-chat__text { font-size: 18px; font-weight: 500; line-height: 1.42; color: rgba(251,243,238,0.94); }
+.alo-c-chat__meta { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.alo-c-chat__at { font-size: 11px; font-weight: 600; color: rgba(251,243,238,0.38); font-variant-numeric: tabular-nums; }
+.alo-c-chat__ticks { font-size: 11px; color: var(--alo-gold); letter-spacing: -0.1em; }
+.alo-c-chat__unans {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--alo-red); background: rgba(192,32,40,0.18); padding: 2px 6px; border-radius: 4px;
+}
+
+/* Typing dots */
+.alo-c-chat__typing { display: flex; gap: 4px; padding: 8px 12px; align-self: flex-start;
+  background: rgba(251,243,238,0.06); border-radius: 14px; }
+.alo-c-chat__typing i { width: 6px; height: 6px; border-radius: 50%; background: rgba(251,243,238,0.55); }
+
+.alo-c-chat__input {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 0 12px; padding: 10px 10px 10px 16px; border-radius: 20px;
+  background: rgba(251,243,238,0.07); color: rgba(251,243,238,0.35);
+  font-size: 14px; font-weight: 500;
+}
+.alo-c-chat__send { width: 26px; height: 26px; border-radius: 50%; background: var(--alo-grad-red);
+  color: #FBF3EE; display: grid; place-items: center; font-size: 14px; font-weight: 800; }
+.alo-c-chat__disclosure {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.04em; text-align: center;
+  color: rgba(251,243,238,0.28); padding: 8px 12px 12px;
+}
+
+/* Malayalam needs the bundled face; the phone's dark palette keeps it legible. */
+.alo-c-chat__thread.alo-indic .alo-c-chat__text { line-height: 1.58; font-family: var(--alo-font-ml); }

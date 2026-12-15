@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "project": "demo-lead-engine",
+  "handedOffAt": "2026-12-13T12:18:59.024Z",
+  "phase": 1,
+  "status": "superseded-by-audio",
+  "creative": {
+    "centralIdea": "The work is not lost to a better studio. It is lost to a room where the lights were off.",
+    "insight": "The owner never experiences the loss. The client books elsewhere politely; the studio sees only silence, so the cost compounds without ever producing an invoice.",
+    "chosenConcept": "system-resolve",
+    "audience": "owners of 5-40 person service businesses who answer their own WhatsApp enquiries and have no front desk at night",
+    "wrongBelief": "that the better portfolio wins the job. It protects their pride in their craft, and it is usually false: the first serious reply wins the meeting.",
+    "visualWorld": "a dark field with one warm light source; forms made of light that behave like material. No rooms, no props, no people: the world is the system itself.",
+    "motionLanguage": "everything settles; nothing slides. Forms travel, transform and come to rest with weight."
+  },
+  "hook": {
+    "id": "h01",
+    "spoken": "It's 11:47 at night. A customer just messaged three interior studios at once.",
+    "visual": "A phone screen in the dark: three unanswered threads, timestamps 11:46 and 11:47.",
+    "onScreenText": "11:47 PM",
+    "family": "specific-scenario"
+  },
+  "files": {
+    "script": "GOOGLE-AI-STUDIO-SCRIPT.txt",
+    "voiceDirection": "VOICE-DIRECTION.txt",
+    "brief": "creative-brief.json",
+    "hooks": "research/hooks.json"
+  },
+  "waitingFor": "the customer's Google AI Studio narration audio, placed at plan.audio (conventionally audio/narration.wav)",
+  "nextStep": "Place the narration file, then run: npm run analyze -- demo-lead-engine"
+}
